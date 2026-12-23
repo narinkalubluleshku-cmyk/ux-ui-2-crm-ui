@@ -77,6 +77,7 @@ function measure() {
   fadeStart = text.left - stage.getBoundingClientRect().left - gutter;
   fadeEnd = fadeStart + text.width / 2;
   const bounds = stage.getBoundingClientRect();
+  if (compact.matches) caption.style.setProperty("--intro-top", (text.top - bounds.top) + "px");
   iconPoints = contacts.map(link => {
     const rect = link.getBoundingClientRect();
     return { x:rect.left + rect.width / 2 - bounds.left, y:rect.top + rect.height / 2 - bounds.top };
