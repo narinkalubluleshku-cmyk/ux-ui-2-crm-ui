@@ -319,3 +319,57 @@ html:has(.viewer[open]) { overflow:hidden }
   color:var(--muted);
 }
 .finale[hidden] ~ .credit, .credit:has(+ output:not(:empty)) { display:none }
+
+/* The placeholder shares the intro layout and typography scale. */
+.loading { overflow:hidden }
+.loading main { pointer-events:none; visibility:hidden }
+.skeleton {
+  --content-width:min(100%, 1920px);
+  --gutter:calc((100% - var(--content-width)) / 2);
+  --surface:#173042;
+  position:fixed; inset:0; z-index:12; overflow:hidden;
+  display:grid; grid-template-columns:100%; align-items:center;
+  background:var(--deep-blue); pointer-events:none;
+  opacity:0; visibility:hidden;
+  transition:opacity .32s ease, visibility 0s .32s;
+}
+.loading .skeleton { opacity:1; visibility:visible; transition:none }
+.placeholder-name {
+  font-size:var(--title); width:3.6em; height:.7em;
+  background:var(--surface); border-radius:5px;
+}
+.placeholder-name::after {
+  content:""; display:block; margin-left:calc(100% + var(--space));
+  height:100%; aspect-ratio:1; border-radius:50%; background:inherit;
+}
+.placeholder-lines {
+  width:100%; height:4.9em;
+  background:repeating-linear-gradient(var(--surface) 0 .7em, transparent .7em 1.4em);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 1em),62% calc(100% - 1em),62% 100%,0 100%);
+}
+.placeholder-links {
+  margin-top:auto; display:grid; gap:var(--contact-gap); font-size:var(--small);
+}
+.placeholder-links i { width:7.8em; height:.7em; background:var(--surface); border-radius:3px }
+.placeholder-links i:nth-child(2) { width:10em }
+.placeholder-links i:last-child { width:calc(11.4em + 2 * var(--space)); height:calc(1.4em + 2 * var(--space)) }
+.placeholder-work {
+  position:absolute; left:calc(100% + 6.25rem); top:calc(.7 * var(--title) + var(--intro-gap)); bottom:0;
+  aspect-ratio:16/9; background:linear-gradient(115deg,#112635,var(--surface)); border-radius:5px;
+}
+@media (min-width:960px) and (width < 1920px) and (aspect-ratio > 5/4) {
+  .placeholder-work { left:calc(55.2vw - var(--edge)) }
+}
+@media (max-aspect-ratio:5/4), (max-width:959px) {
+  .placeholder-work { display:none }
+  .placeholder-links { gap:var(--contact-gap) }
+  .placeholder-links i:last-child { height:52px }
+  .placeholder-lines { height:min(7.7em, 26svh) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .loading .skeleton .intro { animation:breathe 1.55s ease-in-out infinite alternate }
+  @keyframes breathe { from { opacity:.58 } to { opacity:1 } }
+}
+@media (prefers-reduced-motion:reduce) {
+  .skeleton { transition:none }
+}

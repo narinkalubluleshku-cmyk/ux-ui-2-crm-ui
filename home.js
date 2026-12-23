@@ -707,3 +707,15 @@ viewer.onpointerup = e => {
 addEventListener('resize', measure);
 document.fonts.ready.then(() => { measure(); fitCaption(); });
 measure();
+
+// Only wait for assets visible on the opening screen.
+async function revealHome() {
+  const gradient = new Image();
+  gradient.src = './assets/home/gradient.webp';
+  const ready = [gradient.decode(), avatar.firstElementChild.decode(), document.fonts.ready];
+  if (!compact.matches) ready.push(cards[0].decode());
+  await Promise.allSettled(ready);
+  clearTimeout(window.loadingTimeout);
+  document.documentElement.classList.remove('loading');
+}
+revealHome();

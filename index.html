@@ -50,8 +50,16 @@
         ]
       }
     </script>
+    <style>html { background:#030b12 }</style>
+    <link rel="preload" href="./assets/home/gradient.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="./assets/home/avatar.png" as="image" fetchpriority="high" />
+    <link rel="preload" href="./assets/home/IBMPlexSans-Medium.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./assets/home/IBMPlexMono-Medium.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="./home.css?v=6B5CAD8C399F" />
+    <link rel="stylesheet" href="./home.css?v=D4DB8B511E93" />
+    <script>
+      document.documentElement.classList.add("loading");
+      window.loadingTimeout = setTimeout(() => document.documentElement.classList.remove("loading"), 6500);
+    </script>
     <!-- Yandex.Metrika counter -->
     <script>
       (function (m, e, t, r, i, k, a) {
@@ -96,14 +104,14 @@
       <aside><a href="#top" aria-label="В&nbsp;начало"><img src="assets/home/avatar.png" alt=""></a></aside>
       <div class="caption" aria-live="polite"></div>
       <div class="gallery">
-        <img src="assets/home/1.png" alt="Itway | CRM для&nbsp;приема онлайн-заказов | MVP CRM 0 → 1">
-        <img src="assets/home/2.png" alt="Screen Gallery | Флоу «Избранного» | 5% Adoption Rate · 56% Repeat Usage · 23% Collection Creation Rate">
-        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/3-mobile.png"><img src="assets/home/3.png?v=288EBCC4F4C4" alt="Трекер стресса"></picture>
-        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/4-mobile.png"><img src="assets/home/4.png?v=5EC69DBFAA3A" alt="Билет на&nbsp;электричку"></picture>
-        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/5-mobile.png"><img src="assets/home/5.png?v=139BAD983B07" alt="Тестовое задание: приложение доставки еды и&nbsp;продуктов"></picture>
-        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/6-mobile.png"><img src="assets/home/6.png?v=653981E002EC" alt="Погода"></picture>
-        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/7-mobile.png"><img src="assets/home/7.png?v=51DDFF729E54" alt="Дейтинг"></picture>
-        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/8-mobile.png"><img src="assets/home/8.png?v=0100D0BC0C36" alt="Виджет, отображающий твоё эмоциональное состояние"></picture>
+        <img fetchpriority="high" src="assets/home/1.png" alt="Itway | CRM для&nbsp;приема онлайн-заказов | MVP CRM 0 → 1">
+        <img fetchpriority="low" decoding="async" src="assets/home/2.png" alt="Screen Gallery | Флоу «Избранного» | 5% Adoption Rate · 56% Repeat Usage · 23% Collection Creation Rate">
+        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/3-mobile.png"><img fetchpriority="low" decoding="async" src="assets/home/3.png?v=288EBCC4F4C4" alt="Трекер стресса"></picture>
+        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/4-mobile.png"><img fetchpriority="low" decoding="async" src="assets/home/4.png?v=5EC69DBFAA3A" alt="Билет на&nbsp;электричку"></picture>
+        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/5-mobile.png"><img fetchpriority="low" decoding="async" src="assets/home/5.png?v=139BAD983B07" alt="Тестовое задание: приложение доставки еды и&nbsp;продуктов"></picture>
+        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/6-mobile.png"><img fetchpriority="low" decoding="async" src="assets/home/6.png?v=653981E002EC" alt="Погода"></picture>
+        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/7-mobile.png"><img fetchpriority="low" decoding="async" src="assets/home/7.png?v=51DDFF729E54" alt="Дейтинг"></picture>
+        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/8-mobile.png"><img fetchpriority="low" decoding="async" src="assets/home/8.png?v=0100D0BC0C36" alt="Виджет, отображающий твоё эмоциональное состояние"></picture>
       </div>
       <h2 class="finale" hidden>Твоя команда грустит,<br>потому&nbsp;что в&nbsp;ней нет меня</h2>
       <div class="pager" hidden>
@@ -111,9 +119,17 @@
         <button class="expand"><span></span> <span class="total"></span>  ·  Увеличить</button>
         <button aria-label="Далее">→</button>
       </div>
-      <small class="credit">навайбкожено в&nbsp;Кодекс, 2026</small>
+      <small class="credit">2026</small>
       <output></output>
     </main>
+    <div class="skeleton" aria-hidden="true">
+      <div class="intro">
+        <div class="placeholder-name"></div>
+        <div class="placeholder-lines"></div>
+        <div class="placeholder-links"><i></i><i></i><i></i></div>
+        <div class="placeholder-work"></div>
+      </div>
+    </div>
     <dialog class="viewer" aria-label="Просмотр макета">
       <img alt="" draggable="false">
       <div class="tools">
@@ -123,6 +139,6 @@
         <button aria-label="Закрыть">×</button>
       </div>
     </dialog>
-    <script src="home.js?v=BC7741194968"></script>
+    <script src="home.js?v=2E0066C3E7E2"></script>
   </body>
 </html>
