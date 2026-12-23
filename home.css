@@ -306,3 +306,16 @@ html:has(.viewer[open]) { overflow:hidden }
   position:relative;
   left:var(--ink-offset, 0);
 }
+
+@media (width < 1920px) {
+  .intro .wide-break { display:none }
+}
+
+.credit {
+  position:absolute;
+  justify-self:center;
+  bottom:max(var(--space), env(safe-area-inset-bottom));
+  font-size:var(--small);
+  color:var(--muted);
+}
+.finale[hidden] ~ .credit, .credit:has(+ output:not(:empty)) { display:none }
