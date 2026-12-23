@@ -307,7 +307,7 @@ html:has(.viewer[open]) { overflow:hidden }
   left:var(--ink-offset, 0);
 }
 
-@media (width < 1920px) {
+@media (width < 1500px) {
   .intro .wide-break { display:none }
 }
 
