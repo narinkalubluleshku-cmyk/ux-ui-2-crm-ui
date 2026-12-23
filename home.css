@@ -175,3 +175,24 @@ aside, .caption, output { z-index:1 }
     transition-timing-function:ease-in-out;
   }
 }
+
+.burst {
+  --gold:#eabb65;
+  --silver:#dce7f1;
+  position:fixed;
+  z-index:10;
+  pointer-events:none;
+  width:0;
+  height:0;
+}
+.burst i {
+  position:absolute;
+  background:linear-gradient(125deg,currentColor 15%,white 48%,currentColor 75%);
+  box-shadow:0 0 5px currentColor;
+}
+.burst .foil { width:5px; height:10px; border-radius:1px }
+.burst .spark {
+  width:14px;
+  height:14px;
+  clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);
+}

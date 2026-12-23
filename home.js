@@ -90,6 +90,51 @@ function measure() {
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let marquee;
+function burst(event) {
+  const link = event.target.closest('a, button');
+  if (!link || reducedMotion.matches || event.button !== 0) return;
+  const rect = link.getBoundingClientRect();
+  const origin = document.createElement('div');
+  origin.className = 'burst';
+  origin.setAttribute('aria-hidden', 'true');
+  origin.style.left = (event.detail ? event.clientX : rect.left + rect.width / 2) + 'px';
+  origin.style.top = (event.detail ? event.clientY : rect.top + rect.height / 2) + 'px';
+  document.body.append(origin);
+
+  const random = (low, high) => low + Math.random() * (high - low);
+  const flights = [];
+  for (let i = 0; i < 22; i++) {
+    const piece = document.createElement('i');
+    piece.className = i % 4 === 0 ? 'spark' : 'foil';
+    piece.style.color = i % 3 ? 'var(--gold)' : 'var(--silver)';
+    origin.append(piece);
+    const angle = (i + random(-.35, .35)) * Math.PI * 2 / 22;
+    const speed = random(52, 126);
+    const dx = Math.cos(angle) * speed;
+    const dy = Math.sin(angle) * speed * .74 - 56;
+    const spin = random(-460, 460);
+    const size = random(.65, 1.25);
+    const frames = Array.from({length:25}, (_, j) => {
+      const t = j / 24;
+      const travel = 1 - (1 - t) ** 4;
+      const x = dx * travel;
+      const y = dy * travel + 118 * t * t;
+      const glint = Math.abs(Math.cos(i + t * 11));
+      const scale = size * Math.min(1, t * 14, (1 - t) * 4);
+      const flip = i % 4 ? .2 + .8 * glint : 1;
+      return {
+        transform:'translate(' + x + 'px,' + y + 'px) rotate(' + spin * t + 'deg) scale(' + scale * flip + ',' + scale + ')',
+        opacity:(.55 + .45 * glint) * Math.min(1, (1 - t) * 3)
+      };
+    });
+    flights.push(piece.animate(frames, { duration:random(680, 1050), fill:'both' }).finished);
+  }
+  Promise.allSettled(flights).then(() => origin.remove());
+}
+
+// Capture before the avatar returns to the top or a link opens another tab.
+document.addEventListener('click', burst, true);
+
 function fitCaption() {
   marquee?.cancel();
   caption.scrollLeft = 0;
