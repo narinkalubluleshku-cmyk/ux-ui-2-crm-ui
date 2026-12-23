@@ -1,0 +1,422 @@
+const stage = document.querySelector('main');
+const intro = document.querySelector('.intro');
+const bar = document.querySelector('aside');
+const gallery = document.querySelector('.gallery');
+const caption = document.querySelector('.caption');
+const output = document.querySelector('output');
+const cards = [...gallery.children];
+const laptop = matchMedia("(min-width:960px) and (width < 1920px) and (aspect-ratio > 5/4)");
+const compact = matchMedia('(max-aspect-ratio: 5/4)');
+let start, scale, bottom, distance, center, offsets, active = -1, timer;
+
+document.querySelectorAll('nav a').forEach((link, i) => {
+  const icon = link.cloneNode(false);
+  icon.setAttribute('aria-label', link.textContent);
+  const glyph = document.createElement('span');
+  glyph.className = 'icon';
+  glyph.style.maskImage = 'url("assets/home/' + ['cv', 'mail', 'telegram'][i] + '.svg")';
+  icon.append(glyph);
+  bar.append(icon);
+  if (i !== 1) return;
+  for (const target of [icon, link]) {
+    target.onclick = async event => {
+      event.preventDefault();
+      const email = link.href.slice(7);
+      try {
+        await navigator.clipboard.writeText(email);
+        output.value = 'Почта скопирована';
+      } catch {
+        output.value = email;
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => output.value = '', 2500);
+    };
+  }
+});
+const avatar = bar.firstElementChild;
+const contacts = [...bar.children].slice(1);
+let fadeStart, fadeEnd, dx, dy, ratio;
+avatar.onclick = event => {
+  event.preventDefault();
+  scrollTo(0, 0);
+  syncScroll();
+  document.querySelector('nav a').focus({preventScroll:true});
+};
+
+function measure() {
+  center = stage.clientWidth / 2;
+  const unit = parseFloat(getComputedStyle(document.documentElement).fontSize) / 32;
+  start = compact.matches ? center * 2 : laptop.matches ? center * 1.104 : 1060 * unit;
+  scale = compact.matches ? .75 : (intro.offsetHeight - intro.querySelector('p').offsetTop) / gallery.offsetHeight;
+  bottom = compact.matches ? 0 : (intro.offsetHeight - gallery.offsetHeight) / 2;
+  fullHeight = parseFloat(getComputedStyle(cards[0]).height);
+  stageHeight = stage.clientHeight;
+  const canvasWidth = Math.round(center * 2 * density());
+  const canvasHeight = Math.round(stageHeight * density());
+  if (flow.width !== canvasWidth) flow.width = canvasWidth;
+  if (flow.height !== canvasHeight) flow.height = canvasHeight;
+  scale = Math.min(1, scale);
+  gap = parseFloat(getComputedStyle(gallery).columnGap);
+  widths = cards.map(card => card.offsetWidth);
+  offsets = cards.map(card => card.offsetLeft);
+  distance = Math.round(start - center + widths[0] * scale / 2);
+  stops = [distance];
+  for (let i = 1; i < cards.length; i++) {
+    const stride = gap + (widths[i-1] + widths[i]) * (1 + scale) / 4;
+    stops.push(Math.round(stops[i-1] + stride));
+  }
+  document.body.style.height = stage.clientHeight + stops.at(-1) + exitDistance() + 'px';
+  intro.style.transform = avatar.style.transform = "none";
+  const title = intro.querySelector("h1");
+  const name = title.getBoundingClientRect();
+  const target = avatar.firstElementChild.getBoundingClientRect();
+  const text = intro.querySelector("p").getBoundingClientRect();
+  fadeStart = text.left - stage.getBoundingClientRect().left;
+  fadeEnd = fadeStart + text.width / 2;
+  const bounds = stage.getBoundingClientRect();
+  iconPoints = contacts.map(link => {
+    const rect = link.getBoundingClientRect();
+    return { x:rect.left + rect.width / 2 - bounds.left, y:rect.top + rect.height / 2 - bounds.top };
+  });
+  dx = name.right + parseFloat(getComputedStyle(title).columnGap) - target.left;
+  dy = name.top - target.top;
+  if (compact.matches) {
+    dx += (name.height - target.width) / 2;
+    dy += (name.height - target.height) / 2;
+  }
+  ratio = name.height / target.width;
+  render();
+}
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let marquee;
+function fitCaption() {
+  marquee?.cancel();
+  caption.scrollLeft = 0;
+  const line = caption.firstElementChild;
+  if (!line || reducedMotion.matches) return;
+  const overflow = line.offsetWidth - caption.clientWidth;
+  if (overflow <= 0) return;
+
+  const pause = 1600;
+  const fade = 300;
+  const duration = Math.max(1000, overflow / 32 * 1000) + 2 * (pause + fade);
+  const end = 'translateX(' + -overflow + 'px)';
+  marquee = line.animate([
+    { transform:'none', opacity:0 },
+    { transform:'none', opacity:1, offset:fade / duration },
+    { transform:'none', opacity:1, offset:(fade + pause) / duration },
+    { transform:end, opacity:1, offset:1 - (fade + pause) / duration },
+    { transform:end, opacity:1, offset:1 - fade / duration },
+    { transform:end, opacity:0 }
+  ], { duration, iterations:Infinity });
+}
+reducedMotion.addEventListener('change', fitCaption);
+new ResizeObserver(fitCaption).observe(caption);
+
+let widths, stops, gap, fullHeight, stageHeight;
+const flow = document.createElement('canvas');
+flow.className = 'flow';
+flow.setAttribute('aria-hidden', 'true');
+gallery.after(flow);
+const brush = flow.getContext('2d');
+const density = () => Math.min(2, window.devicePixelRatio);
+reducedMotion.addEventListener('change', syncScroll);
+cards.forEach(card => card.addEventListener('load', render));
+
+function smooth(value) {
+  const x = Math.min(1, Math.max(0, value));
+  return x * x * (3 - 2 * x);
+}
+
+// Sample each image once, avoiding pixel reads from the animated canvas on scroll.
+let iconPoints;
+const samples = new WeakMap();
+function lightAt(card, u, v) {
+  if (!card.naturalWidth || v < 0 || v >= 1) return false;
+  if (!samples.has(card)) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 96;
+    canvas.height = 54;
+    const context = canvas.getContext('2d');
+    context.imageSmoothingQuality = 'high';
+    context.drawImage(card, 0, 0, 96, 54);
+    try {
+      samples.set(card, context.getImageData(0, 0, 96, 54).data);
+    } catch {
+      samples.set(card, null);
+    }
+  }
+  const pixels = samples.get(card);
+  if (!pixels) return false;
+  const i = 4 * (Math.floor(v * 54) * 96 + Math.floor(u * 96));
+  return .213 * pixels[i] + .715 * pixels[i+1] + .072 * pixels[i+2] > 145;
+}
+
+function flowFocus(u, phase, entering) {
+  const softness = .24;
+  const inward = entering ? u : 1 - u;
+  return smooth(((1 + 2 * softness) * phase - inward) / (2 * softness));
+}
+
+// Sweep a soft expansion front from the inward edge to the outward edge.
+// The same curve runs in reverse on exit, mirrored around the viewport center.
+function drawFlow(card, left, width, phase, entering, ratio) {
+  const x0 = Math.round(left * ratio);
+  const span = Math.round(width * ratio);
+  const end = Math.min(flow.width, x0 + span);
+  const base = (stageHeight + fullHeight) / 2;
+  const sourceStep = card.naturalWidth / span;
+  // The straight portions share one transform. Slice only the curved band.
+  const front = 1.48 * phase;
+  const bandStart = Math.floor(x0 + span * (entering ? front - .48 : 1 - front));
+  const bandEnd = Math.ceil(x0 + span * (entering ? front : 1.48 - front));
+  for (let x = Math.max(0, x0); x < end;) {
+    const stop = x < bandStart ? Math.min(end, bandStart) : x >= bandEnd ? end : x + 1;
+    const run = stop - x;
+    const u = (x - x0 + .5) / span;
+    const focus = flowFocus(u, phase, entering);
+    const height = fullHeight * (scale + (1 - scale) * focus);
+    const y = base + bottom * (1 - focus) - height;
+    brush.drawImage(card, (x - x0) * sourceStep, 0, run * sourceStep, card.naturalHeight,
+      x, y * ratio, run, height * ratio);
+    x = stop;
+  }
+}
+
+const finale = document.querySelector('.finale');
+let wordIndex = 0;
+for (const node of [...finale.childNodes]) {
+  if (node.nodeType !== Node.TEXT_NODE) continue;
+  const line = document.createDocumentFragment();
+  for (const word of node.textContent.split(' ')) {
+    if (line.childNodes.length) line.append(' ');
+    const span = document.createElement('span');
+    span.style.setProperty('--order', wordIndex++);
+    span.textContent = word;
+    line.append(span);
+  }
+  node.replaceWith(line);
+}
+
+function exitDistance() {
+  return Math.ceil(center + widths.at(-1) * scale / 2 + gap);
+}
+
+function positionCards() {
+  const end = stops.at(-1) + exitDistance();
+  const scroll = Math.max(0, Math.min(visualScroll, end));
+  const current = stops.findLastIndex(stop => stop <= scroll);
+  const from = current < 0 ? 0 : stops[current];
+  const exiting = current === cards.length - 1;
+  const to = exiting ? end : stops[current + 1];
+  const t = to ? (scroll - from) / (to - from) : 0;
+  const eased = t * t * (3 - 2 * t);
+  const sizes = cards.map((_, i) => {
+    const focus = i === current ? 1 - eased : i === current + 1 ? eased : 0;
+    return scale + (1 - scale) * focus;
+  });
+
+  // Interpolate between neighboring centers while keeping the visible gap fixed.
+  let left;
+  if (current < 0) {
+    left = start + (center - start - widths[0] * scale / 2) * t - widths[0] * (sizes[0] - scale) / 2;
+  } else {
+    const half = widths[current] * sizes[current] / 2;
+    const nextHalf = !exiting ? widths[current + 1] * sizes[current + 1] / 2 : 0;
+    left = center - half - t * (exiting ? exitDistance() : half + gap + nextHalf);
+    for (let i = 0; i < current; i++) left -= widths[i] * sizes[i] + gap;
+  }
+
+  const ratio = density();
+  const bending = brush && !reducedMotion.matches && t > 0 && t < 1;
+  flow.hidden = !bending;
+  if (bending) brush.clearRect(0, 0, flow.width, flow.height);
+  const light = contacts.map(() => false);
+  let next = -1;
+  cards.forEach((card, i) => {
+    const focus = i === current ? 1 - eased : i === current + 1 ? eased : 0;
+    if (left <= center) next = i;
+    card.style.transform = `translate(${left - offsets[i]}px, ${bottom * (1 - focus)}px) scale(${sizes[i]})`;
+    const moving = bending && card.naturalWidth && (i === current || i === current + 1);
+    card.style.opacity = moving ? '0' : '';
+    if (moving) {
+      const entering = i === current + 1;
+      drawFlow(card, left, widths[i] * sizes[i], entering ? t : 1 - t, entering, ratio);
+    }
+    const width = widths[i] * sizes[i];
+    iconPoints.forEach(({x, y}, index) => {
+      const u = (x - left) / width;
+      if (u < 0 || u >= 1) return;
+      const entering = i === current + 1;
+      const local = moving ? flowFocus(u, entering ? t : 1 - t, entering) : focus;
+      const height = fullHeight * (scale + (1 - scale) * local);
+      const base = (stageHeight + fullHeight) / 2 + bottom * (1 - local);
+      light[index] = lightAt(card, u, 1 + (y - base) / height);
+    });
+    left += width + gap;
+  });
+  contacts.forEach((link, i) => link.classList.toggle("on-light", light[i]));
+  const lastRight = left - gap;
+  finale.hidden = !exiting || lastRight > 150;
+  return exiting && t > .5 ? -1 : next;
+}
+
+let captionTimer, exitUntil = 0;
+const background = document.querySelector('.background');
+// The texture is mirrored by the parent. Move each masked region independently.
+function animatePatch(name, rangeX, rangeY, seconds) {
+  const patch = document.createElement('div');
+  patch.className = 'patch ' + name;
+  const texture = document.createElement('div');
+  patch.append(texture);
+  background.append(patch);
+  let motion;
+  const between = (min, max) => min + Math.random() * (max - min);
+  function wander() {
+    motion?.cancel();
+    patch.hidden = reducedMotion.matches;
+    if (patch.hidden) return;
+    const points = [{ transform:'translate(0%, 0%) scale(1)', easing:'ease-in-out' }];
+    for (let i = 0; i < 12; i++) {
+      const x = between(-rangeX, rangeX);
+      const y = between(-rangeY, rangeY);
+      const zoom = 1 + .021 * Math.max(Math.abs(x), Math.abs(y));
+      points.push({ easing:'ease-in-out', transform:`translate(${x}%, ${y}%) scale(${zoom})` });
+    }
+    motion = texture.animate(points, {
+      duration:seconds * 12000, iterations:Infinity, direction:'alternate',
+      easing:'linear'
+    });
+  }
+  reducedMotion.addEventListener('change', wander);
+  wander();
+}
+animatePatch('warm', 5, 10, 9);
+animatePatch('cool', 5, 5, 13);
+
+let drift = 0, targetDrift = 0, frameId = 0, lastTime = 0;
+
+function moveBackground(now) {
+  const dt = Math.max(0, Math.min(0.05, (now - lastTime) / 1000));
+  lastTime = now;
+  const delta = targetDrift - drift;
+  // Ease into the target and cap the speed even after a jump to the last slide.
+  const step = Math.min(Math.abs(delta) * (1 - Math.exp(-dt / 1.35)), dt / 10);
+  drift += Math.sign(delta) * step;
+  if (Math.abs(delta) < .0005) drift = targetDrift;
+  background.style.setProperty('--drift', -center * .14 * drift + 'px');
+  background.style.setProperty('--zoom', 1 + .035 * drift);
+  frameId = drift === targetDrift ? 0 : requestAnimationFrame(moveBackground);
+}
+
+function followScroll() {
+  if (reducedMotion.matches) {
+    cancelAnimationFrame(frameId);
+    frameId = drift = targetDrift = 0;
+    background.removeAttribute('style');
+    return;
+  }
+  targetDrift = Math.min(1, Math.max(0, scrollY / (stops.at(-1) + exitDistance())));
+  if (!frameId) {
+    lastTime = performance.now();
+    frameId = requestAnimationFrame(moveBackground);
+  }
+}
+
+function render() {
+  followScroll();
+  intro.style.transform = 'translateX(' + -visualScroll + 'px)';
+  const fade = Math.max(0, Math.min(1, (visualScroll - fadeStart) / (fadeEnd - fadeStart)));
+  intro.style.opacity = 1 - fade;
+  intro.inert = fade === 1;
+  const remaining = Math.max(0, 1 - visualScroll / fadeEnd);
+  avatar.style.transform = `translate(${dx * remaining}px, ${dy * remaining}px) scale(${1 + (ratio - 1) * remaining})`;
+  const reveal = Math.max(0, fade * 2 - 1);
+  bar.style.setProperty("--icons", reveal);
+  for (const link of contacts) link.inert = reveal === 0;
+  const next = positionCards();
+  if (next === active) return;
+  active = next;
+  clearTimeout(captionTimer);
+  if (reducedMotion.matches) {
+    replaceCaption();
+    return;
+  }
+  // Fade once and wait for the latest selection during a fast scroll.
+  const leaving = caption.hasChildNodes() && !caption.classList.contains('leaving');
+  caption.classList.add('leaving');
+  if (leaving) exitUntil = performance.now() + 250;
+  captionTimer = setTimeout(replaceCaption, Math.max(150, exitUntil - performance.now()));
+}
+
+function replaceCaption() {
+  caption.classList.remove('leaving');
+  marquee?.cancel();
+  caption.replaceChildren();
+  if (active < 0) return;
+  const line = document.createElement('div');
+  line.className = 'caption-line';
+  for (const part of cards[active].alt.split(' | ')) {
+    const span = document.createElement('span');
+    span.textContent = part;
+    if (part.startsWith('MVP')) span.innerHTML = '<em>MVP CRM </em>0 → 1';
+    if (active === 1 && part.includes('%')) {
+      span.replaceChildren();
+      for (const [i, metric] of part.split(' · ').entries()) {
+        const [value, ...label] = metric.split(' ');
+        const muted = document.createElement('em');
+        muted.textContent = label.join(' ');
+        span.append(i ? ' · ' : '', value + ' ', muted);
+      }
+    }
+    line.append(span);
+  }
+  caption.append(line);
+  fitCaption();
+
+}
+addEventListener('wheel', event => {
+  if (!event.ctrlKey && Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+    event.preventDefault();
+    scrollBy(0, event.deltaX);
+  }
+}, {passive:false});
+addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft')
+    scrollBy(0, (event.key === 'ArrowRight' ? 1 : -1) * center / 3);
+});
+// Filter wheel steps using elapsed time so every layer follows the same position.
+let visualScroll = scrollY, intermediate = scrollY, scrollFrame = 0, scrollTime = 0;
+function syncScroll() {
+  cancelAnimationFrame(scrollFrame);
+  scrollFrame = 0;
+  visualScroll = intermediate = scrollY;
+  render();
+}
+
+function advanceScroll(now) {
+  const dt = Math.min(20, Math.max(0, now - scrollTime));
+  scrollTime = now;
+  const target = scrollY;
+  const amount = 1 - Math.exp(-dt / 52);
+  intermediate += (target - intermediate) * amount;
+  visualScroll += (intermediate - visualScroll) * amount;
+  if (Math.abs(target - visualScroll) + Math.abs(target - intermediate) < .25) {
+    syncScroll();
+    return;
+  }
+  render();
+  scrollFrame = requestAnimationFrame(advanceScroll);
+}
+
+addEventListener('scroll', () => {
+  if (reducedMotion.matches || Math.abs(scrollY - visualScroll) > stage.clientWidth)
+    return syncScroll();
+  if (scrollFrame || scrollY === visualScroll) return;
+  scrollTime = performance.now();
+  scrollFrame = requestAnimationFrame(advanceScroll);
+}, {passive:true});
+addEventListener('resize', measure);
+document.fonts.ready.then(() => { measure(); fitCaption(); });
+measure();
