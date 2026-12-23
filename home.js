@@ -43,6 +43,44 @@ avatar.onclick = event => {
   document.querySelector('nav a').focus({preventScroll:true});
 };
 
+// Keep native wrapping and justification. Only move the ink of each line's
+// first word, without changing its layout width or the size of the hit area.
+const description = intro.querySelector('p');
+const words = [];
+const walker = document.createTreeWalker(description, NodeFilter.SHOW_TEXT);
+const nodes = [];
+while (walker.nextNode()) nodes.push(walker.currentNode);
+for (const node of nodes) {
+  const fragment = document.createDocumentFragment();
+  for (const token of node.data.split(/( +)/)) {
+    if (!token || token.startsWith(' ')) {
+      fragment.append(token);
+      continue;
+    }
+    const word = document.createElement('span');
+    word.textContent = token;
+    fragment.append(word);
+    words.push(word);
+  }
+  node.replaceWith(fragment);
+}
+
+const ink = document.createElement('canvas').getContext('2d');
+function alignInk(block, parts) {
+  const style = getComputedStyle(block);
+  const em = parseFloat(style.fontSize);
+  ink.font = style.fontWeight + ' 256px ' + style.fontFamily;
+  let previousTop;
+  const shifts = parts.map(part => {
+    const top = part.offsetTop;
+    const first = top !== previousTop;
+    previousTop = top;
+    if (!first) return 0;
+    return ink.measureText(part.textContent[0]).actualBoundingBoxLeft * em / 256;
+  });
+  parts.forEach((part, i) => part.style.setProperty('--ink-offset', shifts[i] + 'px'));
+}
+
 function measure() {
   const previous = stops && [0, ...stops, stops.at(-1) + exitDistance()];
   const oldWidth = center * 2;
@@ -71,6 +109,10 @@ function measure() {
   document.body.style.height = stage.clientHeight + stops.at(-1) + exitDistance() + 'px';
   intro.style.transform = avatar.style.transform = "none";
   const title = intro.querySelector("h1");
+  alignInk(title, [title]);
+  alignInk(description, words);
+  for (const link of intro.querySelectorAll('nav a:not(:last-child)')) alignInk(link, [link]);
+  if (!finale.hidden) alignInk(finale, [...finale.querySelectorAll('span')]);
   const name = title.getBoundingClientRect();
   const target = avatar.firstElementChild.getBoundingClientRect();
   const text = intro.querySelector("p").getBoundingClientRect();
@@ -326,7 +368,9 @@ function positionCards() {
   });
   contacts.forEach((link, i) => link.classList.toggle("on-light", light[i]));
   const lastRight = left - gap;
+  const wasHidden = finale.hidden;
   finale.hidden = !exiting || lastRight > 150;
+  if (wasHidden && !finale.hidden) alignInk(finale, [...finale.querySelectorAll('span')]);
   return exiting && t > .5 ? -1 : next;
 }
 

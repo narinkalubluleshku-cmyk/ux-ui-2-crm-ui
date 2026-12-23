@@ -241,7 +241,7 @@ button:active { color:var(--hover) }
   main { touch-action:pan-y pinch-zoom }
   main.at-start { touch-action:pinch-zoom }
   .background { left:64%; transform:translateX(var(--drift, 0px)) translate(-64%, -70.14%) scaleX(-1) scale(var(--zoom, 1)) }
-  .intro { width:min(90vw, 620px); min-height:0; gap:var(--intro-gap); justify-self:center; align-self:stretch;
+  .intro { width:min(90vw, 620px); width:min(calc(100vw - 2 * round(nearest, 5vw, 1px)), 620px); min-height:0; gap:var(--intro-gap); justify-self:center; align-self:stretch;
     margin: max(var(--gap), env(safe-area-inset-top)) 0 max(var(--gap), var(--safe)) }
   .intro p { color:#ffffffb8; text-align:left; letter-spacing:.01em }
   nav a:not(:last-child) { position:relative }
@@ -300,4 +300,9 @@ html:has(.viewer[open]) { overflow:hidden }
 .tools button:nth-child(2) { width:64px; font-size:14px }
 @media (orientation:landscape) {
   .tools { right:10px; bottom:auto; flex-direction:column }
+}
+
+.intro h1, .intro p span, .intro nav a:not(:last-child), .finale span {
+  position:relative;
+  left:var(--ink-offset, 0);
 }
