@@ -18,7 +18,9 @@
 body { margin:0; color:white; font:500 var(--body)/1.4 "DM Mono",Arial,sans-serif }
 main {
   position:sticky; top:0; margin:auto; overflow:clip;
-  max-width:1920px; height:100dvh;
+  --content-width:min(100%, 1920px);
+  --gutter:calc((100% - var(--content-width)) / 2);
+  height:100dvh;
   display:grid; align-items:center;
 }
 .background {
@@ -49,7 +51,7 @@ main {
 }
 .intro,aside,.gallery { grid-area:1/1; position:relative; display:flex }
 .intro,aside,nav { flex-direction:column; align-items:flex-start }
-.intro { margin-left:var(--edge); width:23.75rem; gap:var(--gap); min-height:19.8125rem }
+.intro { margin-left:calc(var(--gutter) + var(--edge)); width:23.75rem; gap:var(--gap); min-height:19.8125rem }
 h1,p,nav a { margin:0; text-box:trim-both cap alphabetic }
 h1 { display:flex; gap:var(--space); font:inherit; font-size:var(--title); line-height:.725 }
 h1 { width:max-content }
@@ -69,7 +71,7 @@ aside a:first-child:hover img { filter:invert(1) }
 @media (prefers-reduced-motion:no-preference) {
   a:not(:active), aside a:not(:active) img { transition:color 70ms, background-color 70ms, filter 70ms }
 }
-aside { gap:.5625rem; margin-left:var(--edge); align-self:center; transform:translateY(-6.0625rem); width:max-content }
+aside { gap:.5625rem; margin-left:calc(var(--gutter) + var(--edge)); align-self:center; transform:translateY(-6.0625rem); width:max-content }
 aside a { display:grid; place-items:center; width:1.5rem; aspect-ratio:1 }
 aside img, aside .icon { width:.75rem }
 aside a:first-child img { width:100% }
@@ -78,11 +80,11 @@ aside .icon { aspect-ratio:1; background:currentColor; mask:center / contain no-
 [inert] { visibility:hidden }
 .gallery { width:max-content; gap:var(--gallery-gap); pointer-events:none }
 .gallery img { transform-origin:left bottom; height:24.375rem; aspect-ratio:16/9 }
-.gallery img:nth-child(2) { aspect-ratio:3374/2160 }
+.gallery > img:nth-child(2) { aspect-ratio:3374/2160 }
 .caption,output { position:absolute; justify-self:center }
-.caption { top:calc(50% - 13.6875rem); width:calc(100% - 2 * var(--edge)); overflow:hidden; white-space:nowrap }
+.caption { top:calc(50% - 13.6875rem); width:calc(var(--content-width) - 2 * var(--edge)); overflow:hidden; white-space:nowrap }
 .caption span + span { margin-left:.78125rem; padding-left:.78125rem; border-left:1px solid #fff5; line-height:1 }
-.caption em { color:var(--muted); font-style:normal }
+.caption em, .expand .total { color:var(--muted); font-style:normal }
 output { bottom:var(--space) }
 @media (max-aspect-ratio: 5/4) {
   :root { font-size:clamp(16px,3vw,26px); --edge:5vw; --body:16px; --small:15px; --gap:24px; --gallery-gap:48px }
@@ -141,7 +143,7 @@ aside, .caption, output { z-index:1 }
   position:absolute;
   justify-self:center;
   margin:0;
-  max-width:76%;
+  max-width:min(76%, 1459px);
   text-align:left;
   text-wrap:balance;
   font:inherit;
@@ -195,4 +197,80 @@ aside, .caption, output { z-index:1 }
   width:14px;
   height:14px;
   clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);
+}
+
+.gallery picture { display:contents }
+.gallery { align-items:center }
+.pager { display:none }
+button {
+  background:none; border:none; color:inherit; font:inherit; cursor:pointer;
+  min-width:44px; min-height:44px; padding:0;
+}
+button:active { color:var(--hover) }
+@media (max-aspect-ratio:5/4), (max-width:959px) {
+  :root {
+    --edge:5vw; --space:16px; --gap:clamp(20px,4svh,40px);
+    --gallery-gap:6vw; --body:clamp(16px,2.4vw,20px);
+    --small:clamp(14px,2vw,16px); --title:clamp(42px,13vw,72px);
+    --safe: max(16px,env(safe-area-inset-bottom));
+    --work-size:min(90vw, 58svh);
+  }
+  main { touch-action:pan-y pinch-zoom }
+  main.at-start { touch-action:pinch-zoom }
+  .background { left:64%; transform:translateX(var(--drift, 0px)) translate(-64%, -70.14%) scaleX(-1) scale(var(--zoom, 1)) }
+  .intro { width:min(90vw, 620px); min-height:0; gap:var(--gap); justify-self:center; align-self:stretch;
+    margin: max(var(--gap), env(safe-area-inset-top)) 0 max(var(--gap), var(--safe)) }
+  .intro p { color:#ffffffb8; text-align:left; letter-spacing:.01em }
+  .intro nav { gap:clamp(4px,1.5svh,16px); align-items:flex-start }
+  nav a { min-height:44px; display:grid; place-items:center }
+  nav a:last-child { padding:0 var(--space); min-height:52px }
+  aside { flex-direction:row; width:90vw; justify-content:flex-start; gap:6px; transform:none; align-self:start; margin-top:max(12px,env(safe-area-inset-top)) }
+  aside a { width:44px }
+  aside a:first-child { margin-right:auto; transform-origin:center }
+  aside a:first-child img { width:32px }
+  aside .icon { width:22px }
+  .gallery img { height:auto; width:min(90vw, 90svh); flex:none }
+  .gallery picture img { width:var(--work-size); aspect-ratio:2180/2160 }
+  .gallery picture:last-child img { aspect-ratio:1 }
+  .caption { top:calc(25% - var(--work-size) / 4 + 30px); transform:translateY(-50%); font-size:clamp(14px,2vw,18px) }
+  .pager:not([hidden]) {
+    position:absolute; display:flex; align-items:center; justify-self:center;
+    bottom:calc(var(--safe) + 2svh); font-size:var(--small); z-index:2;
+  }
+  .pager { width:min(90vw,420px); justify-content:space-between }
+  .pager button:not(.expand) { font-size:24px }
+  .expand { white-space:pre }
+  output { bottom:calc(var(--safe) + 2svh + 48px); z-index:2; font-size:14px }
+  .finale { max-width:90vw; font-size:min(6.6vw,48px) }
+}
+@media (max-height:680px) and (max-width:600px) {
+  :root { --gap:16px; --body:15px; --title:40px }
+}
+@media (max-width:959px) and (orientation:landscape) {
+  :root { --title:34px; --gap:14px; --body:14px; --small:13px; --work-size:56svh }
+  .intro { width:90vw; max-width:760px }
+  .intro nav { gap:0 }
+  nav a:last-child { width:auto; padding-inline:12px; min-height:44px }
+  .pager:not([hidden]) { bottom:2px }
+  aside { margin-top:4px }
+  .caption { top:13%; width:58vw; font-size:13px }
+  output { bottom:48px }
+}
+html:has(.viewer[open]) { overflow:hidden }
+.viewer {
+  position:fixed; inset:0; margin:0; padding:0; border:0;
+  width:100%; height:100dvh; max-width:none; max-height:none;
+  background:var(--deep-blue); color:white; overflow:hidden;
+  touch-action:none; user-select:none; overscroll-behavior:contain;
+}
+.viewer[open] { display:grid; place-items:center }
+.viewer img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none; min-height:0 }
+.tools {
+  position:absolute; bottom:max(14px,env(safe-area-inset-bottom)); display:flex;
+  align-items:center; gap:6px; padding:4px; background:#030b12e6; border-radius:32px;
+  font-size:24px;
+}
+.tools button:nth-child(2) { width:64px; font-size:14px }
+@media (orientation:landscape) {
+  .tools { right:10px; bottom:auto; flex-direction:column }
 }

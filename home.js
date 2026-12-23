@@ -4,9 +4,9 @@ const bar = document.querySelector('aside');
 const gallery = document.querySelector('.gallery');
 const caption = document.querySelector('.caption');
 const output = document.querySelector('output');
-const cards = [...gallery.children];
+const cards = [...gallery.querySelectorAll('img')];
 const laptop = matchMedia("(min-width:960px) and (width < 1920px) and (aspect-ratio > 5/4)");
-const compact = matchMedia('(max-aspect-ratio: 5/4)');
+const compact = matchMedia('(max-aspect-ratio: 5/4), (max-width: 959px)');
 let start, scale, bottom, distance, center, offsets, active = -1, timer;
 
 document.querySelectorAll('nav a').forEach((link, i) => {
@@ -44,12 +44,15 @@ avatar.onclick = event => {
 };
 
 function measure() {
+  const previous = stops && [0, ...stops, stops.at(-1) + exitDistance()];
+  const oldWidth = center * 2;
   center = stage.clientWidth / 2;
   const unit = parseFloat(getComputedStyle(document.documentElement).fontSize) / 32;
-  start = compact.matches ? center * 2 : laptop.matches ? center * 1.104 : 1060 * unit;
+  const gutter = Math.max(0, center - 960);
+  start = compact.matches ? center * 2 : laptop.matches ? center * 1.104 : gutter + 1060 * unit;
   scale = compact.matches ? .75 : (intro.offsetHeight - intro.querySelector('p').offsetTop) / gallery.offsetHeight;
   bottom = compact.matches ? 0 : (intro.offsetHeight - gallery.offsetHeight) / 2;
-  fullHeight = parseFloat(getComputedStyle(cards[0]).height);
+  heights = cards.map(card => parseFloat(getComputedStyle(card).height));
   stageHeight = stage.clientHeight;
   const canvasWidth = Math.round(center * 2 * density());
   const canvasHeight = Math.round(stageHeight * density());
@@ -71,7 +74,7 @@ function measure() {
   const name = title.getBoundingClientRect();
   const target = avatar.firstElementChild.getBoundingClientRect();
   const text = intro.querySelector("p").getBoundingClientRect();
-  fadeStart = text.left - stage.getBoundingClientRect().left;
+  fadeStart = text.left - stage.getBoundingClientRect().left - gutter;
   fadeEnd = fadeStart + text.width / 2;
   const bounds = stage.getBoundingClientRect();
   iconPoints = contacts.map(link => {
@@ -85,13 +88,21 @@ function measure() {
     dy += (name.height - target.height) / 2;
   }
   ratio = name.height / target.width;
+  if (previous && oldWidth !== center * 2 && (compact.matches || oldWidth < 960)) {
+    const i = previous.findLastIndex(y => y <= visualScroll);
+    const positions = [0, ...stops, stops.at(-1) + exitDistance()];
+    const fraction = (visualScroll - previous[i]) / (previous[i+1] - previous[i] || 1);
+    scrollTo(0, positions[i] + fraction * (positions[i+1] - positions[i] || 0));
+    syncScroll();
+    return;
+  }
   render();
 }
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let marquee;
 function burst(event) {
-  const link = event.target.closest('a, button');
+  const link = event.target.closest('a');
   if (!link || reducedMotion.matches || event.button !== 0) return;
   const rect = link.getBoundingClientRect();
   const origin = document.createElement('div');
@@ -159,7 +170,7 @@ function fitCaption() {
 reducedMotion.addEventListener('change', fitCaption);
 new ResizeObserver(fitCaption).observe(caption);
 
-let widths, stops, gap, fullHeight, stageHeight;
+let widths, stops, gap, heights, stageHeight;
 const flow = document.createElement('canvas');
 flow.className = 'flow';
 flow.setAttribute('aria-hidden', 'true');
@@ -167,7 +178,10 @@ gallery.after(flow);
 const brush = flow.getContext('2d');
 const density = () => Math.min(2, window.devicePixelRatio);
 reducedMotion.addEventListener('change', syncScroll);
-cards.forEach(card => card.addEventListener('load', render));
+cards.forEach(card => card.addEventListener('load', () => {
+  samples.delete(card);
+  render();
+}));
 
 function smooth(value) {
   const x = Math.min(1, Math.max(0, value));
@@ -206,7 +220,7 @@ function flowFocus(u, phase, entering) {
 
 // Sweep a soft expansion front from the inward edge to the outward edge.
 // The same curve runs in reverse on exit, mirrored around the viewport center.
-function drawFlow(card, left, width, phase, entering, ratio) {
+function drawFlow(card, fullHeight, left, width, phase, entering, ratio) {
   const x0 = Math.round(left * ratio);
   const span = Math.round(width * ratio);
   const end = Math.min(flow.width, x0 + span);
@@ -287,7 +301,7 @@ function positionCards() {
     card.style.opacity = moving ? '0' : '';
     if (moving) {
       const entering = i === current + 1;
-      drawFlow(card, left, widths[i] * sizes[i], entering ? t : 1 - t, entering, ratio);
+      drawFlow(card, heights[i], left, widths[i] * sizes[i], entering ? t : 1 - t, entering, ratio);
     }
     const width = widths[i] * sizes[i];
     iconPoints.forEach(({x, y}, index) => {
@@ -295,6 +309,7 @@ function positionCards() {
       if (u < 0 || u >= 1) return;
       const entering = i === current + 1;
       const local = moving ? flowFocus(u, entering ? t : 1 - t, entering) : focus;
+      const fullHeight = heights[i];
       const height = fullHeight * (scale + (1 - scale) * local);
       const base = (stageHeight + fullHeight) / 2 + bottom * (1 - local);
       light[index] = lightAt(card, u, 1 + (y - base) / height);
@@ -381,6 +396,9 @@ function render() {
   bar.style.setProperty("--icons", reveal);
   for (const link of contacts) link.inert = reveal === 0;
   const next = positionCards();
+  pager.hidden = next < 0;
+  stage.classList.toggle('at-start', visualScroll === 0);
+  if (next >= 0 && next !== active) expand.firstElementChild.textContent = next + 1;
   if (next === active) return;
   active = next;
   clearTimeout(captionTimer);
@@ -422,12 +440,18 @@ function replaceCaption() {
 
 }
 addEventListener('wheel', event => {
-  if (!event.ctrlKey && Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+  if (compact.matches && !viewer.open && !event.ctrlKey && scrollY === 0 && (event.deltaX || event.deltaY)) {
+    event.preventDefault();
+    goToWork(0);
+    return;
+  }
+  if (!viewer.open && !event.ctrlKey && Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
     event.preventDefault();
     scrollBy(0, event.deltaX);
   }
 }, {passive:false});
 addEventListener('keydown', event => {
+  if (viewer.open) return;
   if (event.key === 'ArrowRight' || event.key === 'ArrowLeft')
     scrollBy(0, (event.key === 'ArrowRight' ? 1 : -1) * center / 3);
 });
@@ -462,6 +486,172 @@ addEventListener('scroll', () => {
   scrollTime = performance.now();
   scrollFrame = requestAnimationFrame(advanceScroll);
 }, {passive:true});
+const pager = document.querySelector('.pager');
+const [prev, expand, nextButton] = pager.children;
+expand.querySelector('.total').textContent = '/ ' + cards.length;
+const viewer = document.querySelector('.viewer');
+const enlarged = viewer.querySelector('img');
+const [minus, reset, plus, closeButton] = viewer.querySelectorAll('button');
+
+function goToWork(index) {
+  scrollTo(0, index < 0 ? 0 : stops[index] ?? stops.at(-1) + exitDistance());
+}
+prev.onclick = () => goToWork(active - 1);
+nextButton.onclick = () => goToWork(active + 1);
+expand.onclick = () => showWork(active);
+
+// Vertical gestures stay native. A horizontal drag follows the finger.
+let swipe, settleTimer, touching = false;
+function settleGallery() {
+  clearTimeout(settleTimer);
+  if (!compact.matches || touching || viewer.open || swipe?.drag) return;
+  settleTimer = setTimeout(() => {
+    if (!touching && !viewer.open && compact.matches) goToWork(nearestSlide(scrollY));
+  }, 165);
+}
+stage.addEventListener('touchstart', () => {
+  touching = true;
+  clearTimeout(settleTimer);
+}, { passive:true });
+function endTouch(event) {
+  touching = event.touches.length > 0;
+  settleGallery();
+}
+stage.addEventListener('touchend', endTouch, { passive:true });
+stage.addEventListener('touchcancel', endTouch, { passive:true });
+addEventListener('scroll', settleGallery, { passive:true });
+stage.addEventListener('pointerdown', e => {
+  if (!compact.matches || !e.isPrimary || (scrollY > 0 && e.target.closest('button,a'))) {
+    swipe = null;
+    return;
+  }
+  swipe = { x:e.clientX, y:e.clientY, start:scrollY, index:nearestSlide(scrollY) };
+});
+function nearestSlide(position) {
+  const points = [0, ...stops, stops.at(-1) + exitDistance()];
+  return points.reduce((best, y, i) =>
+    Math.abs(position - y) < Math.abs(position - points[best]) ? i : best, 0) - 1;
+}
+stage.addEventListener('pointermove', e => {
+  if (!swipe) return;
+  const dx = swipe.x - e.clientX;
+  if (swipe.start === 0) {
+    // At the opening screen any swipe direction leads to the first work.
+    const travel = Math.hypot(dx, swipe.y - e.clientY);
+    if (!swipe.drag && travel > 10) {
+      swipe.drag = true;
+      stage.setPointerCapture(e.pointerId);
+    }
+    if (swipe.drag) {
+      scrollTo(0, Math.min(distance, travel));
+      syncScroll();
+    }
+    return;
+  }
+  if (!swipe.drag && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - swipe.y)) {
+    swipe.drag = true;
+    stage.setPointerCapture(e.pointerId);
+  }
+  if (swipe.drag) {
+    scrollTo(0, swipe.start + dx);
+    syncScroll();
+  }
+});
+stage.addEventListener('pointercancel', () => { swipe = null; });
+stage.addEventListener('pointerup', e => {
+  if (!swipe) return;
+  const { x, y, drag, index, start:origin } = swipe;
+  swipe = null;
+  const dx = x - e.clientX;
+  if (drag) {
+    if (origin === 0) return goToWork(0);
+    goToWork(Math.abs(dx) > Math.min(60, center * .24) ? index + Math.sign(dx) : index);
+  } else if (Math.hypot(dx, y - e.clientY) < 9) {
+    const hit = cards.findIndex(card => {
+      const r = card.getBoundingClientRect();
+      return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+    });
+    if (hit >= 0) showWork(hit);
+  }
+});
+
+const fingers = new Map();
+let zoom = 1, panX = 0, panY = 0, lastTap = 0;
+function showWork(index) {
+  const card = cards[index];
+  if (!card || viewer.open) return;
+  clearTimeout(settleTimer);
+  goToWork(index);
+  syncScroll();
+  enlarged.alt = card.alt;
+  enlarged.src = card.currentSrc || card.src;
+  viewer.showModal();
+  lastTap = 0;
+  fitWork();
+}
+function fitWork() {
+  zoom = 1;
+  panX = panY = 0;
+  paintWork();
+}
+function paintWork() {
+  const w = viewer.clientWidth, h = viewer.clientHeight;
+  const aspect = enlarged.naturalWidth / enlarged.naturalHeight || 1;
+  const limit = (v, size) => Math.sign(v) * Math.min(Math.abs(v), Math.max(0, size / 2));
+  panX = limit(panX, Math.min(w, h * aspect) * zoom - w);
+  panY = limit(panY, Math.min(h, w / aspect) * zoom - h);
+  enlarged.style.transform = 'translate(' + panX + 'px,' + panY + 'px) scale(' + zoom + ')';
+  reset.textContent = Math.round(zoom * 100) + '%';
+}
+function zoomAt(value, x = 0, y = 0) {
+  const level = Math.min(10, Math.max(1, value));
+  panX = x + (panX - x) * level / zoom;
+  panY = y + (panY - y) * level / zoom;
+  zoom = level;
+  paintWork();
+}
+minus.onclick = () => zoomAt(zoom / 1.6);
+plus.onclick = () => zoomAt(zoom * 1.6);
+reset.onclick = fitWork;
+closeButton.onclick = () => viewer.close();
+viewer.onclose = () => fingers.clear();
+addEventListener('resize', () => { if (viewer.open) paintWork(); });
+
+function gesture() {
+  const [a, b = a] = fingers.values();
+  return { x:(a.x + b.x - viewer.clientWidth) / 2,
+    y:(a.y + b.y - viewer.clientHeight) / 2,
+    span:Math.hypot(a.x - b.x, a.y - b.y) };
+}
+viewer.onpointerdown = e => {
+  if (e.target.closest('.tools') || fingers.size >= 2) return;
+  viewer.setPointerCapture(e.pointerId);
+  fingers.set(e.pointerId, { x:e.clientX, y:e.clientY, moved:false });
+  if (fingers.size === 2) for (const point of fingers.values()) point.moved = true;
+};
+viewer.onpointermove = e => {
+  const point = fingers.get(e.pointerId);
+  if (!point) return;
+  const before = gesture();
+  if (Math.hypot(point.x - e.clientX, point.y - e.clientY) > 1) point.moved = true;
+  point.x = e.clientX;
+  point.y = e.clientY;
+  const after = gesture();
+  panX += after.x - before.x;
+  panY += after.y - before.y;
+  zoomAt(before.span ? zoom * after.span / before.span : zoom, after.x, after.y);
+};
+viewer.onpointercancel = e => fingers.delete(e.pointerId);
+viewer.onpointerup = e => {
+  const point = fingers.get(e.pointerId);
+  fingers.delete(e.pointerId);
+  if (!point || point.moved) return;
+  if (e.timeStamp - lastTap < 320 && lastTap) {
+    zoomAt(zoom > 1 ? 1 : 3, e.clientX - viewer.clientWidth / 2, e.clientY - viewer.clientHeight / 2);
+    lastTap = 0;
+  } else lastTap = e.timeStamp;
+};
+
 addEventListener('resize', measure);
 document.fonts.ready.then(() => { measure(); fitCaption(); });
 measure();
