@@ -82,13 +82,20 @@ function measure() {
     const rect = link.getBoundingClientRect();
     return { x:rect.left + rect.width / 2 - bounds.left, y:rect.top + rect.height / 2 - bounds.top };
   });
-  dx = name.right + parseFloat(getComputedStyle(title).columnGap) - target.left;
-  dy = name.top - target.top;
+  // The trimmed heading spans the cap height down to the baseline.
+  const pixel = window.devicePixelRatio || 1;
+  const metrics = document.createElement("canvas").getContext("2d");
+  const style = getComputedStyle(title);
+  metrics.font = style.fontWeight + " " + style.fontSize + " " + style.fontFamily;
+  const cap = metrics.measureText("М").actualBoundingBoxAscent || name.height;
+  const diameter = Math.round(cap * pixel) / pixel;
+  dx = name.right + parseFloat(style.columnGap) - target.left;
+  dy = Math.round(name.bottom * pixel) / pixel - diameter - target.top;
   if (compact.matches) {
-    dx += (name.height - target.width) / 2;
-    dy += (name.height - target.height) / 2;
+    dx += (diameter - target.width) / 2;
+    dy += (diameter - target.height) / 2;
   }
-  ratio = name.height / target.width;
+  ratio = diameter / target.width;
   if (previous && oldWidth !== center * 2 && (compact.matches || oldWidth < 960)) {
     const i = previous.findLastIndex(y => y <= visualScroll);
     const positions = [0, ...stops, stops.at(-1) + exitDistance()];

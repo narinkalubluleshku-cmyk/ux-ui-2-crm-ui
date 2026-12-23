@@ -63,8 +63,8 @@ main {
 .intro,aside,nav { flex-direction:column; align-items:flex-start }
 .intro { margin-left:calc(var(--gutter) + var(--edge)); width:23.75rem; gap:var(--intro-gap); min-height:19.8125rem }
 h1,p,nav a { margin:0; text-box:trim-both cap alphabetic }
-h1 { display:flex; gap:var(--space); font:inherit; font-size:var(--title); line-height:.725 }
-h1 { width:max-content }
+h1 { width:max-content; column-gap:var(--space); font:inherit; font-size:var(--title); line-height:1 }
+
 h1, .finale { color:rgb(255 255 255 / 80%) }
 p { letter-spacing:.045em; text-align:justify; color:var(--muted) }
 strong { color:white; font-weight:inherit }
