@@ -332,13 +332,12 @@ const photos = [...board.querySelectorAll('img')];
 const aboutPhoto = board.querySelector('.about-photo');
 const reader = document.querySelector('.about-reader');
 function readAbout() {
-  if (!reader.querySelector('.about-copy')) {
-    reader.append(aboutPhoto.querySelector('.about-copy').cloneNode(true));
-    reader.style.setProperty('--reader-photo', 'url("' + aboutPhoto.querySelector('img').src + '")');
-  }
-  reader.showModal();
+  if (reader.open) return;
+  if (compact.matches) reader.showModal();
+  else reader.show();
   reader.scrollTop = 0;
 }
+compact.addEventListener('change', () => reader.close());
 aboutPhoto.onkeydown = event => {
   if (event.key === 'Enter' || event.key === ' ') {
     event.preventDefault();
@@ -349,6 +348,17 @@ aboutPhoto.onkeydown = event => {
 let pan = null;
 let wallReveal = null;
 let lastEntryWheel = -Infinity;
+async function openAfterPhotos(reveal) {
+  if (!reveal) return;
+  try {
+    await reveal.finished;
+  } catch {
+    return; // Left the wall before its fade finished.
+  }
+  await Promise.allSettled(photos.map(photo => photo.decode()));
+  await Promise.allSettled(photos.flatMap(photo => photo.getAnimations().map(a => a.finished)));
+  if (!wall.hidden && wallReveal === reveal) readAbout();
+}
 let photoScale = 1;
 let focusX = 348, focusY = 226;
 
@@ -376,6 +386,7 @@ function layoutWall() {
 function showWall(visible) {
   if (visible === !wall.hidden) return;
   wall.hidden = !visible;
+  if (!visible) reader.close();
   stage.classList.toggle('with-photos', visible);
   pan = null;
   lastEntryWheel = -Infinity;
@@ -385,6 +396,7 @@ function showWall(visible) {
     focusY = stage.clientHeight > stage.clientWidth ? 194 : 226;
     layoutWall();
     wallReveal = wall.getAnimations().find(animation => animation.animationName === 'photos-in');
+    openAfterPhotos(wallReveal);
   }
 }
 
@@ -619,7 +631,7 @@ function replaceCaption() {
 
 }
 addEventListener('wheel', event => {
-  if (reader.open) return;
+  if (reader.open && (compact.matches || reader.contains(event.target))) return;
   if (!wall.hidden && !event.ctrlKey) {
     event.preventDefault();
     // Discard the tail of the scroll that brought the gallery to the wall.
@@ -646,6 +658,10 @@ addEventListener('wheel', event => {
   }
 }, {passive:false});
 addEventListener('keydown', event => {
+  if (reader.open && !compact.matches && event.key === 'Escape') {
+    reader.close();
+    return;
+  }
   if (viewer.open || reader.open) return;
   if (!wall.hidden) {
     if (event.key === 'Escape') goToWork(cards.length - 1);
