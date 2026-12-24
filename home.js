@@ -257,7 +257,7 @@ flow.setAttribute('aria-hidden', 'true');
 gallery.after(flow);
 const brush = flow.getContext('2d');
 // Limit the moving canvas to a 4K pixel budget on high-density monitors.
-const density = () => Math.min(2, window.devicePixelRatio,
+const density = () => Math.min(compact.matches ? 3 : 2, window.devicePixelRatio,
   8192 / (2 * center), Math.sqrt(3840 * 2160 / (2 * center * stageHeight)));
 reducedMotion.addEventListener('change', syncScroll);
 cards.forEach(card => card.addEventListener('load', () => {
@@ -474,7 +474,9 @@ function positionCards() {
   }
 
   const ratio = density();
-  const bending = brush && !reducedMotion.matches && t > 0 && t < 1;
+  // Keep the same surface at mobile snap points, including the last frame.
+  const bending = brush && !reducedMotion.matches &&
+    (compact.matches ? scroll > 0 && scroll < end : t > 0 && t < 1);
   flow.hidden = !bending;
   if (bending) brush.clearRect(0, 0, flow.width, flow.height);
   const light = contacts.map(() => false);
@@ -483,18 +485,18 @@ function positionCards() {
     const focus = i === current ? 1 - eased : i === current + 1 ? eased : 0;
     if (left <= center) next = i;
     card.style.transform = `translate(${left - offsets[i]}px, ${bottom * (1 - focus)}px) scale(${sizes[i]})`;
-    const moving = bending && card.naturalWidth && (i === current || i === current + 1);
+    const moving = bending && card.naturalWidth && (compact.matches || i === current || i === current + 1);
+    const entering = i === current + 1;
+    const phase = entering ? t : i === current ? 1 - t : 0;
     card.style.opacity = moving ? '0' : '';
     if (moving) {
-      const entering = i === current + 1;
-      drawFlow(card, heights[i], left, widths[i] * sizes[i], entering ? t : 1 - t, entering, ratio);
+      drawFlow(card, heights[i], left, widths[i] * sizes[i], phase, entering, ratio);
     }
     const width = widths[i] * sizes[i];
     iconPoints.forEach(({x, y}, index) => {
       const u = (x - left) / width;
       if (u < 0 || u >= 1) return;
-      const entering = i === current + 1;
-      const local = moving ? flowFocus(u, entering ? t : 1 - t, entering) : focus;
+      const local = moving ? flowFocus(u, phase, entering) : focus;
       const fullHeight = heights[i];
       const height = fullHeight * (scale + (1 - scale) * local);
       const base = (stageHeight + fullHeight) / 2 + bottom * (1 - local);
