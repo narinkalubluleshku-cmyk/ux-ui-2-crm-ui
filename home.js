@@ -330,6 +330,8 @@ const wall = document.querySelector('.photo-wall');
 const board = wall.querySelector('.photo-board');
 const photos = [...board.querySelectorAll('img')];
 let pan = null;
+let wallReveal = null;
+let lastEntryWheel = -Infinity;
 let photoScale = 1;
 let focusX = 348, focusY = 226;
 
@@ -359,12 +361,18 @@ function showWall(visible) {
   wall.hidden = !visible;
   stage.classList.toggle('with-photos', visible);
   pan = null;
+  lastEntryWheel = -Infinity;
   if (visible) {
     loadPhotos();
     focusX = stage.clientHeight > stage.clientWidth ? 296 : 348;
     focusY = stage.clientHeight > stage.clientWidth ? 194 : 226;
     layoutWall();
+    wallReveal = wall.getAnimations().find(animation => animation.animationName === 'photos-in');
   }
+}
+
+function revealingPhotos() {
+  return wallReveal?.playState === 'running' || wallReveal?.pending;
 }
 
 function panWall(x, y) {
@@ -374,7 +382,7 @@ function panWall(x, y) {
 }
 
 wall.addEventListener('pointerdown', event => {
-  if (event.button !== 0 || !event.isPrimary) return;
+  if (event.button !== 0 || !event.isPrimary || revealingPhotos()) return;
   wall.setPointerCapture(event.pointerId);
   pan = { id:event.pointerId, x:event.clientX, y:event.clientY };
 });
@@ -591,6 +599,11 @@ function replaceCaption() {
 addEventListener('wheel', event => {
   if (!wall.hidden && !event.ctrlKey) {
     event.preventDefault();
+    // Discard the tail of the scroll that brought the gallery to the wall.
+    if (revealingPhotos() || event.timeStamp - lastEntryWheel < 160) {
+      lastEntryWheel = event.timeStamp;
+      return;
+    }
     if (event.deltaY < 0 && focusY <= stage.clientHeight / (2 * photoScale) - 12 && !event.deltaX) {
       goToWork(cards.length - 1);
       return;
@@ -616,7 +629,7 @@ addEventListener('keydown', event => {
     const step = {ArrowRight:[80,0],ArrowLeft:[-80,0],ArrowUp:[0,-80],ArrowDown:[0,80]}[event.key];
     if (step) {
       event.preventDefault();
-      panWall(...step);
+      if (!revealingPhotos()) panWall(...step);
     }
     return;
   }
