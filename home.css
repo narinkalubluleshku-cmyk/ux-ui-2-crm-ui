@@ -457,10 +457,11 @@ html:has(.viewer[open]) { overflow:hidden }
   max-height:100dvh; overscroll-behavior:contain;
   color:white; background:var(--deep-blue);
 }
-.about-reader::backdrop { background:#030b12cc }
+.about-reader::backdrop { background:transparent }
 .about-reader button > span { display:block; pointer-events:none }
-.about-reader form { position:sticky; z-index:1; top:0; display:flex; justify-content:flex-end; padding:8px }
+.about-reader form { outline:none; position:sticky; z-index:1; top:0; display:flex; justify-content:flex-end; padding:8px }
 .about-reader button { font-size:24px }
+.about-reader button:focus-visible { outline:none; color:var(--hover) }
 @media (min-width:960px) and (aspect-ratio > 5/4) {
   .about-reader {
     --wing:max(0px, 50vw - 960px);
