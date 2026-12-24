@@ -293,7 +293,7 @@ button.is-pressed { color:var(--hover) }
     bottom:calc(var(--safe) + 2svh); font-size:var(--small); z-index:2;
   }
   .pager { width:min(90vw,420px); justify-content:space-between }
-  .pager button:not(.expand) { font-size:24px }
+  .pager button:not(.expand) { font-size:1.25em }
   .expand { white-space:pre }
   output { bottom:calc(var(--safe) + 2svh + 48px); z-index:2; font-size:14px }
   .finale { max-width:90vw; font-size:min(5.95vw,48px) }
@@ -447,7 +447,7 @@ main {
   animation:farewell .4s ease-in calc(var(--phrase-duration) + 1s) forwards;
 }
 @media (prefers-reduced-motion:no-preference) {
-  .photo-wall:not([hidden]), .back-to-work:not([hidden]) {
+  .photo-wall:not([hidden]) {
     animation:photos-in 1.2s ease-in-out calc(var(--phrase-duration) / 2) backwards;
   }
   .photo-board img { opacity:0; transition:opacity .45s ease-out }
@@ -455,16 +455,14 @@ main {
 }
 @keyframes photos-in { from { opacity:0 } to { opacity:1 } }
 @keyframes farewell { to { opacity:0 } }
-.back-to-work { position:absolute; bottom:var(--space); left:var(--edge); z-index:1; font-size:var(--small) }
 main.with-photos { touch-action:none }
 .with-photos .credit { color:#ffffffb3; pointer-events:none }
 .with-photos .gallery, .with-photos .flow { visibility:hidden }
 @media (max-aspect-ratio:5/4), (max-width:959px) {
   .photo-wall::after { background:linear-gradient(#030b1299, transparent 17%,transparent 84%,#030b1299) }
-  .back-to-work { bottom:var(--safe) }
   .with-photos .credit { bottom:calc(var(--safe) + 12px) }
 }
 @media (prefers-reduced-motion:reduce) {
   .photo-wall:not([hidden]) ~ .finale { animation:farewell .2s linear 1s forwards }
 }
-.with-photos aside a, .back-to-work { touch-action:manipulation }
+.with-photos aside a { touch-action:manipulation }

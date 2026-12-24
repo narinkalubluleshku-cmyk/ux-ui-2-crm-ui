@@ -328,7 +328,6 @@ function drawFlow(card, fullHeight, left, width, phase, entering, ratio) {
 const finale = document.querySelector('.finale');
 const wall = document.querySelector('.photo-wall');
 const board = wall.querySelector('.photo-board');
-const backToWork = document.querySelector('.back-to-work');
 const photos = [...board.querySelectorAll('img')];
 let pan = null;
 let photoScale = 1;
@@ -357,7 +356,7 @@ function layoutWall() {
 
 function showWall(visible) {
   if (visible === !wall.hidden) return;
-  wall.hidden = backToWork.hidden = !visible;
+  wall.hidden = !visible;
   stage.classList.toggle('with-photos', visible);
   pan = null;
   if (visible) {
@@ -386,7 +385,6 @@ wall.addEventListener('pointermove', event => {
   pan.y = event.clientY;
 });
 wall.addEventListener('lostpointercapture', () => { pan = null; });
-backToWork.onclick = () => goToWork(cards.length - 1);
 
 let wordIndex = 0;
 for (const node of [...finale.childNodes]) {
