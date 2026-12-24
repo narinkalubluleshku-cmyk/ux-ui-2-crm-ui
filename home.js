@@ -9,13 +9,42 @@ const laptop = matchMedia("(min-width:960px) and (width < 1920px) and (aspect-ra
 const compact = matchMedia('(max-aspect-ratio: 5/4), (max-width: 959px)');
 let start, scale, bottom, distance, center, offsets, active = -1, timer;
 
+// Tie feedback to the actual press, even when a touch opens another app.
+let pressedControl;
+function releaseControl() {
+  pressedControl?.classList.remove('is-pressed');
+  pressedControl = null;
+}
+function pressControl(target) {
+  releaseControl();
+  pressedControl = target.closest('a, button');
+  pressedControl?.classList.add('is-pressed');
+}
+document.addEventListener('pointerdown', event => {
+  document.documentElement.classList.toggle('touch-input', event.pointerType !== 'mouse');
+  if (event.isPrimary && event.button === 0) pressControl(event.target);
+  else releaseControl();
+}, true);
+document.addEventListener('pointermove', event => {
+  if (event.pointerType === 'mouse') document.documentElement.classList.remove('touch-input');
+  if (!pressedControl) return;
+  const hit = document.elementFromPoint(event.clientX, event.clientY);
+  if (!pressedControl.contains(hit)) releaseControl();
+}, true);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' ') pressControl(event.target);
+});
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture', 'touchend',
+  'touchcancel', 'keyup', 'focusout', 'visibilitychange', 'contextmenu', 'scroll']) {
+  document.addEventListener(type, releaseControl, { capture:true, passive:true });
+}
+for (const type of ['blur', 'pagehide', 'pageshow']) addEventListener(type, releaseControl);
+
 document.querySelectorAll('nav a').forEach((link, i) => {
   const icon = link.cloneNode(false);
   icon.setAttribute('aria-label', link.textContent);
-  const glyph = document.createElement('span');
-  glyph.className = 'icon';
-  glyph.style.maskImage = 'url("assets/home/' + ['cv', 'mail', 'telegram'][i] + '.svg")';
-  icon.append(glyph);
+  const glyph = document.querySelector('#contact-icons').content.children[i];
+  icon.append(glyph.cloneNode(true));
   bar.append(icon);
   if (i !== 1) return;
   for (const target of [icon, link]) {

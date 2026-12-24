@@ -50,12 +50,12 @@
         ]
       }
     </script>
-    <style>html { background:#030b12 }</style>
+    <style>html { background:white }</style>
     <link rel="preload" href="./assets/home/gradient.webp" as="image" fetchpriority="high" />
     <link rel="preload" href="./assets/home/avatar.png" as="image" fetchpriority="high" />
     <link rel="preload" href="./assets/home/IBMPlexSans-Medium.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./assets/home/IBMPlexMono-Medium.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="./home.css?v=D4DB8B511E93" />
+    <link rel="stylesheet" href="./home.css?v=feb5c6322e93" />
     <script>
       document.documentElement.classList.add("loading");
       window.loadingTimeout = setTimeout(() => document.documentElement.classList.remove("loading"), 6500);
@@ -96,9 +96,9 @@
         <h1>Наринэ</h1>
         <p><strong>Привет! Я&nbsp;джуниор+ продуктовый дизайнер.</strong> У&nbsp;меня уже есть опыт проектирования от&nbsp;идеи до&nbsp;передачи макетов в&nbsp;разработку. Нравятся сложные сценарии, таблицы, дашики. Люблю штормить необычные решения. <br class="wide-break">Ищу&nbsp;свою&nbsp;команду&nbsp;:)</p>
         <nav>
-          <a href="https://drive.google.com/file/d/1LdLegNdcAS1vTrXT6Y_fLV_6ia4d6FJO/view?usp=sharing" target="_blank" rel="noopener">Посмотреть CV</a>
-          <a href="mailto:narinkalubluleshku@gmail.com">Копировать почту</a>
-          <a href="https://t.me/narinetumanova" target="_blank" rel="noopener">Написать в&nbsp;телеграм</a>
+          <a href="https://drive.google.com/file/d/1LdLegNdcAS1vTrXT6Y_fLV_6ia4d6FJO/view?usp=sharing" target="_blank" rel="noopener"><span>Посмотреть CV</span></a>
+          <a href="mailto:narinkalubluleshku@gmail.com"><span>Копировать почту</span></a>
+          <a href="https://t.me/narinetumanova" target="_blank" rel="noopener"><span>Написать в&nbsp;телеграм</span></a>
         </nav>
       </section>
       <aside><a href="#top" aria-label="В&nbsp;начало"><img src="assets/home/avatar.png" alt=""></a></aside>
@@ -139,6 +139,24 @@
         <button aria-label="Закрыть">×</button>
       </div>
     </dialog>
-    <script src="home.js?v=2E0066C3E7E2"></script>
+    <template id="contact-icons">
+      <svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 22V2H15.425L20 6.575V22H4ZM8.1 15.25V16.225H16V15.25C16 13.725 14.475 12.625 12 12.625C9.575 12.625 8.1 13.725 8.1 15.25ZM12 11.375C13.225 11.375 14.175 10.425 14.175 9.2C14.175 7.975 13.225 7.025 12 7.025C10.775 7.025 9.825 7.975 9.825 9.2C9.825 10.425 10.775 11.375 12 11.375Z" fill="currentColor"/>
+      </svg>
+      <svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 20V7.775L12 13.55L22 7.775V20H2ZM2 6.05V4H22V6.05L12 11.825L2 6.05Z" fill="currentColor"/>
+      </svg>
+      <svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g clip-path="url(#clip0_696_16555)">
+      <path d="M0.00138334 8.44971L22.6345 3.99088L11.9423 24.4315L8.87581 14.2709L0.00138334 8.44971Z" fill="currentColor"/>
+      </g>
+      <defs>
+      <clipPath id="clip0_696_16555">
+      <rect width="24" height="24" fill="currentColor"/>
+      </clipPath>
+      </defs>
+      </svg>
+    </template>
+    <script src="home.js?v=43dcd94ec6f0"></script>
   </body>
 </html>
