@@ -334,7 +334,7 @@ const reader = document.querySelector('.about-reader');
 function readAbout() {
   if (!reader.querySelector('.about-copy')) {
     reader.append(aboutPhoto.querySelector('.about-copy').cloneNode(true));
-    reader.style.backgroundImage = 'url("' + aboutPhoto.querySelector('img').src + '")';
+    reader.style.setProperty('--reader-photo', 'url("' + aboutPhoto.querySelector('img').src + '")');
   }
   reader.showModal();
   reader.scrollTop = 0;

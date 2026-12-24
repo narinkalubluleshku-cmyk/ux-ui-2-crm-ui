@@ -101,9 +101,25 @@ aside a.on-light { color:var(--accent, var(--deep-blue)) }
 aside a:first-child img { border-radius:50% }
 nav a > span { display:block; text-box:inherit; pointer-events:none }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  html:not(.touch-input) nav a:hover > span, html:not(.touch-input) aside a:hover > :is(img, .icon) {
+  html:not(.touch-input) nav a:hover > span,
+  html:not(.touch-input) aside a:hover > :is(img, .icon),
+  html:not(.touch-input) .about-reader button:hover > span {
     animation:contact-shake 420ms ease-in-out;
   }
+  .about-photo li:nth-child(1) { --dx:5px; --dy:1px; --beat:380ms }
+  .about-photo li:nth-child(2) { --dx:-3px; --dy:4px; --beat:460ms }
+  .about-photo li:nth-child(3) { --dx:4px; --dy:-3px; --beat:410ms }
+  .about-photo li:nth-child(4) { --dx:-5px; --dy:-1px; --beat:350ms }
+  .about-photo li:nth-child(5) { --dx:2px; --dy:4px; --beat:440ms }
+  html:not(.touch-input) .about-photo li:hover {
+    animation:paragraph-shake var(--beat) ease-in-out;
+  }
+}
+@keyframes paragraph-shake {
+  0%, 100% { transform:none }
+  14%, 44% { transform:translate(var(--dx),var(--dy)) }
+  29%, 59% { transform:translate(calc(-1 * var(--dx)),calc(-1 * var(--dy))) }
+  76% { transform:translate(calc(var(--dx) / 2),calc(var(--dy) / 2)) }
 }
 @keyframes contact-shake {
   0%, 100% { transform:none }
@@ -438,12 +454,12 @@ html:has(.viewer[open]) { overflow:hidden }
   --marker:1.2em;
   --paragraph-gap:1em;
   box-sizing:border-box; padding:40px;
-  color:white; background:rgb(30 31 32 / 60%);
+  color:white;
   font:500 clamp(14px,1.05vw,20px)/1.4 var(--sans-font);
 }
 .about-photo .about-copy {
   position:absolute; bottom:0; left:0; transform-origin:left bottom;
-  width:960px; transform:scale(.1);
+  width:960px; scale:.1;
   font-size:20px;
 }
 .about-copy ul {
@@ -458,12 +474,28 @@ html:has(.viewer[open]) { overflow:hidden }
 .about-reader {
   border:0; padding:0; width:min(100vw,960px); max-width:100%;
   max-height:100dvh; overscroll-behavior:contain;
-  color:white; background:var(--deep-blue) center / cover no-repeat;
+  color:white; background:var(--deep-blue) var(--reader-photo, none) center / cover no-repeat;
 }
 .about-reader::backdrop { background:#030b12cc }
-.about-reader form { position:sticky; top:0; display:flex; justify-content:flex-end; padding:8px }
+.about-reader button > span { display:block; pointer-events:none }
+.about-reader form { position:sticky; z-index:1; top:0; display:flex; justify-content:flex-end; padding:8px }
 .about-reader button { background:#1e1f2099; font-size:24px }
 .about-reader .about-copy { margin-top:min(28svh,32vw) }
+@media (max-aspect-ratio:5/4), (max-width:959px) {
+  .about-reader {
+    inset:0; margin:0; width:100%; height:100dvh;
+    background:var(--deep-blue); overflow-y:auto;
+  }
+  .about-reader form {
+    background:inherit;
+    padding:max(8px,env(safe-area-inset-top)) var(--edge) 8px;
+  }
+  .about-reader button { background:none }
+  .about-reader .about-copy {
+    margin:0 auto; max-width:660px; font-size:var(--body);
+    padding:var(--space) var(--edge) calc(var(--safe) + var(--space));
+  }
+}
 .photo-wall::after {
   content:""; position:absolute; inset:0; pointer-events:none;
   background:linear-gradient(90deg,#030b1280,transparent 15%),linear-gradient(transparent 84%,#030b1280);
@@ -472,10 +504,16 @@ main {
   --word-duration:1728ms;
   --word-step:154ms;
   --phrase-duration:calc(var(--word-duration) + var(--last-word) * var(--word-step));
+  --farewell-delay:calc(var(--phrase-duration) + 1s);
+  --farewell-duration:.4s;
+  --about-duration:.8s;
 }
 .photo-wall:not([hidden]) ~ .finale {
   pointer-events:none; color:white;
-  animation:farewell .4s ease-in calc(var(--phrase-duration) + 1s) forwards;
+  animation:farewell var(--farewell-duration) ease-in var(--farewell-delay) forwards;
+}
+.photo-wall:not([hidden]) .about-copy {
+  animation:photos-in var(--about-duration) ease-in-out calc(var(--farewell-delay) + var(--farewell-duration)) backwards;
 }
 @media (prefers-reduced-motion:no-preference) {
   .photo-wall:not([hidden]) {
@@ -494,6 +532,6 @@ main.with-photos { touch-action:none }
   .with-photos .credit { bottom:calc(var(--safe) + 12px) }
 }
 @media (prefers-reduced-motion:reduce) {
-  .photo-wall:not([hidden]) ~ .finale { animation:farewell .2s linear 1s forwards }
+  main { --farewell-delay:1s; --farewell-duration:.2s; --about-duration:.2s }
 }
 .with-photos aside a { touch-action:manipulation }
