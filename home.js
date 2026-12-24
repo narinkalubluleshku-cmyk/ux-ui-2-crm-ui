@@ -338,7 +338,9 @@ function loadPhotos() {
   if (photos[0].hasAttribute('src')) return;
   // Load the center first, keeping the opening screen independent of the wall.
   for (const photo of [...photos.slice(8, 11), ...photos]) {
-    if (!photo.hasAttribute('src')) photo.src = photo.dataset.src;
+    if (photo.hasAttribute('src')) continue;
+    photo.onload = () => photo.classList.add('ready');
+    photo.src = photo.dataset.src;
   }
 }
 
@@ -399,6 +401,8 @@ for (const node of [...finale.childNodes]) {
   }
   node.replaceWith(line);
 }
+
+stage.style.setProperty('--last-word', wordIndex - 1);
 
 function exitDistance() {
   return Math.ceil(center + widths.at(-1) * scale / 2 + gap);
