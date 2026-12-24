@@ -55,7 +55,7 @@
     <link rel="preload" href="./assets/home/avatar.png" as="image" fetchpriority="high" />
     <link rel="preload" href="./assets/home/IBMPlexSans-Medium.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./assets/home/IBMPlexMono-Medium.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="./home.css?v=BEDCD63A4022" />
+    <link rel="stylesheet" href="./home.css?v=F4FADD0959B7" />
     <script>
       document.documentElement.classList.add("loading");
       window.loadingTimeout = setTimeout(() => document.documentElement.classList.remove("loading"), 6500);
@@ -115,13 +115,22 @@
       </div>
       <section class="photo-wall" hidden aria-label="Фотографии">
         <div class="photo-board">
+          <div class="photo-row shelf">
+            <img class="cover book" width="971" height="1518" fetchpriority="low" data-src="assets/photos/cover-2.png" alt="Фрэнк Герберт. «Дюна»" draggable="false" decoding="async"/>
+            <img class="cover book" width="970" height="1518" fetchpriority="low" data-src="assets/photos/cover-3.png" alt="Дэниел Киз. «Цветы для&nbsp;Элджернона»" draggable="false" decoding="async"/>
+            <img class="cover blade-runner" width="1491" height="2208" fetchpriority="low" data-src="assets/photos/cover-4.png" alt="Постер «Бегущий по&nbsp;лезвию»" draggable="false" decoding="async"/>
+            <img class="cover solaris" width="1218" height="1746" fetchpriority="low" data-src="assets/photos/cover-5.png" alt="Постер «Солярис»" draggable="false" decoding="async"/>
+          </div>
           <div class="photo-row skyline">
+            <img class="cover dick" width="1000" height="1518" fetchpriority="low" data-src="assets/photos/cover-1.png" alt="Филип К. Дик. «Мечтают ли андроиды об&nbsp;электроовцах?»" draggable="false" decoding="async"/>
             <img data-src="assets/photos/beach.jpg" alt="Пустой пляж в тумане" draggable="false" decoding="async"/>
             <img data-src="assets/photos/chimney.jpg" alt="Кирпичная труба" draggable="false" decoding="async"/>
             <img data-src="assets/photos/bench.jpg" alt="На скамейке" draggable="false" decoding="async"/>
             <img data-src="assets/photos/market.jpg" alt="Вечерний рынок" draggable="false" decoding="async"/>
             <img data-src="assets/photos/coast.jpg" alt="Песчаная коса" draggable="false" decoding="async"/>
             <img data-src="assets/photos/walk.jpg" alt="На прогулке" draggable="false" decoding="async"/>
+            <img data-src="assets/photos/bike.jpg" alt="Прогулка с велосипедом" draggable="false" decoding="async"/>
+            <img class="cover fall" width="1515" height="2272" fetchpriority="low" data-src="assets/photos/cover-6.png" alt="Постер «Запределье»" draggable="false" decoding="async"/>
           </div>
           <div class="photo-row streets">
             <div class="photo-stack">
@@ -134,7 +143,6 @@
               </div>
             <img data-src="assets/photos/portrait.jpg" alt="Вместе у моря" draggable="false" decoding="async"/>
             <img data-src="assets/photos/house.jpg" alt="Кирпичный дом" draggable="false" decoding="async"/>
-            <img data-src="assets/photos/bike.jpg" alt="Прогулка с велосипедом" draggable="false" decoding="async"/>
           </div>
           <div class="photo-row nature">
             <img data-src="assets/photos/ducks.jpg" alt="Утки у пруда" draggable="false" decoding="async"/>
@@ -203,6 +211,6 @@
       </defs>
       </svg>
     </template>
-    <script src="home.js?v=870F67552ECC"></script>
+    <script src="home.js?v=2B1753255C69"></script>
   </body>
 </html>

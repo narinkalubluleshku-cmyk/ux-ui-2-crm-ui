@@ -356,8 +356,12 @@ async function openAfterPhotos(reveal) {
   } catch {
     return; // Left the wall before its fade finished.
   }
-  await Promise.allSettled(photos.map(photo => photo.decode()));
-  await Promise.allSettled(photos.flatMap(photo => photo.getAnimations().map(a => a.finished)));
+  const visible = photos.filter(photo => {
+    const r = photo.getBoundingClientRect();
+    return r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight;
+  });
+  await Promise.allSettled(visible.map(photo => photo.decode()));
+  await Promise.allSettled(visible.flatMap(photo => photo.getAnimations().map(a => a.finished)));
   if (!wall.hidden && wallReveal === reveal) readAbout();
 }
 let photoScale = 1;
@@ -366,7 +370,7 @@ let focusX = 348, focusY = 226;
 function loadPhotos() {
   if (photos[0].hasAttribute('src')) return;
   // Load the center first, keeping the opening screen independent of the wall.
-  for (const photo of [...photos.slice(8, 11), ...photos]) {
+  for (const photo of [...board.querySelectorAll(".streets img"), ...photos]) {
     if (photo.hasAttribute('src')) continue;
     photo.onload = () => photo.classList.add('ready');
     photo.src = photo.dataset.src;
@@ -393,8 +397,10 @@ function showWall(visible) {
   lastEntryWheel = -Infinity;
   if (visible) {
     loadPhotos();
-    focusX = stage.clientHeight > stage.clientWidth ? 296 : 348;
-    focusY = stage.clientHeight > stage.clientWidth ? 194 : 226;
+    const portrait = stage.clientHeight > stage.clientWidth;
+    const skyline = board.querySelector('.skyline');
+    focusX = skyline.children[1].offsetLeft + (portrait ? 296 : 348);
+    focusY = skyline.offsetTop + (portrait ? 194 : 226);
     layoutWall();
     wallReveal = wall.getAnimations().find(animation => animation.animationName === 'photos-in');
     openAfterPhotos(wallReveal);

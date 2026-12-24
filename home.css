@@ -420,17 +420,28 @@ html:has(.viewer[open]) { overflow:hidden }
 .photo-wall:active { cursor:grabbing }
 .photo-board {
   --tile-gap:8px;
+  width:max-content;
   position:absolute; top:0; left:0; transform-origin:0 0;
   display:flex; flex-direction:column; gap:var(--tile-gap);
 }
 .photo-row, .photo-stack { display:flex; gap:var(--tile-gap); align-items:flex-start }
 .photo-stack { flex-direction:column }
 .photo-row { height:128px }
-.skyline { align-items:flex-end }
-.streets { margin-left:72px }
-.nature { margin-left:184px; height:auto }
+.photo-board {
+  --left-extension:calc(100px + var(--tile-gap));
+  --right-extension:calc(152px + var(--tile-gap));
+}
+.skyline, .shelf { align-items:flex-end }
+.shelf { height:auto; margin-inline:var(--left-extension) var(--right-extension) }
+.photo-board .cover { object-fit:contain; height:auto }
+.photo-board .dick { width:100px }
+.photo-board .blade-runner { margin-left:auto; width:149px }
+.photo-board .solaris { width:122px }
+.photo-board .fall { width:152px }
+.streets { margin-left:calc(var(--left-extension) + 72px) }
+.nature { margin-left:calc(var(--left-extension) + 184px); height:auto }
 .photo-board img { display:block; height:128px; width:96px; object-fit:cover; background:#103e5f }
-.photo-stack img, .skyline img:nth-child(5), .streets > img:nth-child(5) { width:128px; height:96px }
+.photo-stack img, .skyline img:nth-child(6), .streets > img:nth-child(5) { width:128px; height:96px }
 .streets > img:nth-child(2) { width:72px }
 .streets .photo-stack { z-index:1 }
 .nature > img:first-child { width:192px; height:144px }
