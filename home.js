@@ -329,6 +329,23 @@ const finale = document.querySelector('.finale');
 const wall = document.querySelector('.photo-wall');
 const board = wall.querySelector('.photo-board');
 const photos = [...board.querySelectorAll('img')];
+const aboutPhoto = board.querySelector('.about-photo');
+const reader = document.querySelector('.about-reader');
+function readAbout() {
+  if (!reader.querySelector('.about-copy')) {
+    reader.append(aboutPhoto.querySelector('.about-copy').cloneNode(true));
+    reader.style.backgroundImage = 'url("' + aboutPhoto.querySelector('img').src + '")';
+  }
+  reader.showModal();
+  reader.scrollTop = 0;
+}
+aboutPhoto.onkeydown = event => {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    event.stopPropagation();
+    readAbout();
+  }
+};
 let pan = null;
 let wallReveal = null;
 let lastEntryWheel = -Infinity;
@@ -384,13 +401,18 @@ function panWall(x, y) {
 wall.addEventListener('pointerdown', event => {
   if (event.button !== 0 || !event.isPrimary || revealingPhotos()) return;
   wall.setPointerCapture(event.pointerId);
-  pan = { id:event.pointerId, x:event.clientX, y:event.clientY };
+  pan = { id:event.pointerId, x:event.clientX, y:event.clientY, tap:aboutPhoto.contains(event.target) };
 });
 wall.addEventListener('pointermove', event => {
   if (pan?.id !== event.pointerId) return;
+  if (pan.tap && Math.hypot(pan.x - event.clientX, pan.y - event.clientY) < 7) return;
+  pan.tap = false;
   panWall(pan.x - event.clientX, pan.y - event.clientY);
   pan.x = event.clientX;
   pan.y = event.clientY;
+});
+wall.addEventListener('pointerup', event => {
+  if (pan?.id === event.pointerId && pan.tap) readAbout();
 });
 wall.addEventListener('lostpointercapture', () => { pan = null; });
 
@@ -597,6 +619,7 @@ function replaceCaption() {
 
 }
 addEventListener('wheel', event => {
+  if (reader.open) return;
   if (!wall.hidden && !event.ctrlKey) {
     event.preventDefault();
     // Discard the tail of the scroll that brought the gallery to the wall.
@@ -623,7 +646,7 @@ addEventListener('wheel', event => {
   }
 }, {passive:false});
 addEventListener('keydown', event => {
-  if (viewer.open) return;
+  if (viewer.open || reader.open) return;
   if (!wall.hidden) {
     if (event.key === 'Escape') goToWork(cards.length - 1);
     const step = {ArrowRight:[80,0],ArrowLeft:[-80,0],ArrowUp:[0,-80],ArrowDown:[0,80]}[event.key];

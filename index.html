@@ -55,7 +55,7 @@
     <link rel="preload" href="./assets/home/avatar.png" as="image" fetchpriority="high" />
     <link rel="preload" href="./assets/home/IBMPlexSans-Medium.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./assets/home/IBMPlexMono-Medium.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="./home.css?v=108AEA366FBF" />
+    <link rel="stylesheet" href="./home.css?v=229ADB082AB3" />
     <script>
       document.documentElement.classList.add("loading");
       window.loadingTimeout = setTimeout(() => document.documentElement.classList.remove("loading"), 6500);
@@ -129,7 +129,19 @@
               <img data-src="assets/photos/entrance.jpg" alt="У входа" draggable="false" decoding="async"/>
             </div>
             <img data-src="assets/photos/sea.png" alt="На набережной" draggable="false" decoding="async"/>
-            <img data-src="assets/photos/ruins.jpg" alt="Руины из красного кирпича" draggable="false" decoding="async"/>
+            <div class="about-photo" role="button" tabindex="0" aria-label="Открыть текст обо&nbsp;мне" aria-haspopup="dialog">
+              <img data-src="assets/photos/ruins.jpg" alt="Руины из красного кирпича" draggable="false" decoding="async"/>
+              <div class="about-copy">
+                Обо&nbsp;мне
+                <ul>
+                  <li>Дизайн стала изучать в&nbsp;2025-ом в&nbsp;том самом декрете, под&nbsp;девизом «сейчас или никогда». Начинала с&nbsp;ютуброликов и&nbsp;основ фигмы, много косячила, много пробовала, челленджила, общалась с&nbsp;молодыми и&nbsp;талантливыми ребятками.</li>
+                  <li>Летом 2026 проходила Большую практику от&nbsp;Прагматики. В&nbsp;начале было очень сложно, не&nbsp;получалось креативить, но&nbsp;к&nbsp;окончанию я&nbsp;нашла свой дзен, научилась работать с&nbsp;референсами.</li>
+                  <li>У&nbsp;меня аналитический склад ума, люблю поковыряться в&nbsp;задаче. Даже если времени совсем нет, можно собрать хотя&nbsp;бы инфу из&nbsp;открытых источников (отзывы, статьи, открытые исследования).</li>
+                  <li>Еще мне нравится проводить интервью и&nbsp;юзабилити-тесты — быстро нахожу контакт с&nbsp;людьми и&nbsp;узнаю, как они решают задачу.</li>
+                  <li>Сейчас ищу свою команду, хочу расти в&nbsp;профессии, зарабатывать на&nbsp;румяшки и&nbsp;детям на&nbsp;конфетки.</li>
+                </ul>
+              </div>
+            </div>
             <img data-src="assets/photos/portrait.jpg" alt="Вместе у моря" draggable="false" decoding="async"/>
             <img data-src="assets/photos/house.jpg" alt="Кирпичный дом" draggable="false" decoding="async"/>
             <img data-src="assets/photos/bike.jpg" alt="Прогулка с велосипедом" draggable="false" decoding="async"/>
@@ -161,6 +173,9 @@
         <div class="placeholder-work"></div>
       </div>
     </div>
+    <dialog class="about-reader" aria-label="Обо&nbsp;мне">
+      <form method="dialog"><button aria-label="Закрыть">×</button></form>
+    </dialog>
     <dialog class="viewer" aria-label="Просмотр макета">
       <img alt="" draggable="false">
       <div class="tools">
@@ -188,6 +203,6 @@
       </defs>
       </svg>
     </template>
-    <script src="home.js?v=72E4D4AB2C89"></script>
+    <script src="home.js?v=FB5C2E091C5D"></script>
   </body>
 </html>
