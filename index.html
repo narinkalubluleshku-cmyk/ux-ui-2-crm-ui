@@ -55,7 +55,7 @@
     <link rel="preload" href="./assets/home/avatar.png" as="image" fetchpriority="high" />
     <link rel="preload" href="./assets/home/IBMPlexSans-Medium.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./assets/home/IBMPlexMono-Medium.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="./home.css?v=0DBC1E16A809" />
+    <link rel="stylesheet" href="./home.css?v=9BB9C54008EA" />
     <script>
       document.documentElement.classList.add("loading");
       window.loadingTimeout = setTimeout(() => document.documentElement.classList.remove("loading"), 6500);
@@ -113,6 +113,38 @@
         <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/7-mobile.png"><img fetchpriority="low" decoding="async" src="assets/home/7.png?v=51DDFF729E54" alt="Дейтинг"></picture>
         <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/8-mobile.png"><img fetchpriority="low" decoding="async" src="assets/home/8.png?v=0100D0BC0C36" alt="Виджет, отображающий твоё эмоциональное состояние"></picture>
       </div>
+      <section class="photo-wall" hidden aria-label="Фотографии">
+        <div class="photo-board">
+          <div class="photo-row skyline">
+            <img data-src="assets/photos/beach.jpg" alt="Пустой пляж в тумане" draggable="false" decoding="async"/>
+            <img data-src="assets/photos/chimney.jpg" alt="Кирпичная труба" draggable="false" decoding="async"/>
+            <img data-src="assets/photos/bench.jpg" alt="На скамейке" draggable="false" decoding="async"/>
+            <img data-src="assets/photos/market.jpg" alt="Вечерний рынок" draggable="false" decoding="async"/>
+            <img data-src="assets/photos/coast.jpg" alt="Песчаная коса" draggable="false" decoding="async"/>
+            <img data-src="assets/photos/walk.jpg" alt="На прогулке" draggable="false" decoding="async"/>
+          </div>
+          <div class="photo-row streets">
+            <div class="photo-stack">
+              <img data-src="assets/photos/ship.jpg" alt="Корабль у берега" draggable="false" decoding="async"/>
+              <img data-src="assets/photos/entrance.jpg" alt="У входа" draggable="false" decoding="async"/>
+            </div>
+            <img data-src="assets/photos/sea.png" alt="На набережной" draggable="false" decoding="async"/>
+            <img data-src="assets/photos/ruins.jpg" alt="Руины из красного кирпича" draggable="false" decoding="async"/>
+            <img data-src="assets/photos/portrait.jpg" alt="Вместе у моря" draggable="false" decoding="async"/>
+            <img data-src="assets/photos/house.jpg" alt="Кирпичный дом" draggable="false" decoding="async"/>
+            <img data-src="assets/photos/bike.jpg" alt="Прогулка с велосипедом" draggable="false" decoding="async"/>
+          </div>
+          <div class="photo-row nature">
+            <img data-src="assets/photos/ducks.jpg" alt="Утки у пруда" draggable="false" decoding="async"/>
+            <div class="photo-stack">
+              <img data-src="assets/photos/pond.jpg" alt="Пруд в парке" draggable="false" decoding="async"/>
+              <img data-src="assets/photos/park.jpg" alt="В зелёном парке" draggable="false" decoding="async"/>
+            </div>
+            <img data-src="assets/photos/woods.jpg" alt="Осенний лес" draggable="false" decoding="async"/>
+          </div>
+        </div>
+      </section>
+      <button class="back-to-work" hidden>← К&nbsp;работам</button>
       <h2 class="finale" hidden>Твоя команда грустит,<br>потому&nbsp;что в&nbsp;ней нет меня</h2>
       <div class="pager" hidden>
         <button aria-label="Назад">←</button>
@@ -157,6 +189,6 @@
       </defs>
       </svg>
     </template>
-    <script src="home.js?v=6FB820584639"></script>
+    <script src="home.js?v=DD9F599128BF"></script>
   </body>
 </html>

@@ -111,6 +111,7 @@ function alignInk(block, parts) {
 }
 
 function measure() {
+  if (!wall.hidden) layoutWall();
   const previous = stops && [0, ...stops, stops.at(-1) + exitDistance()];
   const oldWidth = center * 2;
   center = stage.clientWidth / 2;
@@ -325,6 +326,66 @@ function drawFlow(card, fullHeight, left, width, phase, entering, ratio) {
 }
 
 const finale = document.querySelector('.finale');
+const wall = document.querySelector('.photo-wall');
+const board = wall.querySelector('.photo-board');
+const backToWork = document.querySelector('.back-to-work');
+const photos = [...board.querySelectorAll('img')];
+let pan = null;
+let photoScale = 1;
+let focusX = 348, focusY = 226;
+
+function loadPhotos() {
+  if (photos[0].hasAttribute('src')) return;
+  // Load the center first, keeping the opening screen independent of the wall.
+  for (const photo of [...photos.slice(8, 11), ...photos]) {
+    if (!photo.hasAttribute('src')) photo.src = photo.dataset.src;
+  }
+}
+
+function layoutWall() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  const portrait = h > w;
+  photoScale = portrait ? Math.max(w / 180, h / 380) : Math.max(w / 460, h / 244);
+  const halfW = w / (2 * photoScale), halfH = h / (2 * photoScale);
+  const pad = 12;
+  focusX = Math.max(halfW - pad, Math.min(board.offsetWidth - halfW + pad, focusX));
+  focusY = Math.max(halfH - pad, Math.min(board.offsetHeight - halfH + pad, focusY));
+  board.style.transform = `translate(${w/2 - focusX*photoScale}px, ${h/2 - focusY*photoScale}px) scale(${photoScale})`;
+}
+
+function showWall(visible) {
+  if (visible === !wall.hidden) return;
+  wall.hidden = backToWork.hidden = !visible;
+  stage.classList.toggle('with-photos', visible);
+  pan = null;
+  if (visible) {
+    loadPhotos();
+    focusX = stage.clientHeight > stage.clientWidth ? 296 : 348;
+    focusY = stage.clientHeight > stage.clientWidth ? 194 : 226;
+    layoutWall();
+  }
+}
+
+function panWall(x, y) {
+  focusX += x / photoScale;
+  focusY += y / photoScale;
+  layoutWall();
+}
+
+wall.addEventListener('pointerdown', event => {
+  if (event.button !== 0 || !event.isPrimary) return;
+  wall.setPointerCapture(event.pointerId);
+  pan = { id:event.pointerId, x:event.clientX, y:event.clientY };
+});
+wall.addEventListener('pointermove', event => {
+  if (pan?.id !== event.pointerId) return;
+  panWall(pan.x - event.clientX, pan.y - event.clientY);
+  pan.x = event.clientX;
+  pan.y = event.clientY;
+});
+wall.addEventListener('lostpointercapture', () => { pan = null; });
+backToWork.onclick = () => goToWork(cards.length - 1);
+
 let wordIndex = 0;
 for (const node of [...finale.childNodes]) {
   if (node.nodeType !== Node.TEXT_NODE) continue;
@@ -399,8 +460,11 @@ function positionCards() {
   });
   contacts.forEach((link, i) => link.classList.toggle("on-light", light[i]));
   const lastRight = left - gap;
+  if (current >= cards.length - 3) loadPhotos();
   const wasHidden = finale.hidden;
   finale.hidden = !exiting || lastRight > 150;
+  showWall(!finale.hidden);
+  if (!wall.hidden) contacts.forEach(link => link.classList.remove('on-light'));
   if (wasHidden && !finale.hidden) alignInk(finale, [...finale.querySelectorAll('span')]);
   return exiting && t > .5 ? -1 : next;
 }
@@ -523,6 +587,16 @@ function replaceCaption() {
 
 }
 addEventListener('wheel', event => {
+  if (!wall.hidden && !event.ctrlKey) {
+    event.preventDefault();
+    if (event.deltaY < 0 && focusY <= stage.clientHeight / (2 * photoScale) - 12 && !event.deltaX) {
+      goToWork(cards.length - 1);
+      return;
+    }
+    const multiplier = event.deltaMode === 1 ? 16 : 1;
+    panWall(event.deltaX * multiplier, event.deltaY * multiplier);
+    return;
+  }
   if (compact.matches && !viewer.open && !event.ctrlKey && scrollY === 0 && (event.deltaX || event.deltaY)) {
     event.preventDefault();
     goToWork(0);
@@ -535,6 +609,15 @@ addEventListener('wheel', event => {
 }, {passive:false});
 addEventListener('keydown', event => {
   if (viewer.open) return;
+  if (!wall.hidden) {
+    if (event.key === 'Escape') goToWork(cards.length - 1);
+    const step = {ArrowRight:[80,0],ArrowLeft:[-80,0],ArrowUp:[0,-80],ArrowDown:[0,80]}[event.key];
+    if (step) {
+      event.preventDefault();
+      panWall(...step);
+    }
+    return;
+  }
   if (event.key === 'ArrowRight' || event.key === 'ArrowLeft')
     scrollBy(0, (event.key === 'ArrowRight' ? 1 : -1) * center / 3);
 });
@@ -607,7 +690,7 @@ stage.addEventListener('touchend', endTouch, { passive:true });
 stage.addEventListener('touchcancel', endTouch, { passive:true });
 addEventListener('scroll', settleGallery, { passive:true });
 stage.addEventListener('pointerdown', e => {
-  if (!compact.matches || !e.isPrimary || (scrollY > 0 && e.target.closest('button,a'))) {
+  if (!wall.hidden || !compact.matches || !e.isPrimary || (scrollY > 0 && e.target.closest('button,a'))) {
     swipe = null;
     return;
   }

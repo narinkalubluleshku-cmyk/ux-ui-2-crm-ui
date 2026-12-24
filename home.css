@@ -409,3 +409,55 @@ html:has(.viewer[open]) { overflow:hidden }
 @media (prefers-reduced-motion:reduce) {
   .skeleton { transition:none }
 }
+
+/* Photo canvas. Coordinates are in the reference layout's 8px grid. */
+.photo-wall {
+  position:absolute; inset:0; overflow:hidden; touch-action:none;
+  cursor:grab; user-select:none; -webkit-user-select:none;
+}
+.photo-wall:active { cursor:grabbing }
+.photo-board {
+  --tile-gap:8px;
+  position:absolute; top:0; left:0; transform-origin:0 0;
+  display:flex; flex-direction:column; gap:var(--tile-gap);
+}
+.photo-row, .photo-stack { display:flex; gap:var(--tile-gap); align-items:flex-start }
+.photo-stack { flex-direction:column }
+.photo-row { height:128px }
+.skyline { align-items:flex-end }
+.streets { margin-left:72px }
+.nature { margin-left:184px; height:auto }
+.photo-board img { display:block; height:128px; width:96px; object-fit:cover; background:#103e5f }
+.photo-stack img, .skyline img:nth-child(5), .streets > img:nth-child(5) { width:128px; height:96px }
+.streets > img:nth-child(2) { width:72px }
+.streets .photo-stack { z-index:1 }
+.nature > img:first-child { width:192px; height:144px }
+.nature > img:last-child { margin-top:-32px }
+.photo-wall::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(90deg,#030b1280,transparent 15%),linear-gradient(transparent 84%,#030b1280);
+}
+.photo-wall:not([hidden]) ~ .finale {
+  pointer-events:none; color:white; animation:farewell 2.45s both;
+}
+.photo-wall:not([hidden]) ~ .finale span {
+  animation-duration:.65s;
+  animation-delay:calc(var(--order) * 70ms);
+}
+@keyframes farewell {
+  0%,84% { opacity:1 }
+  100% { opacity:0 }
+}
+.back-to-work { position:absolute; bottom:var(--space); left:var(--edge); z-index:1; font-size:var(--small) }
+main.with-photos { touch-action:none }
+.with-photos .credit { color:#ffffffb3; pointer-events:none }
+.with-photos .gallery, .with-photos .flow { visibility:hidden }
+@media (max-aspect-ratio:5/4), (max-width:959px) {
+  .photo-wall::after { background:linear-gradient(#030b1299, transparent 17%,transparent 84%,#030b1299) }
+  .back-to-work { bottom:var(--safe) }
+  .with-photos .credit { bottom:calc(var(--safe) + 12px) }
+}
+@media (prefers-reduced-motion:reduce) {
+  .photo-wall:not([hidden]) ~ .finale { animation:farewell 1.2s both }
+}
+.with-photos aside a, .back-to-work { touch-action:manipulation }
