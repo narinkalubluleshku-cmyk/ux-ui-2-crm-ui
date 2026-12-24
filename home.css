@@ -474,9 +474,12 @@ html:has(.viewer[open]) { overflow:hidden }
   }
   .about-reader[open] { display:flex; flex-direction:column }
   .about-reader form {
-    margin-top:auto; background:inherit; padding:var(--space) min(10vw, 144px) 0;
+    --close-size:18px;
+    --close-inset:calc((44px - var(--close-size)) / 2);
+    margin-top:max(0px, calc(var(--avatar-top) - var(--close-inset)));
+    background:inherit; padding:0 calc(var(--edge) - var(--close-inset));
   }
-  .about-reader button { font-size:32px }
+  .about-reader button { font-size:32px; line-height:44px }
   .about-reader .about-copy {
     margin-bottom:auto; padding:var(--space) var(--panel-space) var(--panel-space);
     font-size:clamp(16px,1.1vw,20px);

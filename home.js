@@ -145,6 +145,7 @@ function measure() {
   if (!finale.hidden) alignInk(finale, [...finale.querySelectorAll('span')]);
   const name = title.getBoundingClientRect();
   const target = avatar.firstElementChild.getBoundingClientRect();
+  reader.style.setProperty('--avatar-top', target.top + 'px');
   const text = intro.querySelector("p").getBoundingClientRect();
   fadeStart = text.left - stage.getBoundingClientRect().left - gutter;
   fadeEnd = fadeStart + text.width / 2;
