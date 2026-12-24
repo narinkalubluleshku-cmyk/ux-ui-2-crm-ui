@@ -441,6 +441,11 @@ html:has(.viewer[open]) { overflow:hidden }
 .streets { margin-left:calc(var(--left-extension) + 72px) }
 .nature { margin-left:calc(var(--left-extension) + 184px); height:auto }
 .photo-board img { display:block; height:128px; width:96px; object-fit:cover; background:#103e5f }
+.stickers { position:absolute; inset:0; z-index:2; pointer-events:none; --sticker-size:44px }
+.stickers img {
+  position:absolute; translate:-50% -50%; background:none;
+  width:var(--sticker-size); height:var(--sticker-size); object-fit:contain;
+}
 .photo-stack img, .skyline img:nth-child(6), .streets > img:nth-child(5) { width:128px; height:96px }
 .streets > img:nth-child(2) { width:72px }
 .streets .photo-stack { z-index:1 }
