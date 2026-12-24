@@ -32,28 +32,40 @@
   --pressed: #103e5f;
   background: var(--deep-blue);
   scrollbar-width: none;
+  overscroll-behavior:none;
 }
 body { margin:0; color:white; font:500 var(--body)/1.4 var(--font) }
 main {
-  position:sticky; top:0; margin:auto; overflow:clip;
+  position:fixed; inset:0 0 auto; overflow:clip;
   --content-width:min(100%, 1920px);
   --gutter:calc((100% - var(--content-width)) / 2);
   height:100dvh;
   display:grid; align-items:center;
 }
+/* The backdrop stays independent of the scroll track and mobile browser bars. */
+.backdrop {
+  position:fixed;
+  inset:0;
+  min-height:100vh;
+  min-height:100lvh;
+  overflow:hidden;
+  pointer-events:none;
+  background:linear-gradient(125deg,#103e5f,#030b12 48%,#48a7cc 89%,#eabb65);
+}
 .background {
   position:absolute;
-  z-index:-1;
-  pointer-events:none;
-  width:max(114.584%, 178dvh);
+  --anchor:33.57%;
+  --coverage:114.584%;
+  width:max(var(--coverage),184vh);
+  width:max(var(--coverage),184lvh);
   aspect-ratio:16/9;
-  left:33.57%;
+  left:var(--anchor);
   top:70.14%;
   --texture:url(assets/home/gradient.webp);
   background:var(--texture) center / cover no-repeat;
   overflow:hidden;
   transform-origin:50% 70.14%;
-  transform:translateX(var(--drift, 0px)) translate(-33.57%, -70.14%) scaleX(-1) scale(var(--zoom, 1));
+  transform:translateX(var(--drift, 0px)) translate(calc(-1 * var(--anchor)), -70.14%) scaleX(-1) scale(var(--zoom, 1));
 }
 .background .patch {
   position:absolute;
@@ -256,7 +268,7 @@ button.is-pressed { color:var(--hover) }
   }
   main { touch-action:pan-y pinch-zoom }
   main.at-start { touch-action:pinch-zoom }
-  .background { left:64%; transform:translateX(var(--drift, 0px)) translate(-64%, -70.14%) scaleX(-1) scale(var(--zoom, 1)) }
+  .background { --anchor:64%; --coverage:124% }
   .intro { width:min(90vw, 620px); width:min(calc(100vw - 2 * round(nearest, 5vw, 1px)), 620px); min-height:0; gap:var(--intro-gap); justify-self:center; align-self:stretch;
     margin: max(var(--gap), env(safe-area-inset-top)) 0 max(var(--gap), var(--safe)) }
   .intro p { color:#ffffffb8; text-align:left; letter-spacing:.01em }

@@ -255,7 +255,9 @@ flow.className = 'flow';
 flow.setAttribute('aria-hidden', 'true');
 gallery.after(flow);
 const brush = flow.getContext('2d');
-const density = () => Math.min(2, window.devicePixelRatio);
+// Limit the moving canvas to a 4K pixel budget on high-density monitors.
+const density = () => Math.min(2, window.devicePixelRatio,
+  8192 / (2 * center), Math.sqrt(3840 * 2160 / (2 * center * stageHeight)));
 reducedMotion.addEventListener('change', syncScroll);
 cards.forEach(card => card.addEventListener('load', () => {
   samples.delete(card);
@@ -446,7 +448,7 @@ function moveBackground(now) {
   const step = Math.min(Math.abs(delta) * (1 - Math.exp(-dt / 1.35)), dt / 10);
   drift += Math.sign(delta) * step;
   if (Math.abs(delta) < .0005) drift = targetDrift;
-  background.style.setProperty('--drift', -center * .14 * drift + 'px');
+  background.style.setProperty('--drift', -7 * drift + 'vw');
   background.style.setProperty('--zoom', 1 + .035 * drift);
   frameId = drift === targetDrift ? 0 : requestAnimationFrame(moveBackground);
 }
@@ -537,18 +539,21 @@ addEventListener('keydown', event => {
     scrollBy(0, (event.key === 'ArrowRight' ? 1 : -1) * center / 3);
 });
 // Filter wheel steps using elapsed time so every layer follows the same position.
-let visualScroll = scrollY, intermediate = scrollY, scrollFrame = 0, scrollTime = 0;
+function boundedScroll() {
+  return Math.max(0, Math.min(scrollY, stops.at(-1) + exitDistance()));
+}
+let visualScroll = Math.max(0, scrollY), intermediate = visualScroll, scrollFrame = 0, scrollTime = 0;
 function syncScroll() {
   cancelAnimationFrame(scrollFrame);
   scrollFrame = 0;
-  visualScroll = intermediate = scrollY;
+  visualScroll = intermediate = boundedScroll();
   render();
 }
 
 function advanceScroll(now) {
   const dt = Math.min(20, Math.max(0, now - scrollTime));
   scrollTime = now;
-  const target = scrollY;
+  const target = boundedScroll();
   const amount = 1 - Math.exp(-dt / 52);
   intermediate += (target - intermediate) * amount;
   visualScroll += (intermediate - visualScroll) * amount;
