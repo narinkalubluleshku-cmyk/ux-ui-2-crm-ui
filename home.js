@@ -333,7 +333,7 @@ const photos = [...board.querySelectorAll('img')];
 const aboutPhoto = board.querySelector('.about-photo');
 const reader = document.querySelector('.about-reader');
 function readAbout() {
-  if (reader.open) return;
+  if (reader.open || finale.getAnimations().some(a => a.playState !== 'finished')) return;
   if (compact.matches) reader.showModal();
   else reader.show();
   reader.scrollTop = 0;
@@ -352,7 +352,7 @@ let lastEntryWheel = -Infinity;
 async function openAfterPhotos(reveal) {
   if (!reveal) return;
   try {
-    await reveal.finished;
+    await Promise.all([reveal.finished, ...finale.getAnimations().map(a => a.finished)]);
   } catch {
     return; // Left the wall before its fade finished.
   }
@@ -469,6 +469,23 @@ function positionCards() {
     return scale + (1 - scale) * focus;
   });
 
+  // Stop painting the carousel once the finale takes over. Allow a small
+  // reverse scroll without restarting the word animations at the threshold.
+  const lastRight = exiting ? center + widths[current] * sizes[current] / 2 - (scroll - from) : Infinity;
+  if (lastRight <= (finale.hidden ? 150 : 166)) {
+    if (finale.hidden) {
+      finale.hidden = false;
+      showWall(true);
+      contacts.forEach(link => link.classList.remove('on-light'));
+      alignInk(finale, [...finale.querySelectorAll('span')]);
+    }
+    return -1;
+  }
+  if (!finale.hidden) {
+    finale.hidden = true;
+    showWall(false);
+  }
+
   // Interpolate between neighboring centers while keeping the visible gap fixed.
   let left;
   if (current < 0) {
@@ -512,13 +529,7 @@ function positionCards() {
     left += width + gap;
   });
   contacts.forEach((link, i) => link.classList.toggle("on-light", light[i]));
-  const lastRight = left - gap;
   if (current >= cards.length - 3) loadPhotos();
-  const wasHidden = finale.hidden;
-  finale.hidden = !exiting || lastRight > 150;
-  showWall(!finale.hidden);
-  if (!wall.hidden) contacts.forEach(link => link.classList.remove('on-light'));
-  if (wasHidden && !finale.hidden) alignInk(finale, [...finale.querySelectorAll('span')]);
   return exiting && t > .5 ? -1 : next;
 }
 

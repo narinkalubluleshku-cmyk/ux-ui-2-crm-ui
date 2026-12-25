@@ -207,6 +207,7 @@ aside, .caption, output { z-index:1 }
 .finale span { display:inline-block }
 @media (prefers-reduced-motion:no-preference) {
   .finale:not([hidden]) span {
+    will-change:opacity, transform, filter;
     animation:reveal-word var(--word-duration) cubic-bezier(.33,1,.67,1) calc(var(--order) * var(--word-step)) backwards;
   }
 }
@@ -503,7 +504,7 @@ html:has(.viewer[open]) { overflow:hidden }
   .about-reader .about-copy::first-line { font-size:1.6em }
 }
 .photo-wall:not([hidden]) {
-  animation:photos-in var(--photos-duration, 1.2s) ease-in-out calc(var(--farewell-delay) + var(--farewell-duration)) backwards;
+  animation:photos-in var(--photos-duration) ease-in-out var(--photos-delay) backwards;
 }
 @media (prefers-reduced-motion:no-preference) {
   .about-reader[open] { animation:panel-in .65s cubic-bezier(.22,1,.36,1) }
@@ -532,7 +533,9 @@ main {
   --word-duration:1728ms;
   --word-step:154ms;
   --phrase-duration:calc(var(--word-duration) + var(--last-word) * var(--word-step));
-  --farewell-delay:calc(var(--phrase-duration) + 1s);
+  --photos-delay:calc(var(--word-duration) + 2 * var(--word-step));
+  --photos-duration:1.85s;
+  --farewell-delay:calc(var(--phrase-duration) + 300ms);
   --farewell-duration:.4s;
 }
 .photo-wall:not([hidden]) ~ .finale {
@@ -553,6 +556,6 @@ main.with-photos { touch-action:none }
   .with-photos .credit { bottom:calc(var(--safe) + 12px) }
 }
 @media (prefers-reduced-motion:reduce) {
-  main { --farewell-delay:1s; --farewell-duration:.2s; --photos-duration:.2s }
+  main { --farewell-delay:1s; --farewell-duration:.2s; --photos-delay:0s; --photos-duration:.2s }
 }
 .with-photos aside a { touch-action:manipulation }
