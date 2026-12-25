@@ -460,8 +460,8 @@ footer .icon{display:none}
 }
 .mobile-tabs:has([role=tabpanel]:empty:not([inert])) [role=tabpanel]{display:none}
 .mobile-tabs:has([role=tabpanel]:empty:not([inert])) button{border-radius:12px}
-.tour-frame{aspect-ratio:16/9;overflow:hidden}
-.tour{width:1920px;height:1080px;transform-origin:top left;text-size-adjust:none;-webkit-text-size-adjust:none}
+.tour-frame{position:relative;aspect-ratio:16/9;overflow:clip;contain:paint}
+.tour-frame>.tour{position:absolute;inset:0;width:1920px;height:1080px;transform-origin:top left;text-size-adjust:none;-webkit-text-size-adjust:none}
 .tour .tour-rows,.tour .tour-log{scrollbar-width:none}
 .tour-bar>span{flex:1}
 .tour-frame,.dashboard,.case-screen{cursor:zoom-in}
