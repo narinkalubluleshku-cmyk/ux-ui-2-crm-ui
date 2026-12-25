@@ -3,6 +3,7 @@ const intro = document.querySelector('.intro');
 const bar = document.querySelector('aside');
 const gallery = document.querySelector('.gallery');
 const caption = document.querySelector('.caption');
+const caseLink = document.querySelector('.case-link');
 const output = document.querySelector('output');
 const cards = [...gallery.querySelectorAll('img')];
 const laptop = matchMedia("(min-width:960px) and (width < 1920px) and (aspect-ratio > 5/4)");
@@ -121,6 +122,7 @@ function measure() {
   scale = compact.matches ? .75 : (intro.offsetHeight - intro.querySelector('p').offsetTop) / gallery.offsetHeight;
   bottom = compact.matches ? 0 : (intro.offsetHeight - gallery.offsetHeight) / 2;
   heights = cards.map(card => parseFloat(getComputedStyle(card).height));
+  caseLink.style.setProperty('--crm-height', heights[0] + 'px');
   stageHeight = stage.clientHeight;
   const canvasWidth = Math.round(center * 2 * density());
   const canvasHeight = Math.round(stageHeight * density());
@@ -612,6 +614,7 @@ function render() {
   if (next >= 0 && next !== active) expand.firstElementChild.textContent = next + 1;
   if (next === active) return;
   active = next;
+  caseLink.inert = active !== 0;
   clearTimeout(captionTimer);
   if (reducedMotion.matches) {
     replaceCaption();

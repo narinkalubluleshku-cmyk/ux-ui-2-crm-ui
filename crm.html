@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Itway · CRM для&nbsp;приёма онлайн-заказов — Наринэ Туманова</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="crm.css?v=268F3A7F2295">
+<script defer src="crm.js?v=2FCF25F7E952"></script>
+</head>
+<body>
+<main>
+<header><a href="./index.html" aria-label="Наринэ Туманова"><img src="assets/home/avatar.png" alt=""><span>Наринэ Туманова</span></a><a href="./index.html">← Все работы</a></header>
+<section class="hero">
+<div class="meta"><span>Itway</span><span>MVP 0 → 1</span><span>Desktop</span><span>2026</span></div>
+<h1>CRM для&nbsp;приёма<br>онлайн-заказов</h1>
+<div class="story">
+<div class="project-info">
+<span>Роль: единственный дизайнер проекта</span>
+<span>Команда: я&nbsp;и&nbsp;заказчик</span>
+<span>Исходные материалы: <button class="prototype-link" aria-haspopup="dialog" aria-controls="prototype">Прототип заказчика <span aria-hidden="true">↗</span></button></span>
+</div>
+<p>Заказчик пришёл с&nbsp;прототипом в&nbsp;Lovable и&nbsp;попросил доработать UI. Я&nbsp;изучила прототип и&nbsp;то, как рестораны принимают онлайн-заказы. Мы&nbsp;обсудили мои предложения и&nbsp;идеи заказчика, вместе выбрали решения, и&nbsp;я&nbsp;спроектировала интерфейс</p>
+</div>
+<div class="story">
+<h2>Основной сценарий</h2>
+<p>AI-ассистент 24/7 принимает заказы из&nbsp;соцсетей, мессенджеров и&nbsp;с&nbsp;сайта. Когда гостю нужна помощь, оператор продолжает разговор с&nbsp;того места, где остановился ассистент</p>
+</div>
+<dialog id="prototype" aria-label="Первоначальный прототип заказчика">
+<form method="dialog"><button aria-label="Закрыть прототип" autofocus>×</button></form>
+<img src="assets/crm/client-prototype.png" width="1916" height="1199" alt="Первоначальный прототип CRM в Lovable" loading="lazy">
+</dialog>
+<div class="tour crm">
+  <img class="tour-dashboard" src="assets/crm/dashboard.png" width="1920" height="1080" alt="Дашборд ресторана. Три гостя ждут оператора больше пяти минут.">
+  <svg class="pointer" aria-hidden="true" viewBox="0 0 24 30"><path id="cursor-shape" d="M2 2L22 17L13 18L18 27L13 29L8 19L2 25Z" fill="#171819" stroke="white" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  <button class="open-queue" aria-label="3 заявки ждут оператора. Открыть самый долгий диалог" aria-expanded="false"><img src="assets/crm/Icon16ChevronRight.svg" alt=""></button>
+</div>
+<div class="tour-bar"><span>Дашборд → Заявки · <span id="sceneLabel">Три гостя ждут оператора</span></span><button id="pauseTour">Пауза</button></div>
+<div class="order-flow">
+<h2 id="flow-title">Как проходит заказ №&nbsp;1042</h2>
+<ol aria-labelledby="flow-title">
+<li><span>Дашборд</span><strong>Три гостя ждут</strong><p>В&nbsp;блоке «Требуют внимания» видны заявки без&nbsp;ответа дольше пяти минут</p></li>
+<li><span>Заявки</span><strong>Анна ждёт 6&nbsp;минут</strong><p>Первым открывается диалог Анны. Она просит подобрать ещё три пиццы для&nbsp;детей и&nbsp;взрослых</p></li>
+<li><span>В&nbsp;работе</span><strong>Оператор отвечает</strong><p>Оператор нажимает «Взять диалог» и&nbsp;продолжает переписку. AI-ассистент больше не&nbsp;отвечает</p></li>
+<li><span>Согласование</span><strong>Состав меняется</strong><p>Анна одобряет выбор пицц и&nbsp;просит четыре колы вместо двух. Оператор обновляет заказ</p></li>
+<li><span>Завершённые</span><strong>Заказ оформлен</strong><p>Оператор передаёт заказ в&nbsp;iiko. После&nbsp;подтверждения заявка получает статус «Готов»</p></li>
+</ol>
+</div>
+</section>
+<section>
+<div class="story"><h2>Дашборд. Что важно видеть владельцу</h2><p>ТЗ на&nbsp;дашборд не&nbsp;было. Я&nbsp;изучила статьи и&nbsp;примеры аналитики в&nbsp;других сервисах и&nbsp;сформулировала четыре вопроса, на&nbsp;которые должен отвечать экран</p></div>
+<div class="dashboard"><img src="assets/crm/dashboard.png" alt="Дашборд ресторана за 5 декабря 2026 года" width="1920" height="1080"><i hidden></i></div>
+<div class="questions">
+<button>Как идут продажи?<span>96 заказов передано в&nbsp;iiko, выручка 118&nbsp;080&nbsp;₽, средний чек 1&nbsp;230&nbsp;₽</span></button>
+<button>Сколько обращений стали заказами?<span>96 из&nbsp;150 целевых обращений, конверсия 64%</span></button>
+<button>Сколько заказов оформил ассистент?<span>72 из&nbsp;96 принятых заказов</span></button>
+<button>Где нужна помощь?<span>Три гостя ждут больше пяти минут, два заказа не&nbsp;переданы в&nbsp;iiko</span></button>
+</div>
+</section>
+<section>
+<div class="story"><h2>Сегодня обращений больше обычного?</h2><p>На&nbsp;графике можно сравнить нагрузку по&nbsp;часам со&nbsp;средним за&nbsp;предыдущие 30 дней. Линия заканчивается на&nbsp;текущем часе, а&nbsp;по&nbsp;светлой области видно, когда ждать пик заявок</p></div>
+<div class="chart crm" role="img" aria-label="Целевые обращения по часам. С 12:00 до 12:59 — 15 обращений, в среднем за 30 дней — 12, рост на 25%.">
+<svg class="hour-chart" color="#99E9FA" aria-hidden="true" width="1572" height="492" viewBox="0 -264 1572 492" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect y="-264" width="1572" height="492" rx="12" fill="white"/>
+<g transform="translate(0 -264)">
+<text fill="#181919" font-size="16" font-weight="500" letter-spacing="0em"><tspan x="24" y="35.48">Целевые обращения по часам</tspan></text>
+<path d="M1083 36.2526C1083.68 34.3122 1086.43 31.203 1094.32 24.2015C1096.37 22.3879 1097.94 21.8521 1099.07 22.0333C1102.76 22.6256 1103.3 33.12 1103.9 35.8435C1104.2 37.2113 1105.01 37.7954 1105.7 38C1108.63 37.0357 1111.21 35.4811 1112.84 34.1194C1113.62 33.5291 1114.3 33.1433 1115 32.7459" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#33D2F5"/>
+<text fill="#6E7374" font-size="12" letter-spacing="0em"><tspan x="1131" y="34.61">Данные за выбранный период</tspan></text>
+<path d="M1338.32 21.4001C1330.43 27.4429 1327.68 30.1264 1327 31.801V40.5H1359V28.7745C1358.3 29.1175 1357.62 29.4505 1356.84 29.9599C1355.21 31.1352 1352.63 32.477 1349.7 33.3092C1349.01 33.1326 1348.2 32.6285 1347.9 31.4479C1347.3 29.0974 1346.76 20.04 1343.07 19.5287C1341.94 19.3724 1340.37 19.8348 1338.32 21.4001Z" fill="url(#paint0_linear_160954_13031)"/>
+<text fill="#6E7374" font-size="12" letter-spacing="0em"><tspan x="1375" y="34.61">Данные в среднем за 30 дней</tspan></text>
+</g>
+<path class="hour-average" fill="url(#paint1_linear_160954_13031)"/>
+<path class="hour-line" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#33D2F5"/>
+<text fill="#A7AEAF" font-size="12" letter-spacing="0em"><tspan data-hour="8" text-anchor="middle" x="66.941" y="150.11">8 ч</tspan></text>
+<text fill="#A7AEAF" font-size="12" letter-spacing="0em"><tspan data-hour="9" text-anchor="middle" x="156.824" y="150.11">9 ч</tspan></text>
+<text fill="#A7AEAF" font-size="12" letter-spacing="0em"><tspan data-hour="10" text-anchor="middle" x="246.706" y="150.11">10 ч</tspan></text>
+<text fill="#A7AEAF" font-size="12" letter-spacing="0em"><tspan data-hour="11" text-anchor="middle" x="336.588" y="150.11">11 ч</tspan></text>
+<text fill="#A7AEAF" font-size="12" letter-spacing="0em"><tspan data-hour="12" text-anchor="middle" x="426.471" y="150.11">12 ч</tspan></text>
+<text fill="#C4C9CA" font-size="12" letter-spacing="0em"><tspan data-hour="13" text-anchor="middle" x="516.353" y="150.11">13 ч</tspan></text>
+<text fill="#C4C9CA" font-size="12" letter-spacing="0em"><tspan data-hour="14" text-anchor="middle" x="606.235" y="150.11">14 ч</tspan></text>
+<text fill="#C4C9CA" font-size="12" letter-spacing="0em"><tspan data-hour="15" text-anchor="middle" x="696.118" y="150.11">15 ч</tspan></text>
+<text fill="#C4C9CA" font-size="12" letter-spacing="0em"><tspan data-hour="16" text-anchor="middle" x="786.000" y="150.11">16 ч</tspan></text>
+<text fill="#C4C9CA" font-size="12" letter-spacing="0em"><tspan data-hour="17" text-anchor="middle" x="875.882" y="150.11">17 ч</tspan></text>
+<text fill="#C4C9CA" font-size="12" letter-spacing="0em"><tspan data-hour="18" text-anchor="middle" x="965.765" y="150.11">18 ч</tspan></text>
+<text fill="#181919" font-size="12" letter-spacing="0em"><tspan data-hour="19" text-anchor="middle" x="1055.647" y="150.11">19 ч</tspan></text>
+<text fill="#C4C9CA" font-size="12" letter-spacing="0em"><tspan data-hour="20" text-anchor="middle" x="1145.529" y="150.11">20 ч</tspan></text>
+<text fill="#C4C9CA" font-size="12" letter-spacing="0em"><tspan data-hour="21" text-anchor="middle" x="1235.412" y="150.11">21 ч</tspan></text>
+<text fill="#C4C9CA" font-size="12" letter-spacing="0em"><tspan data-hour="22" text-anchor="middle" x="1325.294" y="150.11">22 ч</tspan></text>
+<text fill="#C4C9CA" font-size="12" letter-spacing="0em"><tspan data-hour="23" text-anchor="middle" x="1415.176" y="150.11">23 ч</tspan></text>
+<text fill="#C4C9CA" font-size="12" letter-spacing="0em"><tspan data-hour="24" text-anchor="middle" x="1505.059" y="150.11">24 ч</tspan></text>
+<defs>
+<linearGradient id="paint0_linear_160954_13031" x1="1343" y1="19.5" x2="1343" y2="40.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="currentColor"/>
+<stop offset="1" stop-color="currentColor" stop-opacity="0.2"/>
+</linearGradient>
+<linearGradient id="paint1_linear_160954_13031" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop stop-color="currentColor"/>
+<stop offset="1" stop-color="currentColor" stop-opacity="0.2"/>
+</linearGradient>
+</defs>
+<g class="hour-detail">
+<circle r="12" fill="#00c7f3" opacity=".22"/><circle r="6" fill="#00c7f3"/>
+</g>
+<svg class="hour-tip" width="377" height="216" viewBox="0 0 377 216" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="377" height="216" rx="12" fill="#2F3132" fill-opacity="0.9"/>
+<text fill="#FAFBFB" font-size="16" font-weight="500" letter-spacing="0em"><tspan x="24" y="35.48">12:00-12:59</tspan></text>
+<text fill="#FAFBFB" font-size="16" letter-spacing="0em"><tspan x="24" y="61.98">Целевые обращения</tspan></text>
+<path d="M24 102.253C24.6813 100.312 27.4271 97.203 35.3213 90.2015C37.3661 88.3879 38.9368 87.8521 40.0671 88.0333C43.7625 88.6256 44.2994 99.12 44.8981 101.843C45.1988 103.211 46.0078 103.795 46.6994 104C49.6258 103.036 52.2064 101.481 53.8374 100.119C54.6168 99.5291 55.2981 99.1433 56 98.7459" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#33D2F5"/>
+<text fill="#FAFBFB" font-size="16" letter-spacing="0em"><tspan x="72" y="101.98">Сегодня</tspan></text>
+<text fill="#FAFBFB" font-size="22" font-weight="500" letter-spacing="-0.02em"><tspan x="329.614" y="101.535">15</tspan></text>
+<path d="M35.3213 127.4C27.4271 133.443 24.6813 136.126 24 137.801V146.5H56V134.775C55.2981 135.118 54.6168 135.45 53.8374 135.96C52.2064 137.135 49.6258 138.477 46.6994 139.309C46.0078 139.133 45.1988 138.629 44.8981 137.448C44.2994 135.097 43.7625 126.04 40.0671 125.529C38.9368 125.372 37.3661 125.835 35.3213 127.4Z" fill="url(#paint0_linear_160951_9865)"/>
+<text fill="#FAFBFB" font-size="16" letter-spacing="0em"><tspan x="72" y="141.98">В среднем за 30 дней</tspan></text>
+<text fill="#FAFBFB" font-size="22" font-weight="500" letter-spacing="-0.02em"><tspan x="329.635" y="141.535">12</tspan></text>
+<rect x="24" y="164" width="81" height="28" rx="8" fill="#3F4142"/>
+<path d="M46.6665 173.967C47.0529 173.967 47.3667 174.281 47.3667 174.667V178.667C47.3665 179.053 47.0528 179.367 46.6665 179.367C46.2802 179.367 45.9675 179.053 45.9673 178.667V176.356L41.4956 180.829C41.2225 181.102 40.7788 181.102 40.5054 180.829L37.6665 177.99L33.8286 181.829C33.5554 182.102 33.1117 182.102 32.8384 181.829C32.5651 181.556 32.5652 181.112 32.8384 180.839L37.1714 176.505C37.4446 176.232 37.8882 176.232 38.1616 176.505L40.9995 179.343L44.9761 175.367H42.6665C42.2802 175.367 41.9675 175.053 41.9673 174.667C41.9673 174.281 42.2801 173.967 42.6665 173.967H46.6665Z" fill="#66F886"/>
+<text fill="#66F886" font-size="16" letter-spacing="0em"><tspan x="56" y="184.48">+25%</tspan></text>
+<defs>
+<linearGradient id="paint0_linear_160951_9865" x1="40" y1="125.5" x2="40" y2="146.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="currentColor"/>
+<stop offset="1" stop-color="currentColor" stop-opacity="0.2"/>
+</linearGradient>
+</defs>
+</svg>
+<use class="hour-cursor" href="#cursor-shape" width="24" height="30"/>
+</svg>
+</div>
+</section>
+<section>
+<div class="story"><h2>Страница «Заявки»</h2><p>Оператор уже ведёт диалог с&nbsp;гостем. В&nbsp;центре — переписка, справа — состав и&nbsp;сумма заказа. Кнопкой «Добавить в&nbsp;чат детали заказа» оператор отправляет гостю заказ на&nbsp;согласование. Когда гость подтверждает заказ, оператор передаёт его в&nbsp;iiko</p></div>
+<img class="case-screen" src="assets/crm/operator.png" width="3840" height="2160" loading="lazy" alt="Страница «Заявки». Оператор ведёт диалог с гостем во вкладке «В работе»">
+</section>
+<section>
+<div class="story"><h2>Одна карточка для&nbsp;четырёх типов заявок</h2><p>Для&nbsp;доставки и&nbsp;самовывоза важны состав и&nbsp;сумма заказа, для&nbsp;брони — время и&nbsp;число гостей. В&nbsp;чате на&nbsp;этом месте появляется вопрос гостя</p></div>
+<div class="kit">
+<div class="spec">
+<label>State<select id="state"><option>Default</option><option>Selected</option></select></label>
+<label>Type<select id="kind"></select></label>
+<label>Show summary<input id="summary" type="checkbox" checked></label>
+<div id="summary-editor">
+<div class="summary-head">Summary<button id="add-summary" type="button" aria-label="Добавить пункт Summary" aria-controls="summary-form" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16" stroke="currentColor" stroke-width="2"/></svg></button></div>
+<div id="summary-list"></div>
+<form id="summary-form" hidden>
+<input id="summary-value" type="text" aria-label="Текст пункта Summary" placeholder="Текст пункта" required>
+<button type="submit">Добавить</button>
+<button type="button" id="cancel-summary">Отмена</button>
+</form>
+</div>
+<label>Status<select id="status"></select></label>
+<label>Показать отступы<input id="spacing" type="checkbox"></label></div>
+<div class="kit-preview"><div class="crm" id="example"></div>
+<small class="spacing-key"><span>Поля 24 px</span><span>Строки 16 px</span><span>Метки 8 px</span></small>
+</div>
+<div>
+<h3>Типографика · Rubik</h3>
+<div class="type-spec" id="type-spec"></div>
+</div>
+<div>
+<h3>Семантические цвета</h3>
+<div id="color-spec"></div>
+</div>
+</div>
+</section>
+<section class="results">
+<div class="story">
+<h2>Результаты</h2>
+<p>С&nbsp;нуля спроектировала MVP CRM для&nbsp;приёма онлайн-заказов. Также разработала дизайн промолендинга для&nbsp;десктопа и&nbsp;мобильных устройств. Передала макеты, UI-кит и&nbsp;документацию в&nbsp;разработку</p>
+</div>
+<div class="case-outcomes">
+<div><h3><span>10</span> сценариев,<span class="including"> в&nbsp;том числе</span></h3>
+<ul class="scenario-list">
+<li><strong>Дашборд.</strong> Владелец следит за&nbsp;выручкой, средним чеком и&nbsp;конверсией, а&nbsp;из&nbsp;блока «Требуют внимания» переходит к&nbsp;проблемным заявкам</li>
+<li><strong>Заявки.</strong> Оператор находит заявку, отвечает гостю, согласовывает заказ и&nbsp;передаёт его в&nbsp;iiko</li>
+<li><strong>AI-ассистент.</strong> Владелец настраивает, какие обращения ассистент обрабатывает сам, а&nbsp;какие передаёт оператору</li>
+<li><strong>Клиенты.</strong> При&nbsp;первом заказе AI-ассистент автоматически создаёт карточку гостя. Все карточки собраны в&nbsp;единой базе</li>
+<li><strong>Команда.</strong> На&nbsp;странице сотрудников владелец задаёт, какие действия доступны каждому</li>
+<li><strong>Интеграции.</strong> Здесь подключают iiko и&nbsp;другие системы для&nbsp;обмена данными с&nbsp;CRM</li>
+<li><strong>Каналы.</strong> Здесь подключают сайт, соцсети и&nbsp;мессенджеры, из&nbsp;которых поступают заявки</li>
+</ul></div>
+<div><h3><span>50+</span> компонентов</h3><p>Собрала UI-кит: компоненты, типографику и&nbsp;цветовую палитру. Это ускорило разработку примерно в&nbsp;2,5&nbsp;раза</p></div>
+</div>
+</section>
+<section class="last">
+<div class="story">
+<h2>Что проверить после&nbsp;запуска</h2>
+<p>Я&nbsp;бы понаблюдала за&nbsp;работой операторов во&nbsp;время смены. Попросила&nbsp;бы их найти заказ, ответить гостю и&nbsp;изменить состав заказа. Посмотрела&nbsp;бы, где они замедляются, перепроверяют данные или&nbsp;обращаются за&nbsp;помощью</p>
+</div>
+<dl class="case-metrics">
+<div><dt>Скорость принятия заказа <span>TTA</span></dt><dd>Медианное время от&nbsp;поступления онлайн-заказа до&nbsp;первого действия оператора</dd></div>
+<div><dt>Ошибки при&nbsp;обработке заказов <span>OER</span></dt><dd>Доля заказов с&nbsp;ошибкой в&nbsp;статусе, составе, выборе ресторана, времени или&nbsp;контактных данных</dd></div>
+<div><dt>Успешность сценариев <span>TSR</span></dt><dd>Доля задач, которые оператор выполнил без&nbsp;ошибок и&nbsp;посторонней помощи</dd></div>
+</dl>
+</section>
+<footer><a href="./index.html">← Все работы</a><a href="https://t.me/narinetumanova">Написать в&nbsp;телеграм ↗</a></footer>
+</main>
+<template id="tour-screen">
+<div class="desk crm">
+<div class="menu"><span id="badge"></span></div>
+<div class="queue"><div class="top">Заявки <img class="funnel" src="assets/crm/funnel.svg" alt=""></div><div id="tabs"></div><div id="rows" tabindex="0" aria-label="Очередь заявок"></div></div>
+<div class="chat"><div class="top"><img class="avatar" src="assets/crm/Avatar.png" alt=""><div>Анна Веселова<em><img src="assets/crm/Icon16Instagram.svg" alt=""> Instagram</em></div><img class="funnel" src="assets/crm/Icon16Archive.svg" alt=""></div>
+<div id="log" tabindex="0" aria-label="Переписка с Анной"><div id="history"></div></div>
+<div id="controls"></div><div class="input">Напишите сообщение<span class="submit-icon"><img src="assets/crm/Icon16ArrowUp.svg" alt=""></span></div></div>
+<div class="order"><div class="top">Доставка №&nbsp;1042</div><div class="details"></div><div id="checkout"></div>
+<div class="insight"><img src="assets/crm/Icon16Lightbulb.svg" alt=""> AI-инсайт<p>Топ-гость по&nbsp;выручке. Предложите безалкогольные коктейли, дегустационное меню и&nbsp;приоритетную бронь на&nbsp;пятницу.</p><div>Перейти в&nbsp;карточку клиента <img src="assets/crm/Icon16ChevronRight.svg" alt=""></div></div></div>
+</div>
+</template></body></html>
