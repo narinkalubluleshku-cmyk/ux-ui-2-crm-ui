@@ -11,7 +11,6 @@ function typography(root){
   }
 }
 typography(document.querySelector('main'));
-$('.prototype-link').onclick=()=>$('#prototype').showModal();
 
 const areas=[[205,131,733,100],[953,131,234,100],[829,246,359,125],[205,246,235,125]];
 const highlight=$('.dashboard i');
@@ -80,13 +79,13 @@ mobileTabs(flow,'Этапы заказа',[...flow.children].map((item,i)=>({
   title:item.firstElementChild.textContent,text:String(i+1).padStart(2,'0'),
   content:[...item.children].map(el=>el.cloneNode(true))
 })));
-let questionIndex=0;
-mobileTabs($('.questions'),'Вопросы владельца',questions.map((q,i)=>({
+let questionIndex=-1;
+mobileTabs($('.questions'),'Вопросы владельца',[{text:'Все',title:'Весь дашборд',content:[]},...questions.map((q,i)=>({
   text:'0'+(i+1)+'?',title:q.firstChild.textContent,
   content:[q.firstChild.cloneNode(),q.lastElementChild.cloneNode(true)]
-})),i=>{
-  questionIndex=i;
-  if(mobile.matches)mark(i);
+}))],i=>{
+  questionIndex=i-1;
+  if(mobile.matches)mark(questionIndex);
 });
 mobile.addEventListener('change',()=>mark(mobile.matches?questionIndex:fixed));
 function setupHourlyChart(){
@@ -417,6 +416,10 @@ configure();
 
 function setupTour(){
   const tour=$('.tour'), trigger=$('.open-queue'), pause=$('#pauseTour');
+  const frameBox=tour.parentElement;
+  new ResizeObserver(([entry])=>{
+    tour.style.transform='scale('+entry.contentRect.width/1920+')';
+  }).observe(frameBox);
   const scene=$('#tour-screen').content.firstElementChild.cloneNode(true);
   typography(scene);
   scene.removeAttribute('id');
@@ -472,18 +475,19 @@ function setupTour(){
   function locate(){
     const target=find(targetSelector)||find('.submit-icon');
     const rect=target.getBoundingClientRect(),box=tour.getBoundingClientRect();
+    const ratio=tour.offsetWidth/box.width;
     if(lifted){
       const row=find('.tour-rows .selected').getBoundingClientRect();
-      Object.assign(lifted.style,{left:row.left-box.left+'px',top:row.top-box.top+'px',width:row.width+'px'});
+      Object.assign(lifted.style,{left:(row.left-box.left)*ratio+'px',top:(row.top-box.top)*ratio+'px',width:row.width*ratio+'px'});
     }
     if(find('.tour-take')||targetSelector!=='.submit-icon'){
       const origin=targetSelector==='.share'?find('.submit-icon'):targetSelector==='.send'?find('.share'):target;
       const from=origin.getBoundingClientRect();
-      tour.style.setProperty('--from-x',from.left-box.left+from.width*.6+'px');
-      tour.style.setProperty('--from-y',from.top-box.top+from.height*.5+'px');
+      tour.style.setProperty('--from-x',(from.left-box.left+from.width*.6)*ratio+'px');
+      tour.style.setProperty('--from-y',(from.top-box.top+from.height*.5)*ratio+'px');
     }
     for(const [key,value] of Object.entries({x:rect.left-box.left,y:rect.top-box.top,w:rect.width,h:rect.height})){
-      tour.style.setProperty('--take-'+key,value+'px');
+      tour.style.setProperty('--take-'+key,value*ratio+'px');
     }
   }
   new ResizeObserver(locate).observe(tour);
@@ -597,3 +601,114 @@ function setupTour(){
   schedule();
 }
 setupTour();
+
+function setupViewer(){
+  const viewer=$('.viewer'),content=$('.zoom-content'),enlarged=content.querySelector('img');
+  const [minus,reset,plus,closeButton]=viewer.querySelectorAll('button');
+  const frame=$('.tour-frame'),slot=document.createElement('div');
+  slot.className='tour-frame';
+  const fingers=new Map();
+  let zoom=1,panX=0,panY=0,lastTap=0,live=false;
+  function open(image){
+    live=!image;
+    enlarged.hidden=live;
+    if(live){
+      frame.replaceWith(slot);
+      frame.inert=true;
+      content.append(frame);
+    }else{
+      enlarged.src=image.src;
+      enlarged.alt=image.alt;
+    }
+    lastTap=0;
+    viewer.showModal();
+    fitWork();
+  }
+  viewer.onclose=()=>{
+    fingers.clear();
+    if(live){
+      slot.replaceWith(frame);
+      frame.inert=false;
+      live=false;
+    }
+  };
+  viewer.onwheel=e=>{
+    e.preventDefault();
+    zoomAt(zoom*Math.exp(-e.deltaY*.002),e.clientX-innerWidth/2,e.clientY-innerHeight/2);
+  };
+  for(const image of document.querySelectorAll('.dashboard img,.case-screen')){
+    image.tabIndex=0;
+    image.setAttribute('role','button');
+    image.setAttribute('aria-label','Увеличить макет. '+image.alt);
+    image.onclick=()=>open(image);
+    image.onkeydown=e=>{
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();open(image)}
+    };
+  }
+  $('.prototype-link').onclick=()=>open($('#prototype'));
+  $('#expandTour').onclick=()=>open();
+  frame.onclick=e=>{if(!e.target.closest('button'))open()};
+  function fitWork() {
+    zoom = 1;
+    panX = panY = 0;
+    paintWork();
+  }
+  function paintWork() {
+    const w = viewer.clientWidth, h = viewer.clientHeight;
+    const aspect = live ? 16/9 : enlarged.naturalWidth / enlarged.naturalHeight || 1;
+    const limit = (v, size) => Math.sign(v) * Math.min(Math.abs(v), Math.max(0, size / 2));
+    panX = limit(panX, Math.min(w, h * aspect) * zoom - w);
+    panY = limit(panY, Math.min(h, w / aspect) * zoom - h);
+    content.style.transform = 'translate(' + panX + 'px,' + panY + 'px) scale(' + zoom + ')';
+    reset.textContent = Math.round(zoom * 100) + '%';
+  }
+  function zoomAt(value, x = 0, y = 0) {
+    const level = Math.min(10, Math.max(1, value));
+    panX = x + (panX - x) * level / zoom;
+    panY = y + (panY - y) * level / zoom;
+    zoom = level;
+    paintWork();
+  }
+  minus.onclick = () => zoomAt(zoom / 1.6);
+  plus.onclick = () => zoomAt(zoom * 1.6);
+  reset.onclick = fitWork;
+  closeButton.onclick = () => viewer.close();
+
+  addEventListener('resize', () => { if (viewer.open) paintWork(); });
+
+  function gesture() {
+    const [a, b = a] = fingers.values();
+    return { x:(a.x + b.x - viewer.clientWidth) / 2,
+      y:(a.y + b.y - viewer.clientHeight) / 2,
+      span:Math.hypot(a.x - b.x, a.y - b.y) };
+  }
+  viewer.onpointerdown = e => {
+    if (e.target.closest('.tools') || fingers.size >= 2) return;
+    viewer.setPointerCapture(e.pointerId);
+    fingers.set(e.pointerId, { x:e.clientX, y:e.clientY, moved:false });
+    if (fingers.size === 2) for (const point of fingers.values()) point.moved = true;
+  };
+  viewer.onpointermove = e => {
+    const point = fingers.get(e.pointerId);
+    if (!point) return;
+    const before = gesture();
+    if (Math.hypot(point.x - e.clientX, point.y - e.clientY) > 1) point.moved = true;
+    point.x = e.clientX;
+    point.y = e.clientY;
+    const after = gesture();
+    panX += after.x - before.x;
+    panY += after.y - before.y;
+    zoomAt(before.span ? zoom * after.span / before.span : zoom, after.x, after.y);
+  };
+  viewer.onpointercancel = e => fingers.delete(e.pointerId);
+  viewer.onpointerup = e => {
+    const point = fingers.get(e.pointerId);
+    fingers.delete(e.pointerId);
+    if (!point || point.moved) return;
+    if (e.timeStamp - lastTap < 320 && lastTap) {
+      zoomAt(zoom > 1 ? 1 : 3, e.clientX - viewer.clientWidth / 2, e.clientY - viewer.clientHeight / 2);
+      lastTap = 0;
+    } else lastTap = e.timeStamp;
+  };
+}
+setupViewer();

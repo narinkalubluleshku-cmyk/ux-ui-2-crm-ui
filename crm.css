@@ -36,13 +36,6 @@ h1{font-size:var(--title);margin:calc(1.5 * var(--space)) 0 var(--gap)}
 .project-info{display:grid;gap:.4em}
 .prototype-link{color:rgb(255 255 255 / 40%);text-decoration:none;text-align:left}
 .prototype-link:hover{color:white}
-html:has(#prototype[open]){overflow:hidden}
-#prototype{padding:0;border:0;background:transparent;color:white;max-width:96vw;max-height:96dvh}
-#prototype::backdrop{background:rgb(10 11 12 / 94%)}
-#prototype form{display:flex;justify-content:flex-end}
-#prototype button{width:44px;height:44px;font:500 32px/1 var(--sans-font)}
-#prototype button:hover{color:#99e9fa}
-#prototype img{display:block;width:auto;height:auto;max-width:96vw;max-height:calc(96dvh - 44px)}
 .order-flow{margin-top:var(--gap);--link-gap:32px;--flow-accent:#99e9fa}
 .order-flow ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--link-gap);list-style:none;padding:0;margin:var(--gap) 0 0;counter-reset:step}
 .order-flow li{counter-increment:step;position:relative;padding:1em;border-radius:12px;background:#ffffff09;box-shadow:inset 0 0 0 1px var(--rule)}
@@ -265,10 +258,7 @@ small{display:block;margin-top:var(--space)}
  #tabs span,#badge{animation:arrive 200ms ease-out}
  #rows .card:not(.selected){animation:arrive 250ms ease-out}
 }
-@media(max-width:1100px){
- .desk{grid-template-columns:28fr 44fr 28fr;font-size:.9vw}
- .desk .menu{display:none}
-}
+
 .mobile-tabs{display:none}
 @media(max-width:800px){
  :root{--edge:5vw}
@@ -304,17 +294,8 @@ small{display:block;margin-top:var(--space)}
  .meta{--divider-space:6px}
  .questions{grid-template-columns:1fr}
  .hero{margin-top:48px}
- .desk .menu,.insight,.input{display:none}
- .desk{display:block;font-size:14px;height:auto}
- :is(#rows,.tour-rows) .card:not(.selected){display:none}
- :is(#tabs,.tour-tabs){font-size:11px}.queue .top{display:none}
- :is(#log,.tour-log){max-height:26em;flex:none}
- .card,.crm{--pad:1em}
-
-
-
  .questions button{width:100%}
- .order{padding-bottom:1em}
+
 }
 
 /* Dashboard and queue share the original 1920 × 1080 viewport. */
@@ -339,13 +320,7 @@ small{display:block;margin-top:var(--space)}
 @media(prefers-reduced-motion:no-preference){
  .open-queue img{transition:background-color 100ms}
 }
-@media(max-width:1100px){
- .tour .desk{display:grid;grid-template-columns:308fr 440fr 732fr 440fr}
- .tour .desk .menu,.tour .desk .input,.tour .desk .queue .top{display:flex}
- .tour .desk .insight,.tour .tour-rows .card:not(.selected){display:block}
- .tour .tour-log{max-height:none}
- .tour .tour-tabs{font-size:inherit}
-}
+
 
 /* The tour follows the real button geometry as the cover scales. */
 .tour.open:not(.complete) .open-queue{
@@ -451,3 +426,46 @@ small{display:block;margin-top:var(--space)}
 .tour.orderPress .send{background:#006d86}
 .tour.sending .send{background:var(--gray)}
 .tour .draft{overflow:hidden;text-overflow:clip}
+
+html:has(.viewer[open]) { overflow:hidden }
+.viewer {
+  position:fixed; inset:0; margin:0; padding:0; border:0;
+  width:100%; height:100dvh; max-width:none; max-height:none;
+  background:var(--case-bg); color:white; overflow:hidden;
+  touch-action:none; user-select:none; overscroll-behavior:contain;
+}
+.viewer[open] { display:grid; place-items:center }
+.zoom-content,.zoom-content>img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none; min-height:0 }
+.tools {
+  position:absolute; bottom:max(14px,env(safe-area-inset-bottom)); display:flex;
+  align-items:center; gap:6px; padding:4px; background:#030b12e6; border-radius:32px;
+  font-size:24px;
+}
+.tools button:nth-child(2) { width:64px; font-size:14px }
+@media (orientation:landscape) {
+  .tools { right:10px; bottom:auto; flex-direction:column }
+}
+
+
+footer a{display:flex;align-items:center;min-height:44px}
+footer .icon{display:none}
+@media(max-width:800px){
+  footer span{display:none}
+  footer a{min-width:44px;font:500 28px/1 var(--mono-font)}
+  footer a:last-child{justify-content:flex-end}
+  footer .icon{display:block}
+  .tour-bar{display:grid;grid-template-columns:1fr auto;gap:0 var(--space)}
+  .tour-bar>span{grid-column:1/-1}
+  #expandTour{justify-self:start}
+}
+.mobile-tabs:has([role=tabpanel]:empty:not([inert])) [role=tabpanel]{display:none}
+.mobile-tabs:has([role=tabpanel]:empty:not([inert])) button{border-radius:12px}
+.tour-frame{aspect-ratio:16/9;overflow:hidden}
+.tour{width:1920px;height:1080px;transform-origin:top left;text-size-adjust:none;-webkit-text-size-adjust:none}
+.tour .tour-rows,.tour .tour-log{scrollbar-width:none}
+.tour-bar>span{flex:1}
+.tour-frame,.dashboard,.case-screen{cursor:zoom-in}
+.tools button{min-width:44px;height:44px}
+.zoom-content{display:grid;place-items:center}
+.zoom-content .tour-frame{width:min(100%,177.77778dvh);pointer-events:none}
+.zoom-content .tour-frame button{pointer-events:none}

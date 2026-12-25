@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Itway · CRM для&nbsp;приёма онлайн-заказов — Наринэ Туманова</title>
 <link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="crm.css?v=268F3A7F2295">
-<script defer src="crm.js?v=2FCF25F7E952"></script>
+<link rel="stylesheet" href="crm.css?v=161DE0CB5250">
+<script defer src="crm.js?v=B521C061D525"></script>
 </head>
 <body>
 <main>
@@ -19,7 +19,7 @@
 <div class="project-info">
 <span>Роль: единственный дизайнер проекта</span>
 <span>Команда: я&nbsp;и&nbsp;заказчик</span>
-<span>Исходные материалы: <button class="prototype-link" aria-haspopup="dialog" aria-controls="prototype">Прототип заказчика <span aria-hidden="true">↗</span></button></span>
+<span>Исходные материалы: <button class="prototype-link" aria-haspopup="dialog" aria-controls="viewer">Прототип заказчика <span aria-hidden="true">↗</span></button></span>
 </div>
 <p>Заказчик пришёл с&nbsp;прототипом в&nbsp;Lovable и&nbsp;попросил доработать UI. Я&nbsp;изучила прототип и&nbsp;то, как рестораны принимают онлайн-заказы. Мы&nbsp;обсудили мои предложения и&nbsp;идеи заказчика, вместе выбрали решения, и&nbsp;я&nbsp;спроектировала интерфейс</p>
 </div>
@@ -27,16 +27,14 @@
 <h2>Основной сценарий</h2>
 <p>AI-ассистент 24/7 принимает заказы из&nbsp;соцсетей, мессенджеров и&nbsp;с&nbsp;сайта. Когда гостю нужна помощь, оператор продолжает разговор с&nbsp;того места, где остановился ассистент</p>
 </div>
-<dialog id="prototype" aria-label="Первоначальный прототип заказчика">
-<form method="dialog"><button aria-label="Закрыть прототип" autofocus>×</button></form>
-<img src="assets/crm/client-prototype.png" width="1916" height="1199" alt="Первоначальный прототип CRM в Lovable" loading="lazy">
-</dialog>
-<div class="tour crm">
+<img hidden id="prototype" src="assets/crm/client-prototype.png" width="1916" height="1199" alt="Первоначальный прототип CRM в Lovable" loading="lazy">
+<div class="tour-frame"><div class="tour crm">
   <img class="tour-dashboard" src="assets/crm/dashboard.png" width="1920" height="1080" alt="Дашборд ресторана. Три гостя ждут оператора больше пяти минут.">
   <svg class="pointer" aria-hidden="true" viewBox="0 0 24 30"><path id="cursor-shape" d="M2 2L22 17L13 18L18 27L13 29L8 19L2 25Z" fill="#171819" stroke="white" stroke-width="1.8" stroke-linejoin="round"/></svg>
   <button class="open-queue" aria-label="3 заявки ждут оператора. Открыть самый долгий диалог" aria-expanded="false"><img src="assets/crm/Icon16ChevronRight.svg" alt=""></button>
 </div>
-<div class="tour-bar"><span>Дашборд → Заявки · <span id="sceneLabel">Три гостя ждут оператора</span></span><button id="pauseTour">Пауза</button></div>
+</div>
+<div class="tour-bar"><span>Дашборд → Заявки · <span id="sceneLabel">Три гостя ждут оператора</span></span><button id="expandTour">Увеличить</button><button id="pauseTour">Пауза</button></div>
 <div class="order-flow">
 <h2 id="flow-title">Как проходит заказ №&nbsp;1042</h2>
 <ol aria-labelledby="flow-title">
@@ -191,8 +189,26 @@
 <div><dt>Успешность сценариев <span>TSR</span></dt><dd>Доля задач, которые оператор выполнил без&nbsp;ошибок и&nbsp;посторонней помощи</dd></div>
 </dl>
 </section>
-<footer><a href="./index.html">← Все работы</a><a href="https://t.me/narinetumanova">Написать в&nbsp;телеграм ↗</a></footer>
+<footer><a href="./index.html" aria-label="Все работы">←<span>&nbsp;Все работы</span></a><a href="https://t.me/narinetumanova" aria-label="Написать в&nbsp;телеграм"><span>Написать в&nbsp;телеграм ↗</span><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g clip-path="url(#clip0_696_16555)">
+      <path d="M0.00138334 8.44971L22.6345 3.99088L11.9423 24.4315L8.87581 14.2709L0.00138334 8.44971Z" fill="currentColor"/>
+      </g>
+      <defs>
+      <clipPath id="clip0_696_16555">
+      <rect width="24" height="24" fill="currentColor"/>
+      </clipPath>
+      </defs>
+      </svg></a></footer>
 </main>
+<dialog id="viewer" class="viewer" aria-label="Просмотр макета">
+      <div class="zoom-content"><img alt="" draggable="false"></div>
+      <div class="tools">
+        <button aria-label="Уменьшить">−</button>
+        <button aria-label="Сбросить масштаб">100%</button>
+        <button aria-label="Увеличить">+</button>
+        <button aria-label="Закрыть">×</button>
+      </div>
+    </dialog>
 <template id="tour-screen">
 <div class="desk crm">
 <div class="menu"><span id="badge"></span></div>
