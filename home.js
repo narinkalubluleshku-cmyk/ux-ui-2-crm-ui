@@ -331,6 +331,120 @@ function drawFlow(card, fullHeight, left, width, phase, entering, ratio) {
 const finale = document.querySelector('.finale');
 const wall = document.querySelector('.photo-wall');
 const board = wall.querySelector('.photo-board');
+
+const slate = board.querySelector('.chalkboard');
+const chalk = slate.querySelector('.chalk');
+const undoChalk = slate.querySelector('.undo');
+const paper = slate.querySelector('canvas');
+const pen = paper.getContext('2d');
+const chalkKey = 'portfolio-chalk-v1';
+let strokes = [], corrections = 3, drawingPointer = null;
+function setDrawing(active) {
+  if (slate.classList.contains('drawing') === active) return;
+  if (!active) finishStroke();
+  slate.classList.toggle('drawing', active);
+  chalk.setAttribute('aria-pressed', String(active));
+  chalk.lastElementChild.textContent = active ? 'Положить мелок' : 'Взять мелок';
+  undoChalk.hidden = !active;
+  if (active) layoutWall();
+}
+function updateChalk() {
+  undoChalk.disabled = !corrections || !strokes.length;
+  undoChalk.firstElementChild.textContent = corrections;
+}
+function saveChalk() {
+  updateChalk();
+  if (location.protocol === 'file:') return;
+  try { localStorage.setItem(chalkKey, JSON.stringify({strokes,corrections})); }
+  catch { /* Drawing still works when storage is disabled. */ }
+}
+// Stamp grains at a fixed distance so slow strokes and fast swipes have the same texture.
+function chalkLine([x,y], [u,v]) {
+  const count = Math.max(1, Math.ceil(Math.hypot(u-x,v-y)/2));
+  pen.fillStyle = '#ffc1d3';
+  for (let i=1; i<=count; i++) {
+    const a=x+(u-x)*i/count, b=y+(v-y)*i/count;
+    pen.globalAlpha=.46;
+    pen.beginPath();
+    pen.arc(a,b,3.8,0,Math.PI*2);
+    pen.fill();
+    for(let j=0;j<20;j++){
+      pen.globalAlpha=Math.random()*.8;
+      pen.fillRect(a+Math.random()*12-6,b+Math.random()*12-6,1.6,1.6);
+    }
+  }
+}
+// Keep the original 1200 × 840 drawing centered as the board expands.
+function resizePaper(width) {
+  width = Math.ceil(width);
+  if (paper.width === width) return;
+  paper.width = width;
+  redrawChalk();
+}
+function redrawChalk() {
+  pen.resetTransform();
+  pen.clearRect(0,0,paper.width,paper.height);
+  let radius = 600;
+  for(const path of strokes) for(const [x] of path) radius = Math.max(radius,Math.abs(x-600));
+  const scale = Math.min(1,paper.width/(2*radius));
+  pen.translate(paper.width/2,420);
+  pen.scale(scale,scale);
+  pen.translate(-600,-420);
+  for(const path of strokes) path.forEach((point,i)=>chalkLine(path[i-1] || point,point));
+}
+function drawPoint(e) {
+  const r=paper.getBoundingClientRect();
+  const pos=pen.getTransform().inverse().transformPoint({
+    x:(e.clientX-r.left)*paper.width/r.width, y:(e.clientY-r.top)*paper.height/r.height
+  });
+  const point=[Math.round(pos.x),Math.round(pos.y)];
+  const path=strokes.at(-1), prev=path.at(-1);
+  if(prev && prev[0]===point[0] && prev[1]===point[1]) return;
+  chalkLine(prev || point,point);
+  path.push(point);
+}
+function finishStroke() {
+  if(drawingPointer===null) return;
+  drawingPointer=null;
+  saveChalk();
+}
+chalk.onclick=()=>setDrawing(!slate.classList.contains('drawing'));
+// A touch drag can suppress the next synthetic click on mobile.
+undoChalk.onpointerup=e=>{
+  if(e.pointerType==='touch' && e.isPrimary && undoChalk.contains(document.elementFromPoint(e.clientX,e.clientY))) undoStroke();
+};
+undoChalk.onclick=e=>{
+  if(e.pointerType!=='touch' && !e.sourceCapabilities?.firesTouchEvents) undoStroke();
+};
+function undoStroke(){
+  if(!corrections || !strokes.length || drawingPointer!==null) return;
+  strokes.pop();
+  corrections--;
+  redrawChalk();
+  saveChalk();
+}
+paper.onpointerdown=e=>{
+  if(!slate.classList.contains('drawing') || !e.isPrimary || e.button!==0) return;
+  paper.setPointerCapture(e.pointerId);
+  drawingPointer=e.pointerId;
+  strokes.push([]);
+  drawPoint(e);
+};
+paper.onpointermove=e=>{
+  if(e.pointerId===drawingPointer) drawPoint(e);
+};
+paper.onlostpointercapture=finishStroke;
+try {
+  if (location.protocol === 'file:') localStorage.removeItem(chalkKey);
+  const saved=JSON.parse(localStorage.getItem(chalkKey));
+  if(saved) {
+    strokes=saved.strokes;
+    corrections=saved.corrections;
+    redrawChalk();
+  }
+} catch { strokes=[]; corrections=3; }
+updateChalk();
+
 const photos = [...board.querySelectorAll('img')];
 const aboutPhoto = board.querySelector('.about-photo');
 const reader = document.querySelector('.about-reader');
@@ -389,15 +503,24 @@ function layoutWall() {
   photoScale = portrait ? Math.max(w / 180, h / 380) : Math.max(w / 460, h / 244);
   const halfW = w / (2 * photoScale), halfH = h / (2 * photoScale);
   const pad = 12;
+  const height = Math.min(200, 1.64 * halfH);
+  slate.style.height = height + 'px';
+  // The drawing travels with the photos. Only its controls follow the viewport.
+  resizePaper(1200 * slate.offsetWidth / 200);
+  if (slate.classList.contains('drawing')) {
+    focusY = slate.offsetTop + height / 2;
+  }
   focusX = Math.max(halfW - pad, Math.min(board.offsetWidth - halfW + pad, focusX));
-  focusY = Math.max(halfH - pad, Math.min(board.offsetHeight - halfH + pad, focusY));
+  focusY = Math.max(halfH - pad, Math.min(board.offsetHeight - halfH + Math.max(pad, halfH - height / 2), focusY));
+  slate.style.setProperty("--view-center", focusX + "px");
+  slate.style.setProperty("--view-width", 2 * halfW + "px");
   board.style.transform = `translate(${w/2 - focusX*photoScale}px, ${h/2 - focusY*photoScale}px) scale(${photoScale})`;
 }
 
 function showWall(visible) {
   if (visible === !wall.hidden) return;
   wall.hidden = !visible;
-  if (!visible) reader.close();
+  if (!visible) { reader.close(); setDrawing(false); }
   stage.classList.toggle('with-photos', visible);
   pan = null;
   lastEntryWheel = -Infinity;
@@ -418,6 +541,7 @@ function revealingPhotos() {
 }
 
 function panWall(x, y) {
+  setDrawing(false);
   focusX += x / photoScale;
   focusY += y / photoScale;
   layoutWall();
@@ -425,6 +549,8 @@ function panWall(x, y) {
 
 wall.addEventListener('pointerdown', event => {
   if (event.button !== 0 || !event.isPrimary || revealingPhotos()) return;
+  if (event.target.closest('.chalk-tools, .drawing canvas')) return;
+  setDrawing(false);
   wall.setPointerCapture(event.pointerId);
   pan = { id:event.pointerId, x:event.clientX, y:event.clientY, tap:aboutPhoto.contains(event.target) };
 });
@@ -695,6 +821,7 @@ addEventListener('keydown', event => {
   }
   if (viewer.open || reader.open) return;
   if (!wall.hidden) {
+    if (event.key === 'Escape' && slate.classList.contains('drawing')) return setDrawing(false);
     if (event.key === 'Escape') goToWork(cards.length - 1);
     const step = {ArrowRight:[80,0],ArrowLeft:[-80,0],ArrowUp:[0,-80],ArrowDown:[0,80]}[event.key];
     if (step) {

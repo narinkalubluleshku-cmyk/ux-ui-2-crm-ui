@@ -55,7 +55,7 @@
     <link rel="preload" href="./assets/home/avatar.png" as="image" fetchpriority="high" />
     <link rel="preload" href="./assets/home/IBMPlexSans-Medium.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./assets/home/IBMPlexMono-Medium.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="./home.css?v=E4B8A1BE4B55" />
+    <link rel="stylesheet" href="./home.css?v=5E813098F248" />
     <script>
       document.documentElement.classList.add("loading");
       window.loadingTimeout = setTimeout(() => document.documentElement.classList.remove("loading"), 6500);
@@ -168,6 +168,16 @@
             <img data-src="assets/stickers/family.png" style="left:203px;top:565px" alt="" draggable="false" decoding="async"/>
             <img data-src="assets/stickers/nature.png" style="left:484px;top:598px" alt="" draggable="false" decoding="async"/>
           </div>
+          <section class="chalkboard" aria-label="Доска для&nbsp;рисования">
+            <canvas width="1200" height="840" aria-label="Рисуй мышью или&nbsp;пальцем"></canvas>
+            <div class="chalk-heading"><p>Оставь что-нибудь от&nbsp;себя на&nbsp;память</p></div>
+            <div class="chalk-ui">
+              <div class="chalk-tools">
+                <button class="chalk" aria-pressed="false"><span class="stick"></span><span>Взять мелок</span></button>
+                <button class="undo" hidden>Отменить · <span>3</span></button>
+              </div>
+            </div>
+          </section>
         </div>
       </section>
       <h2 class="finale" hidden>Твоя команда грустит,<br>потому&nbsp;что в&nbsp;ней нет меня</h2>
@@ -227,6 +237,6 @@
       </defs>
       </svg>
     </template>
-    <script src="home.js?v=2624E834A294"></script>
+    <script src="home.js?v=927FEB30EDE8"></script>
   </body>
 </html>

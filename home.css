@@ -574,3 +574,52 @@ main.with-photos { touch-action:none }
   main { --farewell-delay:1s; --farewell-duration:.2s; --photos-delay:0s; --photos-duration:.2s }
 }
 .with-photos aside a { touch-action:manipulation }
+
+.chalkboard {
+  align-self:stretch; position:relative;
+  background:#1e1f20; color:white; isolation:isolate;
+}
+.chalk-heading { left:50% }
+.chalk-ui { left:var(--view-center) }
+.chalk-heading, .chalk-ui {
+  position:absolute; inset-block:0; width:var(--view-width);
+  translate:-50% 0; container-type:size; pointer-events:none;
+}
+.chalkboard p {
+  margin:0; position:absolute; inset:0 4% auto; height:16%;
+  display:grid; place-items:center; text-align:center;
+  color:#ffffffdb; letter-spacing:normal; text-wrap:balance;
+  font:500 4.65cqmin/1.2 var(--sans-font);
+}
+.chalkboard canvas { position:absolute; width:100%; height:70%; top:16%; touch-action:none }
+.chalkboard.drawing canvas { cursor:crosshair }
+.chalk-tools {
+  position:absolute; inset:auto 4% 1%; height:13%; display:flex;
+  align-items:center; justify-content:center; gap:6cqmin;
+}
+.chalk-tools button {
+  pointer-events:auto; min-width:0; min-height:0; height:100%; white-space:nowrap;
+  font:500 3.8cqmin/1.2 var(--mono-font);
+}
+.chalk-tools .chalk { display:flex; align-items:center; gap:3cqmin }
+.chalk-tools button:disabled { opacity:.4; cursor:default }
+.chalk-tools .undo { color:#ffbecf }
+.stick {
+  position:relative; width:19cqmin; height:3.7cqmin; border-radius:7% 9% 9% 5%;
+  transform:rotate(-12deg); transition:transform .2s;
+  background:linear-gradient(180deg,#f6a8bb,#ffdae2 19%,#ffc3d1 42%,#ed98b1 78%,#b2647a);
+  box-shadow:0 .7cqmin 1cqmin #0009;
+}
+.stick::before {
+  content:""; position:absolute; inset:0 auto 0 -3%; width:8%;
+  border-radius:50%; background:radial-gradient(ellipse at 30% 30%,#ffdee6,#f8a6bc);
+}
+.stick::after {
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='40'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.6' numOctaves='3'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0h100v40H0z'/%3E%3C/svg%3E") 0 0/100% 100%;
+  mix-blend-mode:multiply; opacity:.5;
+}
+.drawing .stick { transform:rotate(-28deg); width:12cqmin }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .chalk:hover .stick { transform:translateY(-1cqmin) rotate(-22deg) }
+}
