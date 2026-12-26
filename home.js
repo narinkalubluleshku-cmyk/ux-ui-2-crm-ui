@@ -68,6 +68,10 @@ const contacts = [...bar.children].slice(1);
 let fadeStart, fadeEnd, dx, dy, ratio;
 avatar.onclick = event => {
   event.preventDefault();
+  if (!wall.hidden) {
+    finale.hidden = true;
+    showWall(false);
+  }
   scrollTo(0, 0);
   syncScroll();
   document.querySelector('nav a').focus({preventScroll:true});
@@ -601,10 +605,10 @@ function positionCards() {
     return scale + (1 - scale) * focus;
   });
 
-  // Stop painting the carousel once the finale takes over. Allow a small
-  // reverse scroll without restarting the word animations at the threshold.
+  // Once inside, scrolling only pans the wall. The avatar exits it.
+  if (!wall.hidden) return -1;
   const lastRight = exiting ? center + widths[current] * sizes[current] / 2 - (scroll - from) : Infinity;
-  if (lastRight <= (finale.hidden ? 150 : 166)) {
+  if (lastRight <= 150) {
     if (finale.hidden) {
       finale.hidden = false;
       showWall(true);
@@ -613,10 +617,7 @@ function positionCards() {
     }
     return -1;
   }
-  if (!finale.hidden) {
-    finale.hidden = true;
-    showWall(false);
-  }
+
 
   // Interpolate between neighboring centers while keeping the visible gap fixed.
   let left;
@@ -728,6 +729,7 @@ function followScroll() {
 }
 
 function render() {
+  if (!wall.hidden) visualScroll = intermediate = boundedScroll();
   followScroll();
   intro.style.transform = 'translateX(' + -visualScroll + 'px)';
   const fade = Math.max(0, Math.min(1, (visualScroll - fadeStart) / (fadeEnd - fadeStart)));
@@ -796,10 +798,6 @@ addEventListener('wheel', event => {
       lastEntryWheel = event.timeStamp;
       return;
     }
-    if (event.deltaY < 0 && focusY <= stage.clientHeight / (2 * photoScale) - 12 && !event.deltaX) {
-      goToWork(cards.length - 1);
-      return;
-    }
     const multiplier = event.deltaMode === 1 ? 16 : 1;
     panWall(event.deltaX * multiplier, event.deltaY * multiplier);
     return;
@@ -822,7 +820,7 @@ addEventListener('keydown', event => {
   if (viewer.open || reader.open) return;
   if (!wall.hidden) {
     if (event.key === 'Escape' && slate.classList.contains('drawing')) return setDrawing(false);
-    if (event.key === 'Escape') goToWork(cards.length - 1);
+
     const step = {ArrowRight:[80,0],ArrowLeft:[-80,0],ArrowUp:[0,-80],ArrowDown:[0,80]}[event.key];
     if (step) {
       event.preventDefault();
@@ -835,6 +833,7 @@ addEventListener('keydown', event => {
 });
 // Filter wheel steps using elapsed time so every layer follows the same position.
 function boundedScroll() {
+  if (!wall.hidden) return stops.at(-1) + exitDistance();
   return Math.max(0, Math.min(scrollY, stops.at(-1) + exitDistance()));
 }
 let visualScroll = Math.max(0, scrollY), intermediate = visualScroll, scrollFrame = 0, scrollTime = 0;
@@ -885,9 +884,9 @@ expand.onclick = () => showWork(active);
 let swipe, settleTimer, touching = false;
 function settleGallery() {
   clearTimeout(settleTimer);
-  if (!compact.matches || touching || viewer.open || swipe?.drag) return;
+  if (!wall.hidden || !compact.matches || touching || viewer.open || swipe?.drag) return;
   settleTimer = setTimeout(() => {
-    if (!touching && !viewer.open && compact.matches) goToWork(nearestSlide(scrollY));
+    if (wall.hidden && !touching && !viewer.open && compact.matches) goToWork(nearestSlide(scrollY));
   }, 165);
 }
 stage.addEventListener('touchstart', () => {

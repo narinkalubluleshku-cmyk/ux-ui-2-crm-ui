@@ -326,7 +326,7 @@ button.is-pressed { color:var(--hover) }
   .caption { top:13%; width:58vw; font-size:13px }
   output { bottom:48px }
 }
-html:has(.viewer[open]) { overflow:hidden }
+html:has(.viewer[open], main.with-photos) { overflow:hidden }
 .viewer {
   position:fixed; inset:0; margin:0; padding:0; border:0;
   width:100%; height:100dvh; max-width:none; max-height:none;
