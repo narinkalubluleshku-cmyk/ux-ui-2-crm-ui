@@ -35,56 +35,39 @@ function mobileTabs(source, label, items, onSelect){
   const box=document.createElement('div');
   box.className='mobile-tabs';
   const strip=document.createElement('div');
-  strip.setAttribute('role','tablist');
+strip.setAttribute('role','group');
   strip.setAttribute('aria-label',label);
   box.append(strip);
-  const tabs=items.map(({title,text,content},i)=>{
+  const tabs=items.map(({text,content},i)=>{
     const tab=document.createElement('button'),panel=document.createElement('div');
-    tab.id=(source===flow?'flow':'question')+'-tab-'+i;
+    tab.id='question-tab-'+i;
     panel.id=tab.id+'-panel';
     tab.textContent=text;
-    tab.setAttribute('role','tab');
-    tab.setAttribute('aria-label',title);
     tab.setAttribute('aria-controls',panel.id);
-    panel.setAttribute('role','tabpanel');
+    panel.setAttribute('role','region');
     panel.setAttribute('aria-labelledby',tab.id);
     panel.append(...content);
     strip.append(tab);
     box.append(panel);
-    tab.onclick=()=>select(i);
-    tab.onkeydown=e=>{
-      const n=items.length;
-      const next={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}[e.key];
-      if(next===undefined)return;
-      e.preventDefault();
-      tabs[next].tab.focus();
-      select(next);
-    };
+    tab.onclick=()=>select(tab.getAttribute('aria-pressed')==='true' ? -1 : i);
     return {tab,panel};
   });
   function select(index){
     tabs.forEach(({tab,panel},i)=>{
-      tab.tabIndex=i===index?0:-1;
-      tab.setAttribute('aria-selected',i===index);
+      tab.setAttribute('aria-pressed',i===index);
       panel.inert=i!==index;
     });
     onSelect?.(index);
   }
   source.after(box);
-  select(0);
-  return select;
+  select(-1);
 }
-const flow=$('.order-flow ol');
-mobileTabs(flow,'Этапы заказа',[...flow.children].map((item,i)=>({
-  title:item.firstElementChild.textContent,text:String(i+1).padStart(2,'0'),
-  content:[...item.children].map(el=>el.cloneNode(true))
-})));
 let questionIndex=-1;
-mobileTabs($('.questions'),'Вопросы владельца',[{text:'Все',title:'Весь дашборд',content:[]},...questions.map((q,i)=>({
-  text:'0'+(i+1)+'?',title:q.firstChild.textContent,
+mobileTabs($('.questions'),'Вопросы владельца',questions.map((q,i)=>({
+  text:['Продажи','Конверсия','AI-ассистент','Требуют внимания'][i],
   content:[q.firstChild.cloneNode(),q.lastElementChild.cloneNode(true)]
-}))],i=>{
-  questionIndex=i-1;
+})),i=>{
+  questionIndex=i;
   if(mobile.matches)mark(questionIndex);
 });
 mobile.addEventListener('change',()=>mark(mobile.matches?questionIndex:fixed));
@@ -449,6 +432,30 @@ function setupTour(){
   const answer=story[4][0];
   const updatedOrder=anna(true,3);
   const total=money(updatedOrder.total);
+  const captions={
+    done:'Заказ № 1042 оформлен · '+total,
+    sending:'Отправляем заказ в iiko',
+    confirmed:'Анна подтвердила заказ',
+    typing:'Анна печатает ответ',
+    shared:'Детали заказа отправлены Анне',
+    updated:'Оператор обновил заказ · '+total,
+    requested:'Анна уточняет количество напитков',
+    sent:'Сообщение отправлено',
+    taken:'Анна Веселова · '+stages[1],
+    active:'Оператор печатает ответ',
+    open:'Анна Веселова · Ждёт ответа 6 минут',
+    initial:'Три гостя ждут оператора'
+  };
+  const caption=$('#sceneLabel').parentElement;
+  const prefix=caption.firstChild.textContent;
+  // Measure wrapped captions in the same grid cell, including after font or viewport changes.
+  for(const text of Object.values(captions)){
+    const sample=document.createElement('span');
+    sample.className='caption-measure';
+    sample.setAttribute('aria-hidden','true');
+    sample.textContent=prefix+text;
+    caption.after(sample);
+  }
   const messages=[...story,
     ['Заказ № 1042\n'+updatedOrder.lines.map(([name,qty])=>name+' ×'+qty).join(', ')+
       '\nИтого '+total+'. Всё верно?','Оператор · 19:03'],
@@ -553,11 +560,11 @@ function setupTour(){
     }
     trigger.setAttribute('aria-expanded',open);
     trigger.setAttribute('aria-label',done?'Вернуться на дашборд':shared?'Оформить заказ в iiko':sent?'Добавить в чат детали заказа':active?'Отправить сообщение Анне':open?'Взять диалог с Анной':'3 заявки ждут оператора. Открыть самый долгий диалог');
-    $('#sceneLabel').textContent=done?'Заказ № 1042 оформлен · '+total:
-      phase==='sending'?'Отправляем заказ в iiko':index>=at('confirmed')?'Анна подтвердила заказ':
-      tour.classList.contains('guest-typing')?'Анна печатает ответ':shared?'Детали заказа отправлены Анне':
-      updated?'Оператор обновил заказ · '+total:phase==='requested'?'Анна уточняет количество напитков':
-      sent?'Сообщение отправлено':phase==='taken'?'Анна Веселова · '+stages[1]:active?'Оператор печатает ответ':open?'Анна Веселова · Ждёт ответа 6 минут':'Три гостя ждут оператора';
+    $('#sceneLabel').textContent=done?captions.done:
+      phase==='sending'?captions.sending:index>=at('confirmed')?captions.confirmed:
+      tour.classList.contains('guest-typing')?captions.typing:shared?captions.shared:
+      updated?captions.updated:phase==='requested'?captions.requested:
+      sent?captions.sent:phase==='taken'?captions.taken:active?captions.active:open?captions.open:captions.initial;
   }
   function tick(now){
     elapsed+=last?Math.min(100,now-last):0;
