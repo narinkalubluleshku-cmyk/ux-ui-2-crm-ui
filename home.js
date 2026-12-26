@@ -364,6 +364,10 @@ async function openAfterPhotos(reveal) {
   });
   await Promise.allSettled(visible.map(photo => photo.decode()));
   await Promise.allSettled(visible.flatMap(photo => photo.getAnimations().map(a => a.finished)));
+  if (compact.matches && !reducedMotion.matches) {
+    // Let the fully opaque wall paint before opening the modal.
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  }
   if (!wall.hidden && wallReveal === reveal) readAbout();
 }
 let photoScale = 1;

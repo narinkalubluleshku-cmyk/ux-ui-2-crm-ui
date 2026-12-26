@@ -350,9 +350,6 @@ html:has(.viewer[open]) { overflow:hidden }
   left:var(--ink-offset, 0);
 }
 
-@media (width < 1500px) {
-  .intro .wide-break { display:none }
-}
 
 .credit {
   position:absolute;
@@ -523,6 +520,12 @@ html:has(.viewer[open]) { overflow:hidden }
 }
 @keyframes panel-in { from { transform:translateX(100%) } }
 @media (max-aspect-ratio:5/4), (max-width:959px) {
+  .photo-wall:not([hidden]) {
+    /* Keep the same composited surface when the modal enters the top layer. */
+    will-change:opacity;
+    contain:paint;
+    transform:translateZ(0);
+  }
   .about-reader {
     inset:0 0 0 auto; margin:0; width:calc(100% - 20px); height:100dvh;
     background:var(--deep-blue); overflow-y:auto;
