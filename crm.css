@@ -58,7 +58,7 @@ h1{font-size:var(--title);margin:calc(1.5 * var(--space)) 0 var(--gap)}
 .hero>h1+.story{margin-bottom:calc(2 * var(--gap))}
 .case-outcomes>div,.case-metrics>div{border-top:1px solid var(--rule);padding-block:var(--space)}
 .case-outcomes h3{font:inherit;margin:0 0 var(--space)}
-.case-outcomes h3>span:first-child{font:500 var(--heading)/1.1 var(--mono-font)}
+.case-outcomes h3>span:first-child,.outcome-value{font:500 var(--heading)/1.1 var(--mono-font)}
 .case-outcomes .including{color:var(--quiet)}
 .case-outcomes p,.scenario-list,.case-metrics dd{color:var(--quiet)}
 .scenario-list{display:grid;gap:.75em;margin:0;padding-left:1em}
