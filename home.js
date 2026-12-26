@@ -438,7 +438,7 @@ paper.onpointermove=e=>{
   if(e.pointerId===drawingPointer) drawPoint(e);
 };
 paper.onlostpointercapture=finishStroke;
-try {
+if (!slate.hidden) try {
   if (location.protocol === 'file:') localStorage.removeItem(chalkKey);
   const saved=JSON.parse(localStorage.getItem(chalkKey));
   if(saved) {
@@ -507,17 +507,18 @@ function layoutWall() {
   photoScale = portrait ? Math.max(w / 180, h / 380) : Math.max(w / 460, h / 244);
   const halfW = w / (2 * photoScale), halfH = h / (2 * photoScale);
   const pad = 12;
-  const height = Math.min(200, 1.64 * halfH);
-  slate.style.height = height + 'px';
-  // The drawing travels with the photos. Only its controls follow the viewport.
-  resizePaper(1200 * slate.offsetWidth / 200);
-  if (slate.classList.contains('drawing')) {
-    focusY = slate.offsetTop + height / 2;
-  }
   focusX = Math.max(halfW - pad, Math.min(board.offsetWidth - halfW + pad, focusX));
-  focusY = Math.max(halfH - pad, Math.min(board.offsetHeight - halfH + Math.max(pad, halfH - height / 2), focusY));
-  slate.style.setProperty("--view-center", focusX + "px");
-  slate.style.setProperty("--view-width", 2 * halfW + "px");
+  let bottomPad = pad;
+  if (!slate.hidden) {
+    const height = Math.min(200, 1.64 * halfH);
+    slate.style.height = height + 'px';
+    resizePaper(1200 * slate.offsetWidth / 200);
+    if (slate.classList.contains('drawing')) focusY = slate.offsetTop + height / 2;
+    bottomPad = Math.max(pad, halfH - height / 2);
+    slate.style.setProperty("--view-center", focusX + "px");
+    slate.style.setProperty("--view-width", 2 * halfW + "px");
+  }
+  focusY = Math.max(halfH - pad, Math.min(board.offsetHeight - halfH + bottomPad, focusY));
   board.style.transform = `translate(${w/2 - focusX*photoScale}px, ${h/2 - focusY*photoScale}px) scale(${photoScale})`;
 }
 
