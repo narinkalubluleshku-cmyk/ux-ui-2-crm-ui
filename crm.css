@@ -267,7 +267,7 @@ small{display:block;margin-top:var(--space)}
  header img{width:44px}
  .kit-preview{grid-row:1}
  .dashboard i{border-radius:4px;box-shadow:0 0 0 2px #00c7f3,0 0 0 230vw #030b1259}
- .order-flow,.questions:has(+.mobile-tabs){display:none}
+ .crm-order-flow,.questions:has(+.mobile-tabs){display:none}
  .mobile-tabs{
    display:grid;grid-template-columns:100%;margin-top:var(--space);
  }
