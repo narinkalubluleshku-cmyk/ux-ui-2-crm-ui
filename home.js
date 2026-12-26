@@ -122,7 +122,7 @@ function measure() {
   scale = compact.matches ? .75 : (intro.offsetHeight - intro.querySelector('p').offsetTop) / gallery.offsetHeight;
   bottom = compact.matches ? 0 : (intro.offsetHeight - gallery.offsetHeight) / 2;
   heights = cards.map(card => parseFloat(getComputedStyle(card).height));
-  caseLink.style.setProperty('--crm-height', heights[0] + 'px');
+  caseLink.style.setProperty('--mockup-height', heights[active===1?1:0] + 'px');
   stageHeight = stage.clientHeight;
   const canvasWidth = Math.round(center * 2 * density());
   const canvasHeight = Math.round(stageHeight * density());
@@ -618,7 +618,11 @@ function render() {
   if (next >= 0 && next !== active) expand.firstElementChild.textContent = next + 1;
   if (next === active) return;
   active = next;
-  caseLink.inert = active !== 0;
+  caseLink.inert = active !== 0 && active !== 1;
+  if (!caseLink.inert) {
+    caseLink.href = active === 1 ? './screen-gallery.html' : './crm.html';
+    caseLink.style.setProperty('--mockup-height', heights[active] + 'px');
+  }
   clearTimeout(captionTimer);
   if (reducedMotion.matches) {
     replaceCaption();

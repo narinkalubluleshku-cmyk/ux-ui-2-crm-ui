@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Screen Gallery · Избранное и коллекции — Наринэ Туманова</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="crm.css?v=F12051101407">
+<script defer src="screen-gallery.js?v=137C3D455957"></script>
+<link rel="stylesheet" href="screen-gallery.css?v=BD7EF0310C97">
+<script defer src="case-viewer.js?v=DEB326ACAA79"></script>
+</head>
+<body>
+<main>
+<header><a href="./index.html" aria-label="Наринэ Туманова"><img src="assets/home/avatar.png" alt=""><span>Наринэ Туманова</span></a><a href="./index.html">← Все работы</a></header>
+
+<section class="hero">
+<div class="meta"><span>Screen Gallery</span><span>Desktop</span><span>Mobile</span><span>2026</span></div>
+<h1>Избранное<br>и&nbsp;коллекции</h1>
+<div class="story">
+<div class="project-info">
+<span>Роль: продуктовый дизайнер</span>
+<span>Команда: я&nbsp;и&nbsp;старший дизайнер</span>
+<span>Исходные материалы: дизайн-система</span>
+</div>
+</div>
+<div class="story">
+<p>Дизайнеры переносили референсы из&nbsp;Screen Gallery на&nbsp;внешние доски и&nbsp;теряли связь с&nbsp;источником. Для&nbsp;каждой новой задачи приходилось собирать подборку&nbsp;заново</p>
+<p>Я&nbsp;спроектировала «Избранное» и&nbsp;личные коллекции. Теперь прямо в&nbsp;галерее можно сохранить приложение целиком, отдельный сценарий или один экран</p>
+</div>
+<div class="metrics">
+<div><b>5%</b>Adoption Rate<small>Пользователи, которые попробовали «Избранное»</small></div>
+<div><b>56%</b>Repeat Usage<small>Сохранили ещё один объект после&nbsp;первого</small></div>
+<div><b>23%</b>Collection Creation Rate<small>Создали коллекцию для&nbsp;своих референсов</small></div>
+</div>
+</section>
+<section>
+<div class="story"><h2>Создание коллекции</h2><p>Чтобы собрать референсы для&nbsp;банковского приложения, создаём коллекцию «Банки». Если пропустить название, поле подсветится красным. После&nbsp;создания пустая коллекция появится в&nbsp;«Избранном»</p></div>
+<div class="tour-frame">
+<div class="demo" aria-hidden="true">
+<div class="sg-head"><div>Приложения, Паттерны, UI Элементы...</div></div>
+<div class="sg-title">Избранное</div>
+<div class="collections">
+  <div class="collection"><strong>Красивые штучки</strong><small>32 элемента</small></div>
+  <div class="collection"><strong>Онбординги</strong><small>2 элемента</small></div>
+  <div class="collection"><strong>Пейволы</strong><small>1 элемент</small></div>
+  <div class="tile">
+    <div class="add-tile"><img src="assets/sg/plus.svg" alt=""></div>
+    <div class="blank"><strong>Банки</strong><small>0 элементов</small><img src="assets/sg/more.svg" alt="">
+      <div class="pile"><i></i><i></i><i><img src="assets/sg/add.svg" alt=""></i></div>
+    </div>
+  </div>
+</div>
+<div class="sg-tabs"><span>29 экранов</span><span>2 сценария</span><span>1 приложение</span></div>
+<div class="sg-previews"></div>
+<div class="shade"><div class="modal">
+<strong>Создание коллекции</strong>
+<div><div class="field"></div><div class="error-hint">Это обязательное поле</div></div>
+<div class="access"><b>Доступ по&nbsp;ссылке</b><div>Любой, у&nbsp;кого есть ссылка, сможет смотреть коллекцию</div></div>
+<div class="create">Создать</div>
+</div></div>
+<div class="snack"><img src="assets/sg/complete.svg" alt="">Коллекция создана</div>
+<svg class="mouse" viewBox="0 0 24 30"><path d="M2 2L22 17L13 18L18 27L13 29L8 19L2 25Z" fill="#171819" stroke="white" stroke-width="1.8" stroke-linejoin="round"/></svg>
+</div></div>
+<div class="tour-bar"><span id="label">Добавляем коллекцию</span><button id="expandTour">Увеличить</button><button id="pauseTour">Пауза</button></div>
+</section>
+<section class="research">
+<div class="story">
+<h2>Исследование и&nbsp;User Flow</h2>
+<p>Я&nbsp;сравнила Mobbin, Refero и&nbsp;Appshots. Все три сервиса предлагают выбрать подборку при&nbsp;сохранении. В&nbsp;Screen&nbsp;Gallery я&nbsp;вынесла этот выбор в&nbsp;отдельный шаг</p>
+</div>
+<div class="order-flow">
+<ol aria-label="Как сохранить референс и&nbsp;вернуться к&nbsp;нему">
+<li><span>Сохранить</span><strong>Одно нажатие</strong><p>Экран, флоу или&nbsp;приложение сразу попадает в&nbsp;«Избранное»</p></li>
+<li><span>По&nbsp;желанию</span><strong>Добавить в&nbsp;коллекцию</strong><p>Подборку можно выбрать или&nbsp;создать сразу либо позже</p></li>
+<li><span>Вернуться</span><strong>Открыть «Избранное»</strong><p>Все сохранённые материалы доступны из&nbsp;шапки, даже если у&nbsp;них нет коллекции</p></li>
+</ol>
+</div>
+<div class="story flow-comparison">
+<figure>
+<figcaption>Screen Gallery</figcaption>
+<svg class="case-screen flow-map" viewBox="0 0 540 780" aria-label="Сохранение в&nbsp;Screen Gallery" xmlns="http://www.w3.org/2000/svg">
+<g stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path stroke="#3faeff" d="M99 36H322m-5 -5 5 5 -5 5"/>
+<path stroke="#c0c" d="M516 36H525Q534 36 534 45V99Q534 109 524 109H29Q19 109 19 119V179Q19 189 29 189H38m-5 -5 5 5 -5 5"/>
+<path stroke="#ff9f43" d="M233 189H263M293 189H322m-5 -5 5 5 -5 5"/>
+<text x="278" y="189" fill="white"><tspan x="278" y="193.5">Да</tspan></text>
+<path stroke="#c0c" d="M516 189H525Q534 189 534 198V251Q534 261 524 261H29Q19 261 19 271V333Q19 343 29 343H38m-5 -5 5 5 -5 5"/>
+<path stroke="#c0c" d="M233 343H322m-5 -5 5 5 -5 5"/>
+<path stroke="#c0c" d="M516 343H525Q534 343 534 352V389Q534 399 524 399H29Q19 399 19 409V464Q19 474 29 474H38m-5 -5 5 5 -5 5"/>
+<path stroke="#ff9f43" d="M233 474H263M293 474H322m-5 -5 5 5 -5 5"/>
+<text x="278" y="474" fill="white"><tspan x="278" y="478.5">Да</tspan></text>
+<path stroke="#ff9f43" d="M136 513V528M136 550V565m-5 -5 5 5 5 -5"/>
+<text x="136" y="539" fill="white"><tspan x="136" y="543.5">Нет</tspan></text>
+<path stroke="#c0c" d="M516 474H525Q534 474 534 483V644Q534 654 524 654H29Q19 654 19 664V727Q19 737 29 737H38m-5 -5 5 5 -5 5"/>
+<path stroke="#c0c" d="M136 637V694m-5 -5 5 5 5 -5"/>
+<path stroke="#c0c" d="M233 737H439m-5 -5 5 5 -5 5"/>
+</g>
+<ellipse cx="50" cy="36" rx="49" ry="35" fill="#3faeff"/><text x="50" y="36" fill="white"><tspan x="50" y="40.5">Старт</tspan></text>
+<ellipse cx="490" cy="737" rx="49" ry="35" fill="#3faeff"/><text x="490" y="737" fill="white"><tspan x="490" y="741.5">Финиш</tspan></text>
+<rect x="323" y="0" width="194" height="72" rx="4" fill="#c0c"/><text x="420" y="36" fill="white"><tspan x="420" y="32">Пользователь открывает</tspan><tspan x="420" y="49">скриншот</tspan></text>
+<path d="M39 189l97 -38 97 38 -97 38Z" fill="#ff9f43"/><text x="136" y="189" fill="#1e1f20"><tspan x="136" y="185">Нажимает</tspan><tspan x="136" y="202">«Сохранить»?</tspan></text>
+<rect x="323" y="134" width="194" height="110" rx="4" fill="#c0c"/><text x="420" y="189" fill="white"><tspan x="420" y="168">Скриншот уже</tspan><tspan x="420" y="185">в&nbsp;«Избранном». Сервис</tspan><tspan x="420" y="202">предлагает добавить</tspan><tspan x="420" y="219">его в&nbsp;коллекцию</tspan></text>
+<rect x="39" y="307" width="194" height="72" rx="4" fill="#c0c"/><text x="136" y="343" fill="white"><tspan x="136" y="339">Пользователь нажимает</tspan><tspan x="136" y="356">«Добавить в&nbsp;коллекцию»</tspan></text>
+<rect x="323" y="307" width="194" height="72" rx="4" fill="#c0c"/><text x="420" y="343" fill="white"><tspan x="420" y="339">Открывается окно выбора</tspan><tspan x="420" y="356">или&nbsp;создания коллекции</tspan></text>
+<path d="M39 474l97 -39 97 39 -97 39Z" fill="#ff9f43"/><text x="136" y="474" fill="#1e1f20"><tspan x="136" y="470">Есть нужная</tspan><tspan x="136" y="487">коллекция?</tspan></text>
+<rect x="323" y="438" width="194" height="72" rx="4" fill="#c0c"/><text x="420" y="474" fill="white"><tspan x="420" y="470">Пользователь выбирает</tspan><tspan x="420" y="487">коллекцию</tspan></text>
+<rect x="39" y="565" width="194" height="72" rx="4" fill="#c0c"/><text x="136" y="601" fill="white"><tspan x="136" y="597">Пользователь создаёт</tspan><tspan x="136" y="614">коллекцию</tspan></text>
+<rect x="39" y="695" width="194" height="84" rx="4" fill="#c0c"/><text x="136" y="737" fill="white"><tspan x="136" y="724.5">Сервис подтверждает</tspan><tspan x="136" y="741.5">добавление и&nbsp;предлагает</tspan><tspan x="136" y="758.5">перейти в&nbsp;коллекцию</tspan></text>
+</svg>
+</figure>
+<figure>
+<figcaption>Mobbin и&nbsp;Refero</figcaption>
+<svg class="case-screen flow-map" viewBox="0 0 540 736" aria-label="Сохранение в&nbsp;Mobbin и&nbsp;Refero" xmlns="http://www.w3.org/2000/svg">
+<g stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path stroke="#3faeff" d="M99 36H322m-5 -5 5 5 -5 5"/>
+<path stroke="#eaeaeb" d="M516 36H525Q534 36 534 45V80Q534 90 524 90H29Q19 90 19 100V179Q19 189 29 189H38m-5 -5 5 5 -5 5"/>
+<path stroke="#ff9f43" d="M233 189H263M293 189H322m-5 -5 5 5 -5 5"/>
+<text x="278" y="189" fill="white"><tspan x="278" y="193.5">Да</tspan></text>
+<path stroke="#eaeaeb" d="M516 189H525Q534 189 534 198V255Q534 265 524 265H29Q19 265 19 275V340Q19 350 29 350H38m-5 -5 5 5 -5 5"/>
+<path stroke="#ff9f43" d="M233 350H263M293 350H322m-5 -5 5 5 -5 5"/>
+<text x="278" y="350" fill="white"><tspan x="278" y="354.5">Да</tspan></text>
+<path stroke="#ff9f43" d="M136 421V432.5M136 454.5V466m-5 -5 5 5 5 -5"/>
+<text x="136" y="443.5" fill="white"><tspan x="136" y="448">Нет</tspan></text>
+<path stroke="#eaeaeb" d="M516 350H525Q534 350 534 359V550Q534 560 524 560H29Q19 560 19 570V650Q19 660 29 660H38m-5 -5 5 5 -5 5"/>
+<path stroke="#eaeaeb" d="M136 539V584m-5 -5 5 5 5 -5"/>
+<path stroke="#eaeaeb" d="M233 660H439m-5 -5 5 5 -5 5"/>
+</g>
+<ellipse cx="50" cy="36" rx="49" ry="35" fill="#3faeff"/><text x="50" y="36" fill="white"><tspan x="50" y="40.5">Старт</tspan></text>
+<ellipse cx="490" cy="660" rx="49" ry="35" fill="#3faeff"/><text x="490" y="660" fill="white"><tspan x="490" y="664.5">Финиш</tspan></text>
+<rect x="323" y="0" width="194" height="72" rx="4" fill="#eaeaeb"/><text x="420" y="36" fill="#1e1f20"><tspan x="420" y="32">Пользователь открывает</tspan><tspan x="420" y="49">скриншот</tspan></text>
+<path d="M39 189l97 -38 97 38 -97 38Z" fill="#ff9f43"/><text x="136" y="189" fill="#1e1f20"><tspan x="136" y="185">Нажимает</tspan><tspan x="136" y="202">«Сохранить»?</tspan></text>
+<rect x="323" y="132" width="194" height="114" rx="4" fill="#eaeaeb"/><text x="420" y="189" fill="#1e1f20"><tspan x="420" y="176.5">Сервис предлагает</tspan><tspan x="420" y="193.5">выбрать общую папку,</tspan><tspan x="420" y="210.5">коллекцию или&nbsp;борд</tspan></text>
+<path d="M39 350l97 -71 97 71 -97 71Z" fill="#ff9f43"/><text x="136" y="350" fill="#1e1f20"><tspan x="136" y="337.5">Есть нужная</tspan><tspan x="136" y="354.5">коллекция</tspan><tspan x="136" y="371.5">или&nbsp;борд?</tspan></text>
+<rect x="323" y="308" width="194" height="84" rx="4" fill="#eaeaeb"/><text x="420" y="350" fill="#1e1f20"><tspan x="420" y="337.5">Пользователь выбирает</tspan><tspan x="420" y="354.5">одну или&nbsp;несколько</tspan><tspan x="420" y="371.5">подборок</tspan></text>
+<rect x="39" y="467" width="194" height="72" rx="4" fill="#eaeaeb"/><text x="136" y="503" fill="#1e1f20"><tspan x="136" y="499">Пользователь создаёт</tspan><tspan x="136" y="516">коллекцию или&nbsp;борд</tspan></text>
+<rect x="39" y="586" width="194" height="148" rx="4" fill="#eaeaeb"/><text x="136" y="660" fill="#1e1f20"><tspan x="136" y="630.5">Сервис подтверждает</tspan><tspan x="136" y="647.5">сохранение или&nbsp;обновляет</tspan><tspan x="136" y="664.5">счётчик элементов</tspan><tspan x="136" y="681.5">в&nbsp;подборке прямо</tspan><tspan x="136" y="698.5">в&nbsp;окне выбора</tspan></text>
+</svg>
+</figure>
+</div>
+</section>
+<section>
+<div class="story"><h2>Приложение и&nbsp;флоу</h2><p>Сердце в&nbsp;шапке открывает «Избранное». Чтобы сохранить приложение или конкретный сценарий, нажмите на&nbsp;сердце рядом с&nbsp;нужным объектом</p></div>
+<div class="dashboard"><img src="assets/sg/App.png" alt="Приложение hh работа на десктопе и телефоне" width="3412" height="1624"></div>
+<div class="questions">
+<button>Вход в&nbsp;избранное<span>В&nbsp;шапке рядом с&nbsp;аватаркой</span></button>
+<button>Сохранить приложение<span>Рядом с&nbsp;датой версии</span></button>
+<button>Сохранить флоу<span>Над&nbsp;экранами сценария «Онбординг»</span></button>
+</div>
+</section>
+<section>
+<div class="story"><h2>Отдельный экран</h2><p>Если нужен только один экран, его можно сохранить из&nbsp;режима просмотра. Кнопка находится внизу, рядом с&nbsp;другими действиями</p></div>
+<div class="dashboard"><img src="assets/sg/Screen.png" alt="Просмотр экрана входа в hh работа на десктопе и телефоне" width="3412" height="1624"></div>
+<div class="questions"><button>Сохранить экран<span>В&nbsp;панели действий под&nbsp;кнопкой «Скопировать»</span></button></div>
+</section>
+<section>
+<div class="story"><h2>Из&nbsp;«Избранного» в&nbsp;коллекцию</h2><p>После&nbsp;сохранения флоу можно сразу добавить его в&nbsp;подборку. Если подходящей ещё нет, создать её можно здесь же, не&nbsp;закрывая сценарий</p></div>
+<img id="flow-step" class="case-screen" width="2560" height="1624" src="assets/sg/flow-01.png" alt="Сценарий корзины ВкусВилл">
+<div class="steps"><button aria-label="Предыдущий шаг">←</button><span aria-live="polite"></span><button aria-label="Следующий шаг">→</button></div>
+</section>
+<section class="results">
+<div class="story">
+<h2>Результаты</h2>
+<p>«Избранным» воспользовались около 5% активных пользователей. Органический охват оставался стабильным, но&nbsp;функция пока не&nbsp;стала массовой</p>
+</div>
+<dl class="case-metrics">
+<div><dt>Повторные сохранения</dt><dd>56% пользователей «Избранного» сохранили второй объект. Это ещё не&nbsp;значит, что они вернулись к&nbsp;самим референсам</dd></div>
+<div><dt>Создание коллекций</dt><dd>23% пользователей «Избранного» создали коллекцию. Среди тех, кто сохранил хотя&nbsp;бы два объекта, таких пользователей — 41%</dd></div>
+<div><dt>Скорость сортировки</dt><dd>Медианное время переноса в&nbsp;коллекцию — 3&nbsp;секунды. 93% переносов произошли в&nbsp;первые 30&nbsp;секунд после&nbsp;сохранения</dd></div>
+<div><dt>Когда сохраняют</dt><dd>90% сохранений пришлось на&nbsp;будни. Это согласуется с&nbsp;гипотезой, что дизайнеры собирают подборки для&nbsp;работы</dd></div>
+<div><dt>Первое знакомство</dt><dd>39% посещений «Избранного» произошли до&nbsp;первого сохранения. Я&nbsp;бы проверила, понятно&nbsp;ли на&nbsp;пустой странице, как добавить первый референс</dd></div>
+<div><dt>Возвращение к&nbsp;референсам</dt><dd>Примерно каждый четвёртый визит в&nbsp;«Избранное» заканчивается открытием сохранённого материала. Больше половины визитов обрывается. Стоит выяснить, что мешает пользователям продолжить работу</dd></div>
+</dl>
+</section>
+<section class="last">
+<div class="story">
+<h2>Что делаем дальше</h2>
+<p>Одного месяца после&nbsp;запуска мало, чтобы оценить, как «Избранное» влияет на&nbsp;возвращаемость и&nbsp;продление подписки. Продолжим отслеживать оба показателя и&nbsp;проверим три изменения</p>
+</div>
+<dl class="case-metrics">
+<div><dt>Первое сохранение</dt><dd>В&nbsp;пустом «Избранном» покажем, как сохранить первый референс, и&nbsp;добавим переход к&nbsp;поиску</dd></div>
+<div><dt>Пополнение подборки</dt><dd>Рядом с&nbsp;сохранёнными референсами предложим похожие экраны и&nbsp;другие материалы из&nbsp;тех&nbsp;же приложений</dd></div>
+<div><dt>Повторное добавление</dt><dd>При&nbsp;добавлении референса в&nbsp;коллекцию заранее выберем последнюю использованную. Пользователь сможет подтвердить выбор или&nbsp;сменить коллекцию</dd></div>
+</dl>
+</section>
+<footer><a href="./index.html" aria-label="Все работы">←<span>&nbsp;Все работы</span></a><a href="https://t.me/narinetumanova" aria-label="Написать в&nbsp;телеграм"><span>Написать в&nbsp;телеграм ↗</span><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g clip-path="url(#clip0_696_16555)">
+      <path d="M0.00138334 8.44971L22.6345 3.99088L11.9423 24.4315L8.87581 14.2709L0.00138334 8.44971Z" fill="currentColor"/>
+      </g>
+      <defs>
+      <clipPath id="clip0_696_16555">
+      <rect width="24" height="24" fill="currentColor"/>
+      </clipPath>
+      </defs>
+      </svg></a></footer>
+</main>
+<dialog id="viewer" class="viewer" aria-label="Просмотр макета">
+      <div class="zoom-content"><img alt="" draggable="false"></div>
+      <div class="tools">
+        <button aria-label="Уменьшить">−</button>
+        <button aria-label="Сбросить масштаб">100%</button>
+        <button aria-label="Увеличить">+</button>
+        <button aria-label="Закрыть">×</button>
+      </div>
+    </dialog>
+</body>
+</html>
