@@ -309,7 +309,7 @@ button.is-pressed { color:var(--hover) }
   .pager button:not(.expand) { font-size:1.25em }
   .expand { white-space:pre }
   output { bottom:calc(var(--safe) + 2svh + 48px); z-index:2; font-size:14px }
-  .finale { max-width:90vw; font-size:min(5.95vw,48px) }
+  .finale { max-width:90vw; font-size:min(5.95vw,48px); line-height:1.35 }
 }
 @media (max-height:680px) and (max-width:600px) {
   :root { --gap:16px; --body:15px; --title:40px }
