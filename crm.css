@@ -304,6 +304,8 @@ small{display:block;margin-top:var(--space)}
 .mobile-tabs{display:none}
 @media(max-width:800px){
  :root{--edge:5vw}
+ :root{--section-break:calc(4 * var(--related));--intro-break:var(--section-break)}
+ .story:has(>h2){row-gap:var(--related)}
  header>span{display:none}
  header img{width:44px}
  .kit-preview{grid-row:1}
