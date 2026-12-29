@@ -1,0 +1,54 @@
+:root {
+  --button-text:16px;
+  --button-padding:20px;
+}
+a.filled-button {
+  display:grid;
+  place-items:center;
+  padding:var(--button-padding);
+  font:500 var(--button-text)/1.4 var(--mono-font);
+  text-box:normal;
+  background:white;
+  color:#141515;
+  -webkit-tap-highlight-color:transparent;
+}
+a.filled-button:is(:active,.is-pressed) { background:#103e5f; color:white }
+a.filled-button:focus-visible { outline:2px solid #66d9ff; outline-offset:5px }
+a.filled-button > span { display:block; pointer-events:none }
+@media (min-width:1920px) and (aspect-ratio > 5/4) {
+  :root {
+  --button-unit:min(32px,3.33333dvh);
+    --button-text:calc(.5 * var(--button-unit));
+    --button-padding:calc(.625 * var(--button-unit));
+  }
+}
+@media (max-aspect-ratio:5/4), (max-width:959px) {
+  :root {
+  --button-text:clamp(14px,2vw,16px);
+    --button-padding:16px;
+  }
+  a.filled-button {
+    padding-block:0;
+    min-height:52px;
+  }
+}
+@media (max-width:959px) and (orientation:landscape) {
+  :root {
+  --button-text:13px; --button-padding:12px; }
+  a.filled-button { min-height:44px }
+}
+
+.text-button {
+  font:500 var(--button-text)/1.4 var(--mono-font);
+  color:white;
+  text-box:trim-both cap alphabetic;
+  -webkit-tap-highlight-color:transparent;
+}
+.text-button:is(:active,.is-pressed) { color:#103e5f }
+.text-button:focus-visible { outline:2px solid #66d9ff; outline-offset:5px }
+@media (prefers-reduced-motion:no-preference) {
+  .text-button:not(:active) { transition:color 70ms }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  footer .text-button:hover, .tour-bar .text-button:hover { animation:contact-shake 420ms ease-in-out }
+}

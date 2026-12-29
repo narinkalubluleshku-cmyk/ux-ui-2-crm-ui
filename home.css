@@ -95,8 +95,6 @@ a, button { -webkit-tap-highlight-color:transparent }
 a:focus-visible, button:focus-visible { outline:2px solid var(--hover); outline-offset:5px }
 a.is-pressed { --accent:var(--pressed) }
 nav a:not(:last-child), aside a, .case-link { color:var(--accent, white) }
-nav a:last-child { padding:var(--space); background:var(--accent, white); color:var(--ink); text-box:normal }
-nav a:last-child.is-pressed { color:white }
 .case-link {
   position:absolute; justify-self:center; align-self:start; z-index:2;
   display:grid; place-items:center; min-height:44px;
@@ -290,7 +288,6 @@ button.is-pressed { color:var(--hover) }
     content:""; position:absolute; inset-inline:0; top:50%;
     height:min(44px, calc(100% + var(--contact-gap))); transform:translateY(-50%);
   }
-  nav a:last-child { display:grid; place-items:center; padding:0 var(--space); min-height:52px }
   .case-link { top:calc(100% - var(--room) / 2 - var(--safe) / 2 - 1svh - 22px) }
   aside { flex-direction:row; width:90vw; justify-content:flex-start; gap:6px; transform:none; align-self:start; margin-top:max(12px,env(safe-area-inset-top)) }
   aside a { width:44px }
@@ -318,7 +315,6 @@ button.is-pressed { color:var(--hover) }
   :root { --title:34px; --gap:14px; --body:14px; --small:13px; --work-size:56svh }
   .intro { width:90vw; max-width:760px }
   .intro { --intro-gap:clamp(20px,8svh,60px); --contact-gap:clamp(22px,8svh,40px) }
-  nav a:last-child { width:auto; padding-inline:12px; min-height:44px }
   .case-link { top:auto; bottom:54px; transform:none }
   .gallery > img:first-child { width:min(90svh,calc((100svh - 212px) * 16 / 9)) }
   .pager:not([hidden]) { bottom:2px }
