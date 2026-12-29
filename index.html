@@ -55,8 +55,8 @@
     <link rel="preload" href="./assets/home/avatar.png" as="image" fetchpriority="high" />
     <link rel="preload" href="./assets/home/IBMPlexSans-Medium.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./assets/home/IBMPlexMono-Medium.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="./home.css?v=EEF2024B4C66" />
-<link rel="stylesheet" href="buttons.css?v=7ECAE9C36105">
+    <link rel="stylesheet" href="./home.css?v=24A643D6D9C0" />
+<link rel="stylesheet" href="buttons.css?v=CA1F33FA5E5D">
     <script>
       document.documentElement.classList.add("loading");
       window.loadingTimeout = setTimeout(() => document.documentElement.classList.remove("loading"), 6500);
@@ -107,13 +107,13 @@
       <a class="case-link" href="./crm.html" inert><span>Смотреть кейс&nbsp;→</span></a>
       <div class="gallery">
         <img fetchpriority="high" src="assets/home/1.png?v=C6323F28CA6F" alt="Itway | CRM для&nbsp;приема онлайн-заказов | MVP CRM 0 → 1">
-        <img fetchpriority="low" decoding="async" src="assets/home/2.png" alt="Screen Gallery | Флоу «Избранного» | 5% Adoption Rate · 56% Repeat Usage · 23% Collection Creation Rate">
-        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/3-mobile.png"><img fetchpriority="low" decoding="async" src="assets/home/3.png?v=288EBCC4F4C4" alt="Трекер стресса"></picture>
-        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/4-mobile.png"><img fetchpriority="low" decoding="async" src="assets/home/4.png?v=5EC69DBFAA3A" alt="Билет на&nbsp;электричку"></picture>
+        <img data-dark fetchpriority="low" decoding="async" src="assets/home/2.png" alt="Screen Gallery | Флоу «Избранного» | 5% Adoption Rate · 56% Repeat Usage · 23% Collection Creation Rate">
+        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/3-mobile.png"><img data-dark fetchpriority="low" decoding="async" src="assets/home/3.png?v=288EBCC4F4C4" alt="Трекер стресса"></picture>
+        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/4-mobile.png"><img data-dark fetchpriority="low" decoding="async" src="assets/home/4.png?v=5EC69DBFAA3A" alt="Билет на&nbsp;электричку"></picture>
         <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/5-mobile.png"><img fetchpriority="low" decoding="async" src="assets/home/5.png?v=139BAD983B07" alt="Тестовое задание: приложение доставки еды и&nbsp;продуктов"></picture>
-        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/6-mobile.png"><img fetchpriority="low" decoding="async" src="assets/home/6.png?v=653981E002EC" alt="Погода"></picture>
-        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/7-mobile.png"><img fetchpriority="low" decoding="async" src="assets/home/7.png?v=51DDFF729E54" alt="Дейтинг"></picture>
-        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/8-mobile.png"><img fetchpriority="low" decoding="async" src="assets/home/8.png?v=0100D0BC0C36" alt="Виджет, отображающий твоё эмоциональное состояние"></picture>
+        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/6-mobile.png"><img data-dark fetchpriority="low" decoding="async" src="assets/home/6.png?v=653981E002EC" alt="Погода"></picture>
+        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/7-mobile.png"><img data-dark fetchpriority="low" decoding="async" src="assets/home/7.png?v=51DDFF729E54" alt="Дейтинг"></picture>
+        <picture><source media="(max-aspect-ratio: 5/4), (max-width: 959px)" srcset="assets/home/8-mobile.png"><img data-dark fetchpriority="low" decoding="async" src="assets/home/8.png?v=0100D0BC0C36" alt="Виджет, отображающий твоё эмоциональное состояние"></picture>
       </div>
       <section class="photo-wall" hidden aria-label="Фотографии">
         <div class="photo-board">
@@ -201,7 +201,7 @@
     <dialog class="about-reader" aria-label="Обо&nbsp;мне">
       <form method="dialog" tabindex="-1" autofocus><button aria-label="Закрыть"><span>×</span></button></form>
       <div class="about-copy">
-          Обо&nbsp;мне
+          <h2>Обо&nbsp;мне</h2>
           <ul>
             <li>Дизайн стала изучать в&nbsp;2025-ом в&nbsp;том самом декрете, под&nbsp;девизом «сейчас или никогда». Начинала с&nbsp;ютуброликов и&nbsp;основ фигмы, много косячила, много пробовала, челленджила, общалась с&nbsp;молодыми и&nbsp;талантливыми ребятками.</li>
             <li>Летом 2026 проходила Большую практику от&nbsp;Прагматики. В&nbsp;начале было очень сложно, не&nbsp;получалось креативить, но&nbsp;к&nbsp;окончанию я&nbsp;нашла свой дзен, научилась работать с&nbsp;референсами.</li>
@@ -212,7 +212,7 @@
         </div>
     </dialog>
     <dialog class="viewer" aria-label="Просмотр макета">
-      <img alt="" draggable="false">
+      <div class="viewer-stage"><img alt="" draggable="false"></div>
       <div class="tools">
         <button aria-label="Уменьшить">−</button>
         <button aria-label="Сбросить масштаб">100%</button>
@@ -238,6 +238,6 @@
       </defs>
       </svg>
     </template>
-    <script src="home.js?v=2A8B464D427A"></script>
+    <script src="home.js?v=ECE63A1BFDE3"></script>
   </body>
 </html>

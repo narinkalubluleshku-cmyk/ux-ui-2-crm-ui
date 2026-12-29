@@ -13,12 +13,13 @@
   font-display:swap;
 }
 :root {
+  --small:var(--type-label); --body:var(--type-body); --title:var(--type-title);
   --mono-font:"IBM Plex Mono",monospace;
   --sans-font:"IBM Plex Sans",sans-serif;
   font-size: min(1.666667vw,32px,3.33333dvh);
-  --small: .5rem;
-  --body: .625rem;
-  --title: 2.5rem;
+
+
+
   --space: .625rem;
   --gap: 1.875rem;
   --intro-gap:var(--gap);
@@ -146,13 +147,13 @@ aside .icon { aspect-ratio:1; height:auto; opacity:var(--icons,0) }
 .caption em, .expand .total { color:var(--muted); font-style:normal }
 output { bottom:var(--space) }
 @media (max-aspect-ratio: 5/4) {
-  :root { font-size:clamp(16px,3vw,26px); --edge:5vw; --body:16px; --small:15px; --gap:24px; --gallery-gap:48px }
+  :root { font-size:clamp(16px,3vw,26px); --edge:5vw; --gap:24px; --gallery-gap:48px }
   .intro { width:90vw; min-height:0; gap:var(--gap) }
   .gallery img { height:min(46vw,45dvh) }
   aside { flex-direction:row; transform:none; align-self:start; margin-top:5vh }
   aside a { width:40px }
   aside img, aside .icon { width:22px }
-  .caption { top:20vh; font-size:clamp(10px,2.4vw,16px) }
+  .caption { top:20vh; font-size:var(--body) }
   .caption span + span { margin-left:6px; padding-left:6px }
 }
 main { grid-template-columns:100% }
@@ -164,9 +165,9 @@ main { grid-template-columns:100% }
 
 @media (min-width:960px) and (width < 1920px) and (aspect-ratio > 5/4) {
   :root {
-    --title:80px;
-    --body:20px;
-    --small:16px;
+
+
+
     --edge:clamp(48px, calc(10vw - 92px), 100px);
     --frame:min(81.25dvh, 46.5vw, 780px);
     --panel:min(70dvh, 634px);
@@ -207,7 +208,7 @@ aside, .caption, output { z-index:1 }
   text-wrap:balance;
   font:inherit;
   font-family:var(--sans-font);
-  font-size:min(var(--title), 5.6vw);
+  font-size:var(--title);
   line-height:1.12;
   /* Center visible Cyrillic glyphs, including descenders, within the viewport. */
   translate:0 -.115em;
@@ -224,7 +225,7 @@ aside, .caption, output { z-index:1 }
   to { opacity:1; filter:blur(0); transform:translateY(0) }
 }
 @media (max-aspect-ratio:5/4) {
-  .finale { max-width:92%; font-size:min(var(--title),5.95vw) }
+  .finale { max-width:92%; font-size:var(--title) }
 }
 
 @media (prefers-reduced-motion:no-preference) {
@@ -272,8 +273,8 @@ button.is-pressed { color:var(--hover) }
   :root {
     --intro-gap:60px; --contact-gap:40px;
     --edge:5vw; --space:16px; --gap:clamp(20px,4svh,40px);
-    --gallery-gap:6vw; --body:clamp(16px,2.4vw,20px);
-    --small:clamp(14px,2vw,16px); --title:clamp(42px,13vw,72px);
+    --gallery-gap:6vw;
+
     --safe: max(16px,env(safe-area-inset-bottom));
     --work-size:min(90vw, 58svh);
   }
@@ -298,29 +299,29 @@ button.is-pressed { color:var(--hover) }
   .gallery img { height:auto; width:min(90vw, 90svh); flex:none }
   .gallery picture img { width:var(--work-size); aspect-ratio:2180/2160 }
   .gallery picture:last-child img { aspect-ratio:1 }
-  .caption { top:min(calc(var(--intro-top) - .7em + .5cap), calc(50% - var(--work-size) / 2 - 2em)); font-size:clamp(14px,2vw,18px) }
+  .caption { top:min(calc(var(--intro-top) - .7em + .5cap), calc(50% - var(--work-size) / 2 - 2em)); font-size:var(--body) }
   .pager:not([hidden]) {
     position:absolute; display:flex; align-items:center; justify-self:center;
     bottom:calc(var(--safe) + 2svh); font-size:var(--small); z-index:2;
   }
   .pager { width:min(90vw,420px); justify-content:space-between }
-  .pager button:not(.expand) { font-size:1.25em }
+  .pager button:not(.expand) { font-size:var(--body) }
   .expand { white-space:pre }
   output { bottom:calc(var(--safe) + 2svh + 48px); z-index:2; font-size:14px }
-  .finale { max-width:90vw; font-size:min(5.95vw,48px); line-height:1.35 }
+  .finale { max-width:90vw; font-size:var(--title); line-height:1.15 }
 }
 @media (max-height:680px) and (max-width:600px) {
-  :root { --gap:16px; --body:15px; --title:40px }
+  :root { --gap:16px; --intro-gap:24px; --contact-gap:24px }
 }
 @media (max-width:959px) and (orientation:landscape) {
-  :root { --title:34px; --gap:14px; --body:14px; --small:13px; --work-size:56svh }
+  :root { --gap:14px; --work-size:56svh }
   .intro { width:90vw; max-width:760px }
   .intro { --intro-gap:clamp(20px,8svh,60px); --contact-gap:clamp(22px,8svh,40px) }
   .case-link { top:auto; bottom:54px; transform:none }
   .gallery > img:first-child { width:min(90svh,calc((100svh - 212px) * 16 / 9)) }
   .pager:not([hidden]) { bottom:2px }
   aside { margin-top:4px }
-  .caption { top:13%; width:58vw; font-size:13px }
+  .caption { top:13%; width:58vw; font-size:var(--body) }
   output { bottom:48px }
 }
 html:has(.viewer[open], main.with-photos) { overflow:hidden }
@@ -330,17 +331,8 @@ html:has(.viewer[open], main.with-photos) { overflow:hidden }
   background:var(--deep-blue); color:white; overflow:hidden;
   touch-action:none; user-select:none; overscroll-behavior:contain;
 }
-.viewer[open] { display:grid; place-items:center }
 .viewer img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none; min-height:0 }
-.tools {
-  position:absolute; bottom:max(14px,env(safe-area-inset-bottom)); display:flex;
-  align-items:center; gap:6px; padding:4px; background:#030b12e6; border-radius:32px;
-  font-size:24px;
-}
-.tools button:nth-child(2) { width:64px; font-size:14px }
-@media (orientation:landscape) {
-  .tools { right:10px; bottom:auto; flex-direction:column }
-}
+
 
 .intro h1, .intro p span, .intro nav a:not(:last-child), .finale span {
   position:relative;
@@ -483,7 +475,7 @@ html:has(.viewer[open], main.with-photos) { overflow:hidden }
 .about-reader::backdrop { background:transparent }
 .about-reader button > span { display:block; pointer-events:none }
 .about-reader form { outline:none; position:sticky; z-index:1; top:0; display:flex; justify-content:flex-end; padding:8px }
-.about-reader button { font-size:24px }
+.about-reader button { font-size:var(--body) }
 .about-reader button:focus-visible { outline:none; color:var(--hover) }
 @media (min-width:960px) and (aspect-ratio > 5/4) {
   .about-reader {
@@ -502,12 +494,12 @@ html:has(.viewer[open], main.with-photos) { overflow:hidden }
     margin-top:max(0px, calc(var(--avatar-top) - var(--close-inset)));
     background:inherit; padding:0 calc(var(--edge) - var(--close-inset));
   }
-  .about-reader button { font-size:32px; line-height:44px }
+  .about-reader button { font-size:var(--body); line-height:44px }
   .about-reader .about-copy {
     margin-bottom:auto; padding:var(--space) var(--panel-space) var(--panel-space);
-    font-size:clamp(16px,1.1vw,20px);
+    font-size:var(--body);
   }
-  .about-reader .about-copy::first-line { font-size:1.6em }
+
 }
 .photo-wall:not([hidden]) {
   animation:photos-in var(--photos-duration) ease-in-out var(--photos-delay) backwards;
@@ -646,3 +638,6 @@ main.with-photos { touch-action:none }
 .caption-light em { color:inherit; opacity:.72 }
 .caption-light span + span { border-color:transparent }
 @media (forced-colors:active) { .caption-light { display:none } }
+
+.intro h1, .finale, .about-copy h2 { font-weight:var(--type-semibold) }
+.about-copy h2 { margin:0; font-size:var(--type-section); line-height:1.1 }

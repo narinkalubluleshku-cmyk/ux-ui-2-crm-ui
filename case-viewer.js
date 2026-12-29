@@ -1,5 +1,6 @@
 function setupViewer(){
   const viewer=$('.viewer'),content=$('.zoom-content'),enlarged=content.querySelector('img');
+  const viewportArea = viewer.querySelector('.viewer-stage');
   const [minus,reset,plus,closeButton]=viewer.querySelectorAll('button');
   const frame=$('.tour-frame'),slot=document.createElement('div');
   slot.className='tour-frame';
@@ -39,7 +40,7 @@ function setupViewer(){
   };
   viewer.onwheel=e=>{
     e.preventDefault();
-    zoomAt(zoom*Math.exp(-e.deltaY*.002),e.clientX-innerWidth/2,e.clientY-innerHeight/2);
+    zoomAt(zoom*Math.exp(-e.deltaY*.002),e.clientX-viewportArea.clientWidth/2,e.clientY-viewportArea.clientHeight/2);
   };
   for(const image of document.querySelectorAll('.dashboard img,.case-screen')){
     image.tabIndex=0;
@@ -59,7 +60,7 @@ function setupViewer(){
     paintWork();
   }
   function paintWork() {
-    const w = viewer.clientWidth, h = viewer.clientHeight;
+    const w = viewportArea.clientWidth, h = viewportArea.clientHeight;
     const bounds=diagram?.viewBox.baseVal;
     const aspect = bounds ? bounds.width/bounds.height : live ? frame.clientWidth/frame.clientHeight : enlarged.naturalWidth / enlarged.naturalHeight || 1;
     const limit = (v, size) => Math.sign(v) * Math.min(Math.abs(v), Math.max(0, size / 2));
@@ -84,8 +85,8 @@ function setupViewer(){
 
   function gesture() {
     const [a, b = a] = fingers.values();
-    return { x:(a.x + b.x - viewer.clientWidth) / 2,
-      y:(a.y + b.y - viewer.clientHeight) / 2,
+    return { x:(a.x + b.x - viewportArea.clientWidth) / 2,
+      y:(a.y + b.y - viewportArea.clientHeight) / 2,
       span:Math.hypot(a.x - b.x, a.y - b.y) };
   }
   viewer.onpointerdown = e => {
@@ -112,7 +113,7 @@ function setupViewer(){
     fingers.delete(e.pointerId);
     if (!point || point.moved) return;
     if (e.timeStamp - lastTap < 320 && lastTap) {
-      zoomAt(zoom > 1 ? 1 : 3, e.clientX - viewer.clientWidth / 2, e.clientY - viewer.clientHeight / 2);
+      zoomAt(zoom > 1 ? 1 : 3, e.clientX - viewportArea.clientWidth / 2, e.clientY - viewportArea.clientHeight / 2);
       lastTap = 0;
     } else lastTap = e.timeStamp;
   };

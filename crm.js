@@ -518,7 +518,7 @@ function setupTour(){
     const done=phase==='complete',updated=index>=at('updated'),shared=index>=at('shared');
     const currentStep=index>=at('orderAim')?4:index>=at('requested')?3:active?2:open?1:0;
     flowSteps.forEach((item,i)=>{
-      if(!mobile.matches&&i===currentStep)item.setAttribute('aria-current','step');
+      if(i===currentStep)item.setAttribute('aria-current','step');
       else item.removeAttribute('aria-current');
     });
     tour.className='tour crm '+phase;
