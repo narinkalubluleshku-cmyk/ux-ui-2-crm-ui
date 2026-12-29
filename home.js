@@ -156,7 +156,7 @@ function measure() {
   fadeStart = text.left - stage.getBoundingClientRect().left - gutter;
   fadeEnd = fadeStart + text.width / 2;
   const bounds = stage.getBoundingClientRect();
-  if (compact.matches) caption.style.setProperty("--intro-top", (text.top - bounds.top) + "px");
+  if (compact.matches) caption.style.setProperty("--intro-top", (text.top + parseFloat(getComputedStyle(description).paddingTop) - bounds.top) + "px");
   iconPoints = contacts.map(link => {
     const rect = link.getBoundingClientRect();
     return { x:rect.left + rect.width / 2 - bounds.left, y:rect.top + rect.height / 2 - bounds.top };
@@ -167,9 +167,11 @@ function measure() {
   const style = getComputedStyle(title);
   metrics.font = style.fontWeight + " " + style.fontSize + " " + style.fontFamily;
   const cap = metrics.measureText("М").actualBoundingBoxAscent || name.height;
-  const diameter = Math.round(cap * pixel) / pixel;
+  const capHeight = Math.round(cap * pixel) / pixel;
+  // Keep the top edge and extend the portrait 2px below the baseline.
+  const diameter = capHeight + 2;
   dx = name.right + parseFloat(style.columnGap) - target.left;
-  dy = Math.round(name.bottom * pixel) / pixel - diameter - target.top;
+  dy = Math.round(name.bottom * pixel) / pixel - capHeight - target.top;
   if (compact.matches) {
     dx += (diameter - target.width) / 2;
     dy += (diameter - target.height) / 2;
@@ -237,6 +239,11 @@ function fitCaption() {
   marquee?.cancel();
   caption.scrollLeft = 0;
   const line = caption.firstElementChild;
+  const light = caption.querySelector('.caption-light');
+  if (light) {
+    light.firstChild.getAnimations().forEach(animation => animation.cancel());
+    light.firstChild.style.transform = '';
+  }
   if (!line || reducedMotion.matches) return;
   const overflow = line.offsetWidth - caption.clientWidth;
   if (overflow <= 0) return;
@@ -245,14 +252,17 @@ function fitCaption() {
   const fade = 300;
   const duration = Math.max(1000, overflow / 32 * 1000) + 2 * (pause + fade);
   const end = 'translateX(' + -overflow + 'px)';
-  marquee = line.animate([
+  const frames = [
     { transform:'none', opacity:0 },
     { transform:'none', opacity:1, offset:fade / duration },
     { transform:'none', opacity:1, offset:(fade + pause) / duration },
     { transform:end, opacity:1, offset:1 - (fade + pause) / duration },
     { transform:end, opacity:1, offset:1 - fade / duration },
     { transform:end, opacity:0 }
-  ], { duration, iterations:Infinity });
+  ];
+  const timing = { duration, iterations:Infinity };
+  marquee = line.animate(frames, timing);
+  light.firstChild.animate(frames, timing);
 }
 reducedMotion.addEventListener('change', fitCaption);
 new ResizeObserver(fitCaption).observe(caption);
@@ -786,7 +796,15 @@ function replaceCaption() {
     }
     line.append(span);
   }
-  caption.append(line);
+  const light = document.createElement('div');
+  light.className = 'caption-light';
+  light.setAttribute('aria-hidden', 'true');
+  light.append(line.cloneNode(true));
+  caption.append(line, light);
+  caption.onscroll = () => {
+    light.style.translate = caption.scrollLeft + 'px 0';
+    light.firstChild.style.transform = 'translateX(' + -caption.scrollLeft + 'px)';
+  };
   fitCaption();
 
 }

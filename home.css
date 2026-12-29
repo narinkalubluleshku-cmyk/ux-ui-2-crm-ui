@@ -85,7 +85,8 @@ main {
 h1,p,nav a { margin:0; text-box:trim-both cap alphabetic }
 h1 { width:max-content; column-gap:var(--space); font:inherit; font-size:var(--title); line-height:1 }
 
-h1, .finale { color:rgb(255 255 255 / 80%) }
+h1 { color:white }
+.finale { color:rgb(255 255 255 / 80%) }
 p { letter-spacing:.045em; text-align:justify; color:var(--muted) }
 a, button, .caption { font-family:var(--mono-font) }
 strong { color:white; font-weight:inherit }
@@ -619,3 +620,29 @@ main.with-photos { touch-action:none }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .chalk:hover .stick { transform:translateY(-1cqmin) rotate(-22deg) }
 }
+
+@supports (background-clip:text) {
+  @media (forced-colors:none) {
+    .intro p {
+      --copy-ink:var(--muted);
+      padding-block:.2em .3em;
+      margin-block:-.2em -.3em;
+      background:radial-gradient(ellipse 42% 160% at 96% 105%, #ffe497 0%, #fff1bcd9 42%, var(--copy-ink) 88%);
+      background-clip:text;
+      color:transparent;
+    }
+    @media (max-aspect-ratio:5/4), (max-width:959px) {
+      .intro p { --copy-ink:#ffffffb8 }
+    }
+  }
+}
+
+/* Keep the light fixed while the words pass through it. */
+.caption-light {
+  position:absolute; inset:0; overflow:clip; pointer-events:none; user-select:none;
+  color:#ffe29a;
+  mask-image:radial-gradient(ellipse 27% 220% at 76% 110%, #000 12%, #000a 48%, transparent 93%);
+}
+.caption-light em { color:inherit; opacity:.72 }
+.caption-light span + span { border-color:transparent }
+@media (forced-colors:active) { .caption-light { display:none } }
