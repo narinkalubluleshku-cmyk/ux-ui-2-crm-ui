@@ -43,6 +43,7 @@ for (const type of ['blur', 'pagehide', 'pageshow']) addEventListener(type, rele
 
 document.querySelectorAll('nav a').forEach((link, i) => {
   const icon = link.cloneNode(false);
+  icon.classList.remove('filled-button');
   icon.setAttribute('aria-label', link.textContent);
   const glyph = document.querySelector('#contact-icons').content.children[i];
   icon.append(glyph.cloneNode(true));
