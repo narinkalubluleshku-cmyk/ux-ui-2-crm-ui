@@ -50,7 +50,7 @@ h1{font-size:var(--title);margin:calc(1.5 * var(--space)) 0 var(--gap)}
 
 .results>h2{margin-bottom:var(--gap)}
 .project-info{display:grid;gap:.4em}
-.prototype-link{color:rgb(255 255 255 / 40%);text-decoration:none;text-align:left}
+.prototype-link{color:rgb(255 255 255 / 60%);text-decoration:none;text-align:left}
 .prototype-link:hover{color:white}
 .order-flow{margin-top:var(--gap);--link-gap:32px;--flow-accent:#99e9fa}
 .order-flow ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--link-gap);list-style:none;padding:0;margin:var(--gap) 0 0;counter-reset:step}

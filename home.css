@@ -25,7 +25,7 @@
   --contact-gap:calc(2 * var(--space));
   --gallery-gap: calc(2 * var(--gap));
   --edge: 3.125rem;
-  --muted: #fff6;
+  --muted: #fff9;
   --deep-blue: #030b12;
   --ink: #141515;
   --hover: #66d9ff;
@@ -602,7 +602,7 @@ main.with-photos { touch-action:none }
   font:500 3.8cqmin/1.2 var(--mono-font);
 }
 .chalk-tools .chalk { display:flex; align-items:center; gap:3cqmin }
-.chalk-tools button:disabled { opacity:.4; cursor:default }
+.chalk-tools button:disabled { opacity:.6; cursor:default }
 .chalk-tools .undo { color:#ffbecf }
 .stick {
   position:relative; width:19cqmin; height:3.7cqmin; border-radius:7% 9% 9% 5%;
