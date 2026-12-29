@@ -899,6 +899,13 @@ function goToWork(index) {
 prev.onclick = () => goToWork(active - 1);
 nextButton.onclick = () => goToWork(active + 1);
 expand.onclick = () => showWork(active);
+cards.forEach((card, index) => {
+  card.draggable = false;
+  card.addEventListener('click', () => {
+    // Compact layouts handle taps on pointerup to distinguish them from swipes.
+    if (!compact.matches) showWork(index);
+  });
+});
 
 // Vertical gestures stay native. A horizontal drag follows the finger.
 let swipe, settleTimer, touching = false;
@@ -981,8 +988,10 @@ function showWork(index) {
   const card = cards[index];
   if (!card || viewer.open) return;
   clearTimeout(settleTimer);
-  goToWork(index);
-  syncScroll();
+  if (compact.matches) {
+    goToWork(index);
+    syncScroll();
+  }
   enlarged.alt = card.alt;
   enlarged.src = card.currentSrc || card.src;
   viewer.showModal();
